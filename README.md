@@ -10,7 +10,7 @@ $$
 \sum_{M:\ P^+(M)>7}\frac1M>\frac1{300},
 $$
 
-where $P^+$ denotes the largest prime factor. The full problem remains open here.
+where $P^+$ denotes the largest prime factor. The full problem remains open here. [Verification status](STATUS.md).
 
 **Proof.** Add any missing members of $H=\{4,6,10,12,16,18,30,42\}$ with arbitrary residues. Write $x=r+6t$ modulo 5040. One row is lost to 6. In each remaining row let $a,b,c$ indicate parity agreement with the classes for $4,10,16$, and $i,j,k,l$ agreement modulo 6 with those for $12,18,30,42$. A union bound in each coordinate of $t$ modulo $8,3,5,7$ and the Chinese remainder theorem leave at least
 
@@ -48,9 +48,11 @@ For each represented prime choose a residue avoiding the at most $q-1$ matched r
 
 Run `bash check.sh` with Lean 4.19.0 and its standard library. [The density bound](Seven.lean) uses a common period divisible by $5040\cdot10^7$, with no bound on the exponents or the size of the finite family. [The integer statements](Integers.lean) accept signed residues. All finite inequalities and divisor witnesses are checked in Lean. No external search result is assumed.
 
-## Separate finite computation
+## Separate finite computations
 
 [An exhaustive Python proof](SMOOTH.md) gives the exact minimum of 871 missed residues for all 25 admissible divisors of 5040 and the stronger bound $U_7>5/64$. It has no dependency on the profile or large-prime estimates. Run `python3 smooth.py` separately.
+
+[A stronger search](DENSITY.md) proves $U_7\ge12/125$ using two finite trees and the same infinite tail estimate. Run `python3 density.py` with GNU C++17 installed. Neither search is used as a Lean axiom.
 
 ## Conditional work
 
