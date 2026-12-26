@@ -1,5 +1,7 @@
 import Integers
 import Reduction
+import Conditional
+import Fourteen
 #print axioms EP273.core
 #print axioms EP273.seven
 #print axioms EP273.noCoverSeven
@@ -17,3 +19,14 @@ import Reduction
 #print axioms EP273.Marriage.incidence
 #print axioms EP273.Marriage.incidenceZ
 #check EP273.Marriage.incidenceZ
+#print axioms EP273.Support.thresholds
+#print axioms EP273.Support.nine
+#print axioms EP273.Support.slots
+#print axioms EP273.Support.conditionalBound
+#print EP273.Support.PriceHypothesis
+#check EP273.Support.conditionalBound
+#print axioms EP273.Support.linearBound
+#print axioms EP273.Support.fromFourteen
+#print EP273.Support.FourteenHypothesis
+#check EP273.Support.linearBound
+#check EP273.Support.fromFourteen

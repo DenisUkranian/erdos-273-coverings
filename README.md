@@ -42,6 +42,12 @@ For each represented prime choose a residue avoiding the at most $q-1$ matched r
 
 [Hall's theorem](Hall.lean), the [matching step](Assign.lean), the [residue changes](Shift.lean) and the [integer conclusion](Reduction.lean) are proved in Lean. The theorem also applies to any irredundant subcover, with $S$ chosen from that subcover.
 
+**Corollary.** If an irredundant cover uses $k$ distinct prime divisors above 103, the number $N$ of moduli with such a divisor satisfies $N\ge178k-503$. Indeed the thirteen primes strictly between 103 and 179 have total deficit $\sum(179-q)=504$. All larger primes contribute at least 178 each. See [linearBound](Fourteen.lean).
+
 ## Verification
 
 Run `bash check.sh` with Lean 4.19.0 and its standard library. [The density bound](Seven.lean) uses a common period divisible by $5040\cdot10^7$, with no bound on the exponents or the size of the finite family. [The integer statements](Integers.lean) accept signed residues. All finite inequalities and divisor witnesses are checked in Lean. No external search result is assumed.
+
+## Conditional work
+
+[Two conditional deductions](CONDITIONAL.md) give bounds of 1,183 and 1,989 large-factor moduli from different numerical hypotheses. The script prints both hypotheses. The profile exclusions and the numerical estimates behind them remain outside the Lean proof.
