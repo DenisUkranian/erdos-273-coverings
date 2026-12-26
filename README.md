@@ -1,6 +1,6 @@
 # Erdős #273 · a necessary condition for a covering
 
-[Problem](https://www.erdosproblems.com/273) · [Краткое доказательство](README.ru.md)
+[Problem](https://www.erdosproblems.com/273)
 
 **Partial theorem.** Take finitely many distinct moduli $M=p-1$ with $p$ prime, $p\ge5$, and one arbitrary class per modulus. The 7-smooth moduli alone miss more than $1/300$ of the integers. Hence every covering satisfies
 
