@@ -1,3 +1,4 @@
+import Profiles
 import Integers
 import Reduction
 import Conditional
@@ -36,3 +37,13 @@ import SupportSize
 #print EP273.Support.CountHypothesis
 #check EP273.Support.fromCount
 #check EP273.Support.fromFifteen
+#print axioms EP273.afterOverlap
+#check EP273.afterOverlap
+#print axioms EP273.Profiles.normalize
+#check EP273.Profiles.normalize
+#print EP273.Profiles.Realized
+#print EP273.Profiles.outer
+#print EP273.Profiles.pair
+#print EP273.Profiles.pending
+#print axioms EP273.Profiles.sufficient
+#check EP273.Profiles.sufficient

@@ -21,6 +21,6 @@ theorem noCoverZ (l : List Nat) (a : Nat → Int) (nd : l.Nodup)
 theorem necessaryZ (l extra : List Nat) (a : Nat → Int) (nd : l.Nodup)
     (ok : ∀ m ∈ l, eligible m ∧ smooth m) (pos : ∀ m ∈ extra, 0<m)
     (b : Nat) (hb : 0<b) (div : ∀ m ∈ l ++ extra, m ∣ size b)
-    (cv : coversZ a (l ++ extra)) : size b < 300 * wt extra (fee (size b)) :=
+    (cv : coversZ a (l ++ extra)) : size b < 50 * wt extra (fee (size b)) :=
   necessary l extra _ nd ok pos b hb div (restrictNat a _ cv)
 end EP273

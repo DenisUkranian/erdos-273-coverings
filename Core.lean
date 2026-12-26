@@ -24,8 +24,8 @@ theorem countRows (a : RS) :
   simp only [Nat.mod_mod_of_dvd (a 6) (show 2 ∣ 6 by decide)] at hh
   exact hh
 
-/-- The eight core classes always miss at least 1510 residues per period of 5040. -/
-theorem core (a : RS) : 1510 ≤ six (fun r => (cell a r).length) := by
+def quota (a : RS) := target (flag (a 6) (a 4) 2) (flag (a 6) (a 12) 2)
+theorem coreQuota (a : RS) : quota a ≤ six (fun r => (cell a r).length) := by
   have h0 := budget a 0 (by decide)
   have h1 := budget a 1 (by decide)
   have h2 := budget a 2 (by decide)
@@ -37,9 +37,13 @@ theorem core (a : RS) : 1510 ≤ six (fun r => (cell a r).length) := by
   have u := charge (a 30) (key a).u
   have v := charge (a 42) (key a).v
   have e := countRows a
-  have f : 3020+(key a).p+(key a).q+(key a).u+(key a).v ≤
+  have f : 2 * quota a +(key a).p+(key a).q+(key a).u+(key a).v ≤
       2*(key a).same + 3*(key a).other :=
-    payoff (flag (a 6) (a 4) 2) (flag (a 6) (a 10) 2) (flag (a 6) (a 16) 2)
+    payoff (flag (a 6) (a 4) 2) (flag (a 6) (a 10) 2) (flag (a 6) (a 16) 2) (flag (a 6) (a 12) 2)
   simp only [six] at *
   omega
+theorem core (a : RS) : 1510 ≤ six (fun r => (cell a r).length) := by
+  refine Nat.le_trans ?_ (coreQuota a)
+  unfold quota target
+  split <;> first | decide | split <;> decide
 end EP273

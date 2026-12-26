@@ -1,6 +1,6 @@
 # A stronger bound by exhaustive computation
 
-For the 25 admissible divisors of 5040 the exact minimum number of uncovered residues is **871**. All admissible 7-smooth moduli together still miss more than **5/64** of the integers. The standalone [Python calculation](smooth.py) uses integer arithmetic. Run `python3 smooth.py` with Python 3.10 or newer. This bound has a separate verification path from the Lean proof of $1/300$.
+For the 25 admissible divisors of 5040 the exact minimum number of uncovered residues is **871**. All admissible 7-smooth moduli together still miss more than **5/64** of the integers. The standalone [Python calculation](smooth.py) uses integer arithmetic. Run `python3 smooth.py` with Python 3.10 or newer. This bound has a separate verification path from the Lean proof of $1/50$.
 
 ## Normalization
 

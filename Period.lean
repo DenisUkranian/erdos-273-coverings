@@ -49,8 +49,8 @@ theorem periodRow (a : RS) (h r : Nat) (hr : r<6) :
   have le := lenSub _ _ (ndMap f nd inj) sub
   simpa only [s,List.length_map,lenBox,List.length_range,slice] using le
 
-theorem periodLower (a : RS) (h : Nat) : 1510*h ≤ (alive a h).length := by
-  apply Nat.le_trans (Nat.mul_le_mul_right h (core a))
+theorem periodQuota (a : RS) (h : Nat) : quota a*h ≤ (alive a h).length := by
+  apply Nat.le_trans (Nat.mul_le_mul_right h (coreQuota a))
   rw [← tally]
   have h0 := periodRow a h 0 (by decide)
   have h1 := periodRow a h 1 (by decide)
@@ -60,6 +60,11 @@ theorem periodLower (a : RS) (h : Nat) : 1510*h ≤ (alive a h).length := by
   have h5 := periodRow a h 5 (by decide)
   simp only [six,Nat.add_mul]
   omega
+
+theorem periodLower (a : RS) (h : Nat) : 1510*h ≤ (alive a h).length := by
+  refine Nat.le_trans (Nat.mul_le_mul_right h ?_) (periodQuota a h)
+  unfold quota target
+  split <;> first | decide | split <;> decide
 
 def covers (a : RS) (mods : List Nat) : Prop :=
   ∀ x : Nat, ∃ m ∈ mods, x % m = a m % m

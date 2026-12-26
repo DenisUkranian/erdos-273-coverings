@@ -2,31 +2,43 @@
 
 [Problem](https://www.erdosproblems.com/273)
 
+For a finite family of **distinct** moduli $M=p-1$ with $p\ge5$ prime, can one residue class per modulus cover all integers? This project gives necessary conditions. The question remains open here. See the [verification status](STATUS.md).
+
+## Which profiles suffice?
+
+**Reduction.** A cover would give a cover with all of $4,6,10,12,16,18,30,36,40,60$ present and one of 24 parity patterns. The six digits refer to the first six moduli, with 1 denoting the parity of the class modulo 4 and 2 the other parity.
+
+**Proof.** Add any missing moduli in the list. If 6 has parity 1 and 12 has parity 2, split the class modulo 6 into two classes modulo 12. One lies inside the class modulo 4. Keep the other as the new class modulo 12 and extend the old class modulo 12 to its class modulo 6. Coverage is preserved. The pair of digits for 6 and 12 now has three possibilities. The remaining three free digits give $3\cdot2^3=24$ patterns.
+
+[Profiles.lean](Profiles.lean) proves the reduction starting with signed integer residues. It partitions the 24 patterns into five outside the tracked group, two previously excluded numerically and seventeen pending. The theorem `sufficient` states both outstanding Lean hypotheses explicitly.
+
 ## The 7-smooth obstruction
 
-**Theorem 1.** Take finitely many distinct moduli $M=p-1$ with $p$ prime, $p\ge5$, and one arbitrary class per modulus. The 7-smooth moduli alone miss more than $1/300$ of the integers. Hence every covering satisfies
+**Theorem 1.** The 7-smooth classes miss more than $1/50$ of the integers. Hence every covering satisfies
 
 $$
-\sum_{M:\ P^+(M)>7}\frac1M>\frac1{300},
+\sum_{M:\ P^+(M)>7}\frac1M>\frac1{50},
 $$
 
-where $P^+$ denotes the largest prime factor. The full problem remains open here. [Verification status](STATUS.md).
+where $P^+$ denotes the largest prime factor.
 
-**Proof.** Add any missing members of $H=\{4,6,10,12,16,18,30,42\}$ with arbitrary residues. Write $x=r+6t$ modulo 5040. One row is lost to 6. In each remaining row let $a,b,c$ indicate parity agreement with the classes for $4,10,16$, and $i,j,k,l$ agreement modulo 6 with those for $12,18,30,42$. A union bound in each coordinate of $t$ modulo $8,3,5,7$ and the Chinese remainder theorem leave at least
-
-$$
-f=(8-4a-c-4i)_+(3-j)(5-b-k)(7-l).
-$$
-
-Choose the [certificate row](Prices.lean) $(P,Q,U,V,S,T)$ by the three parity matches of $4,10,16$ with the class for 6. For all bits, $2f+Pi+Qj+Uk+Vl$ is at least $S$ on the two rows of its parity and $T$ on the other three. Each penalty occurs at most once. Thus $2\sum f\ge2S+3T-P-Q-U-V\ge3020$.
-
-The reciprocal sum of all even 7-smooth numbers is $\frac12\prod_{p\le7}(1-1/p)^{-1}=35/16$. The [225 distinct exclusions](Table.lean) belong to $H$, are below 4 or have a divisor witnessing compositeness of $M+1$. Their $\lfloor10^7/M\rfloor$ sum to 18,912,571. Subtract the remaining possible mass from the survivors. The uncovered fraction is at least
+**Proof.** Add missing members of $H=\{4,6,10,12,16,18,30,42\}$ and the moduli 28 and 70. Write $x=r+6t$ modulo 5040. One row is lost to 6. On each other row let $a,b,c$ indicate parity agreement with the classes for $4,10,16$, and $i,j,k,l$ agreement modulo 6 with those for $12,18,30,42$. Counting the available values of $t$ in the independent coordinates modulo $8,3,5,7$ leaves at least
 
 $$
-\frac{1510}{5040}-\frac{35}{16}+\frac{18912571}{10^7}=\frac{2116973}{630000000}>\frac1{300}.
+f=(8-4a-c-4i)_+(3-j)(5-b-k)(7-l)
 $$
 
-The other classes must cover those survivors. Each contributes at most $1/M$.
+survivors. Select the [certificate](Prices.lean) $(P,Q,U,V,S,T)$ by the parity agreements of $4,10,16,12$ with 6. For all compatible bits, $2f+Pi+Qj+Uk+Vl$ is at least $S$ on the two rows of the parity of 6 and $T$ on the other three. Each penalty occurs at most once. Thus the number of survivors is at least $(2S+3T-P-Q-U-V)/2$.
+
+This gives 1577 if 4 and 6 agree in parity. Otherwise it gives 1553 if 6 and 12 agree, and 1510 in the remaining case. When 4 and 6 differ, the class modulo 70 meets one of them in at least 24 points. In the 1510 case, if the class modulo 12 lies inside the class modulo 4, move it inside the class modulo 6 and use 1553. Otherwise 4 and 12 occupy different residues modulo 4 of the same parity, so the class modulo 28 meets one of 4, 6 or 12 in at least 60 points. Thus after allowing for [forced intersections](Overlap.lean), in every case we may start at 1577 and subtract the full costs of 28 and 70.
+
+The reciprocal sum over all even 7-smooth numbers is $35/16$. The [400 exclusions](Table.lean) belong to $H$, are below 4 or have a divisor witnessing compositeness of $M+1$. Their $\lfloor10^7/M\rfloor$ sum to 18,950,785. Subtracting the remaining possible mass leaves at least
+
+$$
+\frac{1577}{5040}-\frac{35}{16}+\frac{18950785}{10^7}=\frac{2579891}{126000000}>\frac1{50}.
+$$
+
+Each additional class can cover at most $1/M$ of the integers.
 
 ## A simultaneous bound for prime divisors
 
