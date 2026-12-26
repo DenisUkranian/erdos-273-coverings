@@ -48,6 +48,10 @@ For each represented prime choose a residue avoiding the at most $q-1$ matched r
 
 Run `bash check.sh` with Lean 4.19.0 and its standard library. [The density bound](Seven.lean) uses a common period divisible by $5040\cdot10^7$, with no bound on the exponents or the size of the finite family. [The integer statements](Integers.lean) accept signed residues. All finite inequalities and divisor witnesses are checked in Lean. No external search result is assumed.
 
+## Separate finite computation
+
+[An exhaustive Python proof](SMOOTH.md) gives the exact minimum of 871 missed residues for all 25 admissible divisors of 5040 and the stronger bound $U_7>5/64$. It has no dependency on the profile or large-prime estimates. Run `python3 smooth.py` separately.
+
 ## Conditional work
 
 [Two conditional deductions](CONDITIONAL.md) give bounds of 1,183 and 1,989 large-factor moduli from different numerical hypotheses. The script prints both hypotheses. The profile exclusions and the numerical estimates behind them remain outside the Lean proof.
