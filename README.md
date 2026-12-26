@@ -1,8 +1,10 @@
-# Erdős #273 · a necessary condition for a covering
+# Erdős #273 · necessary conditions for a covering
 
 [Problem](https://www.erdosproblems.com/273)
 
-**Partial theorem.** Take finitely many distinct moduli $M=p-1$ with $p$ prime, $p\ge5$, and one arbitrary class per modulus. The 7-smooth moduli alone miss more than $1/300$ of the integers. Hence every covering satisfies
+## The 7-smooth obstruction
+
+**Theorem 1.** Take finitely many distinct moduli $M=p-1$ with $p$ prime, $p\ge5$, and one arbitrary class per modulus. The 7-smooth moduli alone miss more than $1/300$ of the integers. Hence every covering satisfies
 
 $$
 \sum_{M:\ P^+(M)>7}\frac1M>\frac1{300},
@@ -26,4 +28,20 @@ $$
 
 The other classes must cover those survivors. Each contributes at most $1/M$.
 
-**Verification.** Run `bash check.sh` with Lean 4.19.0 and its standard library. [The density bound](Seven.lean) uses a common period divisible by $5040\cdot10^7$, with no bound on the exponents or the size of the finite family. [The integer statements](Integers.lean) accept signed residues. All finite inequalities and divisor witnesses are checked in Lean. No external search result is assumed.
+## A simultaneous bound for prime divisors
+
+**Theorem 2.** Take any finite irredundant covering of the integers and any nonempty set $S$ of primes dividing its moduli. Let $N(S)$ count the moduli divisible by at least one member of $S$. Then
+
+$$
+N(S)\ge 1+\sum_{q\in S}(q-1).
+$$
+
+**Proof.** Give each $q$ exactly $q-1$ copies, each adjacent to the moduli divisible by $q$. If the bound fails, take a smallest nonempty set of copies with at most as many neighbors as copies. Each copy has a neighbor. For a set of size $k>1$, any $k-1$ copies have at least $k$ neighbors by minimality. Thus the set has exactly $k$ neighbors, and Hall's theorem matches all of them to distinct copies.
+
+For each represented prime choose a residue avoiding the at most $q-1$ matched residues modulo $q$. Irredundancy gives an integer covered only by a selected neighbor. Change it to the chosen residues, preserving its residues modulo every nonneighbor. This is possible by the Chinese remainder theorem since the selected primes are coprime to the nonneighbors' least common multiple. The resulting integer is uncovered.
+
+[Hall's theorem](Hall.lean), the [matching step](Assign.lean), the [residue changes](Shift.lean) and the [integer conclusion](Reduction.lean) are proved in Lean. The theorem also applies to any irredundant subcover, with $S$ chosen from that subcover.
+
+## Verification
+
+Run `bash check.sh` with Lean 4.19.0 and its standard library. [The density bound](Seven.lean) uses a common period divisible by $5040\cdot10^7$, with no bound on the exponents or the size of the finite family. [The integer statements](Integers.lean) accept signed residues. All finite inequalities and divisor witnesses are checked in Lean. No external search result is assumed.
