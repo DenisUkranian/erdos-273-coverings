@@ -5,7 +5,7 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 export LEAN_PATH="$out"
 lean --version
-for mod in Basics Grid Prices Core; do
+for mod in Basics Grid Prices Core Period Euler Table Tail Seven Necessary Integers; do
   lean -o "$out/$mod.olean" "$mod.lean"
 done
 lean Check.lean |tee "$out/axioms"
