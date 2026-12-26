@@ -1,4 +1,16 @@
-# Two conditional reductions for the large moduli
+# Conditional reductions for the large moduli
+
+## Fifteen primes imply 2,169 moduli
+
+Let $N$ count moduli divisible by some prime greater than 103. Suppose every irredundant subcover has at least $k>0$ distinct prime divisors above 103. For any integer $z>103$, the incidence theorem gives
+
+$$
+N\ge 1+(z-1)k-\sum_{103<q<z,\ q\ \mathrm{prime}}(z-q).
+$$
+
+Indeed each selected prime contributes at least $z-1$ except for the indicated deficits, each used at most once. With $k=15$ and $z=181$ the sum of deficits is 532. Thus $N\ge2169$.
+
+[SupportSize.lean](SupportSize.lean) proves the general implication and this specialization, including the prime enumeration. The hypothesis $k\ge15$ for the covering problem still requires the external numerical argument. No bound on $N$ from above is assumed.
 
 ## Fourteen primes imply 1,989 moduli
 

@@ -54,4 +54,4 @@ Run `bash check.sh` with Lean 4.19.0 and its standard library. [The density boun
 
 ## Conditional work
 
-[Two conditional deductions](CONDITIONAL.md) give bounds of 1,183 and 1,989 large-factor moduli from different numerical hypotheses. The script prints both hypotheses. The profile exclusions and the numerical estimates behind them remain outside the Lean proof.
+[The conditional reductions](CONDITIONAL.md) convert any lower bound on the number of large prime divisors of an irredundant subcover into a bound on the number of moduli. In particular, fifteen such primes would require at least 2,169 moduli with a prime factor above 103. The script prints the hypotheses. The numerical proof forcing fifteen primes and the profile exclusions remain outside Lean.

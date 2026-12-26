@@ -2,6 +2,7 @@ import Integers
 import Reduction
 import Conditional
 import Fourteen
+import SupportSize
 #print axioms EP273.core
 #print axioms EP273.seven
 #print axioms EP273.noCoverSeven
@@ -30,3 +31,8 @@ import Fourteen
 #print EP273.Support.FourteenHypothesis
 #check EP273.Support.linearBound
 #check EP273.Support.fromFourteen
+#print axioms EP273.Support.fromCount
+#print axioms EP273.Support.fromFifteen
+#print EP273.Support.CountHypothesis
+#check EP273.Support.fromCount
+#check EP273.Support.fromFifteen
