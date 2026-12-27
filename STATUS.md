@@ -9,7 +9,7 @@ The question remains open in this project.
 | Translation and all three pair exchanges give one of 24 full parity profiles | Lean |
 | Exact loss identity, cylinder bound and residue-independent upper bound on total loss | Lean |
 | A private point in every subfamily containing a movable smooth class, after one simultaneous choice | Lean |
-| Prime incidence inequality for irredundant covers | Lean |
+| [Simultaneous incidence for arbitrary prime powers and every exponent interval](PrimePowers.lean) | Lean |
 | Unbounded final comparison for prime steps above 20 million under the stated charge and growth inequalities | Lean |
 | Absorbing the remaining mass by a designated list of moduli | Lean |
 | [Some modulus has a prime factor between 11 and 29](GAP.md) | Computer-assisted proof with two external calculations and an Euler product argument |

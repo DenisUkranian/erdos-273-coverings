@@ -61,19 +61,21 @@ $$
 
 Use 1962 or 2400 in the same expression for the other conclusions. Each additional class covers at most $1/M$ of the integers. [ProfileDensity.lean](ProfileDensity.lean) proves these bounds, including the reciprocal inequality for signed integer covers. [ProfileBudget.lean](ProfileBudget.lean) applies them to the full loss comparison.
 
-## A simultaneous bound for prime divisors
+## A simultaneous bound for prime powers
 
-**Theorem 2.** Take any finite irredundant covering of the integers and any nonempty set $S$ of primes dividing its moduli. Let $N(S)$ count the moduli divisible by at least one member of $S$. Then
+**Theorem 2, verified in Lean.** Let $S$ be any nonempty set of distinct prime powers dividing the moduli of a finite irredundant covering. Let $N(S)$ count the moduli divisible by some member of $S$, each counted once. Then
 
 $$
-N(S)\ge 1+\sum_{q\in S}(q-1).
+N(S)\ge 1+\sum_{p^e\in S}(p-1).
 $$
 
-**Proof.** Give each $q$ exactly $q-1$ copies, each adjacent to the moduli divisible by $q$. If the bound fails, take a smallest nonempty set of copies with at most as many neighbors as copies. Each copy has a neighbor. For a set of size $k>1$, any $k-1$ copies have at least $k$ neighbors by minimality. Thus the set has exactly $k$ neighbors, and Hall's theorem matches all of them to distinct copies.
+In particular, if $p^{k+n}$ occurs as a divisor and $n\ge1$, at least $1+n(p-1)$ moduli are divisible by $p^{k+1}$. Take the powers with exponents $k+1,\ldots,k+n$.
 
-For each represented prime choose a residue avoiding the at most $q-1$ matched residues modulo $q$. Irredundancy gives an integer covered only by a selected neighbor. Change it to the chosen residues, preserving its residues modulo every nonneighbor. This is possible by the Chinese remainder theorem since the selected primes are coprime to the nonneighbors' least common multiple. The resulting integer is uncovered.
+**Proof.** Give each $d=p^e$ exactly $p-1$ copies, adjacent to the multiples of $d$. If the bound fails, take a smallest nonempty set of copies with at most as many neighbors as copies. A singleton has a neighbor. For a set of size $k>1$, any $k-1$ copies have at least $k$ neighbors by minimality. Thus the set has exactly $k$ neighbors, and [Hall's theorem](Hall.lean) matches all of them to distinct copies.
 
-[Hall's theorem](Hall.lean), the [matching step](Assign.lean), the [residue changes](Shift.lean) and the [integer conclusion](Reduction.lean) are proved in Lean. The theorem also applies to any irredundant subcover, with $S$ chosen from that subcover.
+Start with a point covered only by a selected neighbor. Process the represented powers in increasing order. At $d=p^e$, take $L$ to be the least common multiple of the nonneighbor moduli and all previously processed powers. None is divisible by $d$, so $d$ does not divide $L$. The points $x+iL$ for $0\le i<p$ are distinct modulo $d$. Choose one avoiding the at most $p-1$ residues of the moduli matched to copies of $d$. This preserves all earlier choices and avoids the nonneighbors. The resulting integer is uncovered.
+
+[PrimePowers.lean](PrimePowers.lean) proves the local bound and the exponent interval corollary for signed residues. The code constructs a suitable common multiple directly. The original [prime-only argument](Reduction.lean) is its special case.
 
 **Corollary.** If an irredundant cover uses $k$ distinct prime divisors above 103, the number $N$ of moduli with such a divisor satisfies $N\ge178k-503$. Indeed the thirteen primes strictly between 103 and 179 have total deficit $\sum(179-q)=504$. All larger primes contribute at least 178 each. See [linearBound](Fourteen.lean).
 

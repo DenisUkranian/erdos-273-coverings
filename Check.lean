@@ -1,3 +1,4 @@
+import PrimePowers
 import ProfileBudget
 import PrivatePoints
 import Ranks
@@ -128,3 +129,8 @@ import SupportSize
 #check EP273.Distortion.outerBudget
 #print axioms EP273.Distortion.reserve71
 #check EP273.Distortion.reserve71
+#print axioms EP273.Marriage.Digits.incidenceZ
+#print axioms EP273.Marriage.Digits.localBound
+#print axioms EP273.Marriage.Digits.layers
+#check EP273.Marriage.Digits.localBound
+#check EP273.Marriage.Digits.layers
