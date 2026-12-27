@@ -4,6 +4,19 @@
 
 For a finite family of **distinct** moduli $M=p-1$ with $p\ge5$ prime, can one residue class per modulus cover all integers? This project gives necessary conditions. The question remains open here. See the [verification status](STATUS.md).
 
+## What must already happen below a given size?
+
+**Computer-assisted theorem.** These subfamilies of every proposed cover must already cover the indicated fractions of the integers. Each row imposes both cutoffs at once.
+
+| Modulus at most | Largest prime factor at most | Coverage exceeds |
+|---:|---:|---:|
+| $2^{32}$ | 509 | 96.20% |
+| $2^{48}$ | 4,999 | 99.15% |
+| $2^{64}$ | 11,657 | 99.80% |
+| $2^{96}$ | 65,521 | 99.97% |
+
+The third row must cover at least **98% of the holes left by all 7-smooth classes**. The [proof and 12 exact bounds](COMPACT.md) use a cubic moment to control the unbounded tail. No profile assumptions enter the calculation.
+
 ## A finite necessary test
 
 **Computer-assisted theorem.** Keep only moduli $m\le2^{768}$ whose prime factors are all at most $2^{52}$. In any covering, these classes alone must miss at most $486928/10^{15}$ of the integers. At least **13,093** of the retained moduli must have a prime factor above 7. [Proof and checks](FINITE.md) control both remainders independently of the number and size of all omitted moduli.

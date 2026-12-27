@@ -15,7 +15,12 @@ using namespace std;
 using I=int64_t;
 using Z=__int128_t;
 constexpr I S=1000000000000000LL;
-constexpr int START=19, W=15015, Y=30000000, T=160000, F=170, K=1024;
+constexpr int START=19, W=15015, T=160000, K=1024;
+#ifdef EP273_COMPACT
+constexpr int F=512, Y=2000000000;
+#else
+constexpr int F=170, Y=30000000;
+#endif
 constexpr int STOP=20000, LAST=20000000, U=256;
 I up(Z x,Z y) {
     assert(x>=0 && y>0);
@@ -70,7 +75,7 @@ Curve compute(int t,bool wheel) {
     for(int i=0;i<int(d.size());i++) {
         I x=2LL*d[i]*t+1;
         c[i]=wheel?gcd(x,I(W))==1:allowed(x);
-        if(!c[i]) g.mean-=S/(2*d[i]);
+        if(!c[i]) g.mean-=S/(2LL*d[i]);
     }
     for(auto [i,j]:edges) c[i]+=c[j];
     I v=105*S/4;
@@ -131,6 +136,7 @@ void prepare(bool wide) {
         exact.emplace(i,compute(i,false));
     cout<<"smooth "<<d.size()<<" "<<upper(0)<<" "<<second<<endl;
 }
+#ifndef EP273_COMPACT
 // For ranks two and three, explicitly charge the primes before restart.
 // At higher ranks the caller supplies the bound for that initial segment.
 I check(int restart,int first=0,int next=0,int k0=0,int fixed=0) {
@@ -220,3 +226,4 @@ int main(int argc,char **argv) {
         assert(charge+prefix[k]<limit);
     }
 }
+#endif

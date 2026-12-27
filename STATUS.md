@@ -4,7 +4,7 @@ The question remains open in this project.
 
 | Claim | Verification |
 |---|---|
-| [Necessary density and count inside the cutoffs $2^{768}$ and $2^{52}$](FINITE.md) | Computer-assisted proof. Lean checks the split, general tail comparison and conclusions from explicit price and product bounds |
+| [Density below twelve pairs of size and prime cutoffs](COMPACT.md) | Computer-assisted proof. Lean checks the cubic inequality, unbounded comparison, split and all twelve conclusions from explicit estimates. The numerical estimates are external |
 | [The 7-smooth part misses at least 0.037664976, greater than $1/27$](ExtraSavings.lean) | Lean |
 | At least 0.097760214 is missed for the five outer profiles and the pair. At least 0.098962099 for 121121, 0.105708130 for 121111 and 0.18466 for 111111 | Lean |
 | Translation and all three pair exchanges give one of 24 full parity profiles | Lean |

@@ -1,3 +1,4 @@
+import Compact
 import Refund
 import Finite
 import Threshold
@@ -194,3 +195,13 @@ import SupportSize
 #print axioms EP273.Ledger.restore
 #print axioms EP273.Ledger.corrected
 #check EP273.Ledger.corrected
+#print axioms EP273.Cubic.loss
+#check EP273.Cubic.loss
+#print axioms EP273.Cubic.unbounded
+#check EP273.Cubic.unbounded
+#print axioms EP273.Compact.test
+#check EP273.Compact.test
+#print axioms EP273.Compact.table
+#check EP273.Compact.table
+#print axioms EP273.Compact.comparison
+#print EP273.Compact.rates
