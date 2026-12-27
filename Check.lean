@@ -1,3 +1,5 @@
+import Cover24
+import Smooth24
 import Compact
 import Refund
 import Finite
@@ -205,3 +207,17 @@ import SupportSize
 #check EP273.Compact.table
 #print axioms EP273.Compact.comparison
 #print EP273.Compact.rates
+#print axioms EP273.Ledger.checkpoint
+#check EP273.Ledger.checkpoint
+#print axioms EP273.RowProof.shared28
+#check EP273.RowProof.shared28
+#print axioms EP273.RowProof.density24
+#check EP273.RowProof.density24
+#print axioms EP273.RowProof.reciprocal24
+#check EP273.RowProof.reciprocal24
+#print axioms EP273.RowProof.strict24
+#check EP273.RowProof.strict24
+#print axioms EP273.RowProof.cover24
+#check EP273.RowProof.cover24
+#print axioms EP273.Distortion.budget24
+#check EP273.Distortion.budget24

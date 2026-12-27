@@ -42,6 +42,9 @@ def main():
              'three/wins':160740, 'million/wins':160740,
              'records/trees':159968, 'records/extra835':159835, 'records/bonus':159755,
              'records/nine835.r':159835,'records/strong922.r':159922}
+    batch = {'records/plain':159755, 'records/nine.r':159755,
+             'records/nine698.r':159698, 'records/plus668.r':159668}
+    costs.update(batch)
     parts = read('branches.tsv')
     assert len(parts) == len({(r['id'], r['residues']) for r in parts}) == 73
     assert Counter(r['id'] for r in parts) == {'6778':2, '7314':9, '7316':9,
@@ -72,8 +75,6 @@ def main():
             assert pieces and row['status'] == 'excluded' and profile=='121221'
             assert min(int(p['threshold_1e6']) for p in pieces)==int(row['bound_1e6'])
             assert sum(int(p['vertices']) for p in pieces)==int(row['vertices'])
-            if row['id'] in ('4133','4705','4708','4936'):
-                recent[profile] += 1
             fresh[profile] += 1
             vertices += int(row['vertices'])
             continue
@@ -81,7 +82,7 @@ def main():
             assert row['status'] == 'excluded' and int(row['bound_1e6']) == costs[source]
             assert int(row['vertices']) > 0
             fresh[profile] += 1
-            if source.startswith('records/'):
+            if source in batch:
                 recent[profile] += 1
             new_counts[source] += 1
             new_vertices[source] += int(row['vertices'])
@@ -123,12 +124,13 @@ def main():
         a, b, c, d, e, f, g = [sum(t.values()) if p=='all' else t[p] for t in (old,first,second,latest,private,fresh,pending)]
         h = sum(recent.values()) if p=='all' else recent[p]
         assert list(map(int,list(row.values())[1:])) == [a+b+c+d+e+f+g, h+g, h, a+b+c+d+e+f, g]
-    assert [sum(t.values()) for t in (old, first, second, latest, private, fresh, pending)] == [760, 33, 72, 93, 1, 237, 3103]
-    assert [new_counts[k] for k in costs] == [20, 10, 31, 28, 21, 1, 42, 16, 8, 2, 1, 28, 7, 7, 6, 2]
+    assert [sum(t.values()) for t in (old, first, second, latest, private, fresh, pending)] == [760, 33, 72, 93, 1, 269, 3071]
+    assert [new_counts[k] for k in costs] == [20, 10, 31, 28, 21, 1, 42, 16, 8, 2, 1, 28, 7, 7, 6, 2, 5, 2, 12, 13]
     assert [new_vertices[k] for k in costs] == [189483, 90882, 466559, 390092, 78588, 45869, 506658, 132189, 67894, 46762, 31644,
-                                                457525, 93949, 121500, 27388, 5548]
-    assert vertices == 6110660 and current == 924656
-    print('All 4299 masks matched. 1196 reported exclusions, 3103 open rows in 17 profiles.')
+                                                457525, 93949, 121500, 27388, 5548,
+                                                118369, 11899, 70539, 80707]
+    assert vertices == 6392174 and current == 924656
+    print('All 4299 masks matched. 1228 reported exclusions, 3071 open rows in 17 profiles.')
 
 
 if __name__ == '__main__':

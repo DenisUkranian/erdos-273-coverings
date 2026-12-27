@@ -5,8 +5,9 @@ The question remains open in this project.
 | Claim | Verification |
 |---|---|
 | [Density below twelve pairs of size and prime cutoffs](COMPACT.md) | Computer-assisted proof. Lean checks the cubic inequality, unbounded comparison, split and all twelve conclusions from explicit estimates. The numerical estimates are external |
-| [The 7-smooth part misses at least 0.037664976, greater than $1/27$](ExtraSavings.lean) | Lean |
+| [The 7-smooth part misses at least 0.041868845, greater than $1/24$](Smooth24.lean) | Lean |
 | At least 0.097760214 is missed for the five outer profiles and the pair. At least 0.098962099 for 121121, 0.105708130 for 121111 and 0.18466 for 111111 | Lean |
+| The [signed cover theorem](Cover24.lean) forces reciprocal mass greater than $1/24$ outside the smooth part | Lean |
 | Translation and all three pair exchanges give one of 24 full parity profiles | Lean |
 | Exact loss identity, cylinder bound and residue-independent upper bound on total loss | Lean |
 | A private point in every subfamily containing a movable smooth class, after one simultaneous choice | Lean |
@@ -43,7 +44,9 @@ The 24 profiles consist of five outside the tracked group and 19 in it. A single
 
 The tracked list began with 4,299 rows. After the 3,892-row checkpoint two batches removed 208 and 96 rows with 58 in common. Further batches removed 85 and 22 rows. The latter includes row 7863 from a separate run. Counting it once gives 3,539 rows. Two further batches removed 16 and 18 rows with only row 4658 in common. The 33 retained trees have 703,879 vertices. Another 72 exclusions with 539,428 vertices left 3,434 rows. A further 93 exclusions include row 5400 in profile 121221. Their whole-row trees have 924,656 vertices. [The whole-row replay for 4499](replay/README.md) adds 589,220 vertices and verifies 22,210 private-point rejections by a separate direct test. The next batch supplied 111 results, one of them an alternative proof for 4499. Keeping the previous tree for 4499 adds 110 exclusions. Row 8401 and 69 further exclusions give 3,160 remaining rows. Replaying the unrestricted trees for rows 5675, 5676 and 5677 from the parallel ThreeTests and 940800 searches adds 78,406 vertices and three distinct exclusions in 121222.
 
-The latest batch reports 57 exclusions relative to 3,160. The three in 121222 just listed are duplicates. Adding the other 54 gives **1,196 reported exclusions and 3,103 open rows in 17 profiles**. The 502 retained trees since the 3,539-row checkpoint have 6,110,660 vertices. [Profile counts](profiles.tsv) give the exact split. Under the numerical assumptions, profiles 121111 and 121121 have no remaining row. The seven open rows in 121221 are 4131, 4132, 4134, 6197, 6198, 6199 and 6200. A surviving row does not establish that a cover exists.
+The following batch reports 57 exclusions relative to 3,160. The three in 121222 just listed are duplicates. Adding the other 54 gives 3,103 open rows.
+
+The next batch adds 32 whole rows with 281,514 vertices. Twenty-three are in 121222. This gives **1,228 reported exclusions and 3,071 open rows in 17 profiles**. The 534 retained trees since the 3,539-row checkpoint have 6,392,174 vertices. [Profile counts](profiles.tsv) give the exact split. Under the numerical assumptions, profiles 121111 and 121121 have no remaining row. The seven open rows in 121221 are 4131, 4132, 4134, 6197, 6198, 6199 and 6200. A surviving row does not establish that a cover exists.
 
 **Correction to the historical loss accounting.** The estimates used in the 3,230 and 3,160 batches may count an improvement at 257 twice. Undo the earlier replacements at 239, 241, 251 and 257 before applying the later deductions. [Refund.lean](Refund.lean) checks the sum of the four refunds and both exact comparisons. To each of the input fractions `full` and `late` add `refund` and subtract
 
@@ -51,9 +54,11 @@ $$
 (7708054918556+639821261154+388459711102+241163647241)/2^{55}.
 $$
 
-The resulting bounds before geometric deductions are strictly below 0.159754788846 for the full loss above 7 and 0.040937980468 for the part from 107 onwards. The first is below the smallest new tree threshold, 0.159755. The validity and disjointness of the underlying estimates remain assumptions here. No unconditional result in this repository uses this accounting.
+The resulting bounds before geometric deductions are strictly below 0.159754788846 for the full loss above 7 and 0.040937980468 for the part from 107 onwards. These are the bounds used at 3,103 rows.
 
-For the seven reported exclusions in 121221, [branches.tsv](branches.tsv) records 2, 9, 9, 31, 7, 10 and 5 representatives for rows 6778, 7314, 7316, 4133, 4705, 4708 and 4936 in that order. The ledger gives the minimum threshold of each row's branches and the sum of their vertex counts. Partial searches which do not account for a full row do not count as exclusions.
+At 3,071 rows the reported further deductions are $(3138441795338+441549972696)/2^{55}$. The first comes from 30 jobs below 20,000 and the second from the sieve extension above 20,000. Applied once to each exact corrected fraction, they give strict upper bounds 0.159655424114 and 0.040838615736. The former is below 0.159656. Applying a separate geometric deduction of $6755399442/2^{48}$ gives 0.159631424114 and 0.040814615736. Tree thresholds must be compared before this geometric deduction. The theorem `EP273.Ledger.checkpoint` checks all four roundings. The validity and disjointness of the underlying estimates remain assumptions here. No unconditional result in this repository uses this accounting.
+
+For the seven reported exclusions in 121221, [branches.tsv](branches.tsv) records 2, 9, 9, 31, 7, 10 and 5 representatives for rows 6778, 7314, 7316, 4133, 4705, 4708 and 4936 in that order. The ledger gives the minimum threshold of each row's branches and the sum of their vertex counts. Partial searches which do not account for a full row do not count as exclusions. In particular the latest supplement for 4131 reports that the only remaining representative for moduli 28, 42 and 70 is $(2,5,6)$. All 24 subtree records in that supplement leave 4131 open.
 
 [The row ledger](ledger.tsv) lists all 4,299 reported starting rows and the ten residues defining each one. Run `python3 ledger.py` to match every free mask against the independent density enumeration, check that there are no duplicates and reproduce the profile counts. Row IDs come from the historical enumeration. The independent search may enumerate masks in a different order. The 760 oldest exclusions are inherited inputs. The row labels and vertex counts do not certify the trees.
 

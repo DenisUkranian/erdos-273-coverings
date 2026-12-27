@@ -32,14 +32,24 @@ theorem restore : same refund
 
 /-- x + refund - deductions is strictly below n trillionths,
 and rounding up to a whole trillionth gives exactly n. -/
-def check (x : Q) (n : Nat) : Bool :=
+def check (x : Q) (n : Nat) (credits : Q := deductions) : Bool :=
   let y := plus x refund
-  let z := plus deductions (n, 10^12)
-  let u := plus deductions (n-1, 10^12)
+  let z := plus credits (n, 10^12)
+  let u := plus credits (n-1, 10^12)
   y.2 > 0 && z.2 > 0 && u.2 > 0 &&
     y.1*z.2 < z.1*y.2 && y.1*u.2 > u.1*y.2
 
 theorem corrected : check full 159754788846 = true ∧ check late 40937980468 = true := by
+  decide +kernel
+
+/-- Two further external deductions. The second covers a separate
+range above 20,000. No geometric discount enters the tree threshold. -/
+def extended : Q := plus deductions (3138441795338 + 441549972696, 2^55)
+
+theorem checkpoint : check full 159655424114 extended = true ∧
+    check late 40838615736 extended = true ∧
+    check full 159631424114 (plus extended (6755399442,2^48)) = true ∧
+    check late 40814615736 (plus extended (6755399442,2^48)) = true := by
   decide +kernel
 
 end EP273.Ledger

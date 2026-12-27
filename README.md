@@ -61,15 +61,15 @@ All other classes after the smooth stage can lose at most $0.087943294453860$ of
 
 ## The 7-smooth obstruction
 
-**Theorem 1, verified in Lean.** The 7-smooth classes miss at least $0.037664976>1/27$ of the integers. For the five outer profiles together with 121111 and 121121 the lower bound is $0.097760214$. For 121111 and 121121 it is $0.098962099$, rising to $0.105708130$ for 121111 and $0.18466$ for 111111. Thus any covering satisfies
+**Theorem 1, verified in Lean.** The 7-smooth classes miss at least $0.041868845>1/24$ of the integers. For the five outer profiles together with 121111 and 121121 the lower bound is $0.097760214$. For 121111 and 121121 it is $0.098962099$, rising to $0.105708130$ for 121111 and $0.18466$ for 111111. Thus any covering satisfies
 
 $$
-\sum_{M:\ P^+(M)>7}\frac1M>\frac1{27},
+\sum_{M:\ P^+(M)>7}\frac1M>\frac1{24},
 $$
 
 where $P^+$ denotes the largest prime factor.
 
-**Proof.** Pad the smooth family with any missing members of $H=\{4,6,10,12,16,18,30,42\}$ and the twelve extra moduli used below. If 12 or 16 has its class inside 4, increase its residue by two. This retains all covered points and all parities.
+**Proof.** Pad the smooth family with any missing members of $H=\{4,6,10,12,16,18,30,42\}$ and the thirteen extra moduli used below. If 12 or 16 has its class inside 4, increase its residue by two. This retains all covered points and all parities.
 
 Write $x=r+6t$ modulo 5040. One row is lost to 6. On each other row let $a,b,c$ indicate parity agreement with the classes for $4,10,16$, and $i,j,k,l$ agreement modulo 6 with those for $12,18,30,42$. The independent coordinates of $t$ modulo $8,3,5,7$ give at least
 
@@ -86,16 +86,23 @@ For [eight more moduli](ExtraSavings.lean) use the full period $R=5040\cdot10^7$
 * If also $D=0$, the same third is guaranteed for each of $100,256,280,400,448,640,700$. Each is divisible by 4 and coprime to 3. On the side of 4 its class either lies in 4 or meets 12 in one third, since the residues of 4 and 12 are distinct modulo 4.
 * If $D=1$ and $C=0$, use a quarter for 100 and 700. Both have greatest common divisor 4 with 16. The same argument uses 16 in place of 12.
 
-The eight extra savings in units of $1/R$ are therefore 0 when $A=1$, then 490575000, 211200000 or 67200000 in the respective cases when $A=0$. Let $J$ be $F$ plus the first four savings, scaled by $10^7$, plus these extra savings. [Checking all 32 choices](ExtraSavings.lean) gives $J\ge16591200000$. The seven specified profiles give at least 19620000000, the pair gives at least 19680575000 and 121111 gives at least 20020575000.
+The extra savings in units of $1/R$ are 0 when $A=1$, then 490575000, 211200000 or 67200000 in the respective cases when $A=0$. Let $J$ be $F$ plus the first four savings, scaled by $10^7$, plus these extra savings. [The first comparison](ExtraSavings.lean) gives $J\ge16591200000$. The seven specified profiles give at least 19620000000, the pair gives at least 19680575000 and 121111 gives at least 20020575000.
+
+**The two lowest scores.** When $A=C=0$ and $D=1$, increase $J$ by 211875000. [The intersection argument](OneIn24.lean) has two cases.
+
+* If $B=0$, a class modulo 28 on the side of 6 loses at least one third. On the other side it either lies in 4 or agrees with 16 modulo four. In the latter case, among 20 consecutive terms of the class, five lie in 16 and four lie in 10. Exactly one lies in both since their index periods are 4 and 5. Thus the guaranteed saving rises from 45 to 60 per 5040. Each of 256 and 448 meets 6 or 10 in at least a fifth of its class. Together the gains are $15\cdot10^7+39375000+22500000=211875000$.
+* If $B=1$, a class modulo 36 on the side of 6 meets 10 in one fifth of its positions. On the other side it lies in 4 or meets 16 in one quarter. This saves at least $28\cdot10^7$ and suffices for the same increase.
+
+Write $J'$ for the resulting score, unchanged in all other cases. [Checking all 32 choices](Smooth24.lean) gives $J'\ge16803075000$.
 
 The sum of reciprocals of all even 7-smooth numbers is $35/16$. The [600 exclusions](Table.lean) belong to $H$, are below 4 or have a divisor witnessing compositeness of $M+1$. Their $\lfloor10^7/M\rfloor$ sum to 18,959,745. Thus
 
 $$
-U_7\ge\frac{J}{R}-\frac{35}{16}+\frac{18959745}{10^7}
-\ge\frac{37664976}{10^9}>\frac1{27}.
+U_7\ge\frac{J'}{R}-\frac{35}{16}+\frac{18959745}{10^7}
+\ge\frac{41868845}{10^9}>\frac1{24}.
 $$
 
-Each additional class covers at most $1/M$ of the integers. [SmoothBands.lean](SmoothBands.lean) proves the reciprocal inequality for signed integer covers and applies the improved bound to the full loss comparison. The stronger special case 111111 follows already from [the first four savings](ProfileDensity.lean).
+Each additional class covers at most $1/M$ of the integers. [Cover24.lean](Cover24.lean) constructs a common period for any such signed integer cover, proves the reciprocal inequality and applies the new bound to the loss comparison. The stronger special case 111111 follows already from [the first four savings](ProfileDensity.lean).
 
 ## A simultaneous bound for prime powers
 
