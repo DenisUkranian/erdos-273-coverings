@@ -48,7 +48,7 @@ def main():
     batch.update({'records/joint28even.r':159573, 'records/joint28odd.r':159573,
                   'records/trialeven0.r':159573, 'Arc107/win':160726})
     costs.update(batch)
-    batch = {'records/J29_02.r': 159410, 'records/J30_00.r': 159363, 'records/W31_04.r': 159324, 'records/J31_00.r': 159324, 'records/Q29.r': 159370, 'records/J29_01.r': 159526, 'records/J29_00.r': 159526, 'records/add30.r': 159324, 'records/J30_01.r': 159363, 'records/J32_00.r': 159210, 'records/J31_01.r': 159235, 'Turn107/win': 160706}
+    batch = {'records/J29_02.r': 159410, 'records/J30_00.r': 159363, 'records/W31_04.r': 159324, 'records/J31_00.r': 159324, 'records/Q29.r': 159370, 'records/J29_01.r': 159526, 'records/J29_00.r': 159526, 'records/add30.r': 159324, 'records/J30_01.r': 159363, 'records/J32_00.r': 159210, 'records/J31_01.r': 159235, 'Turn107/win': 160706, 'Cells107/win': 160694}
     costs.update(batch)
     parts = read('branches.tsv')
     assert len(parts) == len({(r['id'], r['residues']) for r in parts}) == 104
@@ -131,16 +131,17 @@ def main():
         a, b, c, d, e, f, g = [sum(t.values()) if p=='all' else t[p] for t in (old,first,second,latest,private,fresh,pending)]
         h = sum(recent.values()) if p=='all' else recent[p]
         assert list(map(int,list(row.values())[1:])) == [a+b+c+d+e+f+g, h+g, h, a+b+c+d+e+f, g]
-    assert [sum(t.values()) for t in (old, first, second, latest, private, fresh, pending)] == [760, 33, 72, 93, 1, 352, 2988]
-    assert [new_counts[k] for k in costs] == [20, 10, 31, 28, 21, 1, 42, 16, 8, 2, 1, 28, 7, 7, 6, 2, 5, 2, 12, 13, 5, 11, 5, 3, 5, 1, 5, 2, 1, 6, 18, 7, 3, 2, 3, 3, 1, 1]
+    assert [sum(t.values()) for t in (old, first, second, latest, private, fresh, pending)] == [760, 33, 72, 93, 1, 353, 2987]
+    assert [new_counts[k] for k in costs] == [20, 10, 31, 28, 21, 1, 42, 16, 8, 2, 1, 28, 7, 7, 6, 2, 5, 2, 12, 13, 5, 11, 5, 3, 5, 1, 5, 2, 1, 6, 18, 7, 3, 2, 3, 3, 1, 1, 1]
     assert [new_vertices[k] for k in costs] == [189483, 90882, 466559, 390092, 78588, 45869, 506658, 132189, 67894, 46762, 31644,
                                                 457525, 93949, 121500, 27388, 5548,
-                                                118369, 11899, 70539, 80707, 42869, 66426, 49866, 14244, 63925, 117420, 21923, 13451, 19914, 25472, 76673, 38420, 32237, 28603, 12203, 13517, 4232, 191812]
-    assert vertices == 7480747 and current == 924656
+                                                118369, 11899, 70539, 80707, 42869, 66426, 49866, 14244, 63925, 117420, 21923, 13451, 19914, 25472, 76673, 38420, 32237, 28603, 12203, 13517, 4232, 191812, 146453]
+    assert vertices == 7627200 and current == 924656
     exact = read('exact13.tsv')
     live = {r['id']: r['profile'] for r in data if r['status'] == 'open'}
     assert len(exact) == len({r['id'] for r in exact}) == 44
     union = []
+    pairs = set()
     for r in exact:
         assert live[r['id']] == r['profile']
         opts = list(map(int, r['unresolved_masks'].split(',')))
@@ -149,10 +150,34 @@ def main():
         forced = [m for j,m in enumerate([96,100,108,150,162,192]) if all(k & (1 << j) for k in opts)]
         assert forced == list(map(int, r['forced_small'].split(',')))
         union.extend(opts)
+        pairs.update((int(r['id']), k) for k in opts)
     assert len(union) == 244
     assert max(int(r['conditional_largest_E']) for r in exact) == 2916
     print('Size 13 ledger matched. 244 candidate pairs across 44 open rows.')
-    print('All 4299 masks matched. 1311 reported exclusions, 2988 open rows in 17 profiles.')
+    records = (base/'trees13.tsv').read_text().splitlines()
+    vertices13 = 0
+    for line in records:
+        a = list(map(int, line.split()))
+        assert len(a) == 25 and a[1] == 1 and a[2] == 1+a[3] > 0 and a[-3:-1] == [13,6]
+        vertices13 += a[2]
+        pairs.remove((a[0], a[-1]))
+    assert len(records) == 99 and vertices13 == 82329
+    survivors = read('survivors13.tsv')
+    ids = [int(r['id']) for r in survivors]
+    assert ids == sorted(set(i for i,m in pairs))
+    for r in survivors:
+        assert live[r['id']] == r['profile']
+        masks = sorted(m for i,m in pairs if i == int(r['id']))
+        assert masks == list(map(int, r['unresolved_masks'].split(',')))
+        assert len(masks) == int(r['patterns'])
+        small = [96,100,108,150,162,192]
+        forced = [m for j,m in enumerate(small) if all(k & (1 << j) for k in masks)]
+        assert forced == list(map(int,r['forced_small'].split(',')))
+        assert 96 in forced and all(k & 6 for k in masks)
+    assert Counter(live[str(i)] for i in ids) == {'121212':12,'122112':5}
+    assert Counter(live[str(i)] for i,m in pairs) == {'121212':121,'122112':24}
+    print('Size 13 update matched. 99 trees, 82329 vertices, 145 pairs across 17 rows.')
+    print('All 4299 masks matched. 1312 reported exclusions, 2987 open rows in 17 profiles.')
 
 
 if __name__ == '__main__':

@@ -46,7 +46,11 @@ The question remains open in this project.
 
 ## The 19-profile computation
 
-**Latest conditional count.** The 2,988-row supplement and the separate Turn107 calculation agree on the removal of row 8725. The [ledger](ledger.tsv) counts it once. Of the 4,299 starting rows, 1,311 have reported exclusions. There are 2,988 open rows in 17 profiles. Only 121111 and 121121 have no open row in this group. The new 53 entries since 3,041 rows have 733,823 vertices, bringing the sum of the recorded counts since 3,539 rows to 7,480,747. The six remaining rows in 121221 are 4132, 4134, 6197, 6198, 6199 and 6200. See the [profile counts](profiles.tsv) and [conditional bounds](GAP13.md).
+**Latest conditional count.** Of the 4,299 starting rows, 1,312 have reported exclusions. This leaves 2,987 open rows in 17 profiles. Only 121111 and 121121 have no open row in this group. The 54 entries since 3,041 rows have 880,276 vertices, bringing the sum of the recorded counts since 3,539 rows to 7,627,200. The six remaining rows in 121221 are 4132, 4134, 6197, 6198, 6199 and 6200. See the [profile counts](profiles.tsv).
+
+The 2,988-row supplement and Turn107 both remove 8725. The [ledger](ledger.tsv) counts it once. All 3,410 open rows of Cells107 match the original ten residues. Intersecting the open lists removes one further row, 8721 in 121212 with residues $(0,1,0,3,2,3,2,6,18,42)$. Its replay at 160694 reproduced 146,453 vertices and 146,452 edges. The two price checks on that separate baseline also passed, giving bounds 0.160693611032 and 0.041876802653. Its price credit is not added to the 2,988-row estimates.
+
+**Exactly thirteen selected smooth moduli outside the divisors of 5040.** The [additional forest calculation](GAP13.md#additional-search) reduces the candidate table from 244 pairs in 44 rows to 145 in 17 rows across two profiles. These are conditional restrictions on the size of the smooth family. They make no further changes to the whole-row count.
 
 This is a progress record. The historical numerical inputs have not all been derived in Lean or included in this repository. A profile records the parities of the residues for $4,6,10,12,16,18$ after normalization, with 1 for even and 2 for odd. Rows refine these six choices by fixing the initial ten residues.
 
