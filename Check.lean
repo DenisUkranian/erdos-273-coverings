@@ -1,3 +1,4 @@
+import Fees
 import Nine
 import PrimePowers
 import ProfileBudget
@@ -141,3 +142,10 @@ import SupportSize
 #check EP273.Distortion.Alignment.compress
 #check EP273.Support.fromNine
 #print EP273.Support.rankNine
+#print axioms EP273.Distortion.Fees.price
+#print axioms EP273.Distortion.Fees.restore
+#print axioms EP273.Distortion.Fees.necessary
+#check EP273.Distortion.Fees.price
+#check EP273.Distortion.Fees.restore
+#check EP273.Distortion.Fees.necessary
+#print EP273.Distortion.Fees.comparison

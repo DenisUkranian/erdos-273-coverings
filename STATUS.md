@@ -19,6 +19,8 @@ The question remains open in this project.
 | [Alignment of weighted hits under conditional mass bounds, including products](Alignment.lean) | Lean |
 | [Prime divisors four through nine above 7 at most 700, 1200, 2000, 3000, 5000 and 25000](NINE.md) | Computer-assisted proof, density and finite charges outside Lean |
 | [At least 213 moduli with a factor between 11 and 25000, given the ninth rank](Nine.lean) | Lean implication |
+| [Charging all subsets and removing groups whose marginal cost fits the fee](Fees.lean) | Lean |
+| [At least 12,843 moduli with a prime divisor above 7](COUNT.md) | Computer-assisted proof. Lean checks the count given the two mass comparisons |
 | 871 holes at the optimum on the admissible divisors of 5040 | Exhaustive Python calculation |
 | The 7-smooth part misses at least $12/125$ for **all** placements | Python and C++ enumeration |
 | Sixteen distinct largest prime factors above 103 are necessary | Conditional numerical argument, outside Lean |
