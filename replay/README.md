@@ -1,0 +1,9 @@
+# Row 4499 of profile 121221
+
+Run `bash replay/check.sh` from the repository root with Python 3, GNU C++17, tar and xz. Allow several minutes. The full tree starts with residues $(0,1,0,3,1,0,5,6,13,2)$ at moduli $(4,6,10,12,16,18,30,36,40,60)$. There are no other fixed classes. The [result](whole) gives the row, forced prefix length, success flag, vertices, edges, two initial charge totals and private-point rejections.
+
+**Status.** This is a conditional numerical exclusion. The [allocation](Allocation.md), [price](Price.md), compression and normalization estimates and inherited lookup tables are external inputs. The pre-geometry threshold is $160762/10^6$. The archive contains the 13,700 initial masks, the price and geometry tables and two sets of flow certificates. It contains no executable code. Only the new whole-row tree is replayed. Earlier rows in the [ledger](../ledger.tsv) are separate.
+
+**Private points.** Pad the 26 branch classes and freeze the ten initial residues. The [Lean reduction](../PrivatePoints.lean) gives one choice retaining coverage for which every branch class has a private point in the family of 36. It remains private in every prefix containing that class. These conditions are preserved by the digit permutations used in the search.
+
+The program records the selected branch indices for each signed intersection term. Omitting terms involving index $j$ computes the free count without that class. Subtracting the full free count gives the number of its private points. For every rejection, a separate loop over the entire selected class modulo 907200 verifies directly that each point is covered either by the initial ten or by another selected branch. The tree has 589,220 vertices, 589,219 edges and 22,210 additional rejections of this kind. The numerical traversal is outside Lean.

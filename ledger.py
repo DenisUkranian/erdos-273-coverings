@@ -34,7 +34,7 @@ def main():
     ids = [int(d['id']) for d in data]
     assert ids == sorted(set(ids)) and len(ids) == 4299
     assert min(ids) >= 0 and max(ids) < len(all_masks)
-    old, first, second, latest, pending = (Counter() for _ in range(5))
+    old, first, second, latest, private, pending = (Counter() for _ in range(6))
     vertices = current = 0
     for row in data:
         r = [int(row[str(m)]) for m in initial]
@@ -44,7 +44,13 @@ def main():
         assert not any(sides[i]+sides[j] == '12' for i,j in [(1,3),(5,7),(6,9)])
         all_masks.remove(mask(r))
         profile = row['profile']
-        source = row['ledger']
+        source = row['ledger'].removeprefix('parent/')
+        if source == 'private/whole':
+            assert row['id'] == '4499' and row['status'] == 'excluded'
+            assert row['bound_1e6'] == '160762' and row['vertices'] == '589220'
+            private[profile] += 1
+            vertices += int(row['vertices'])
+            continue
         if source in ('pending', 'parent/inherited through 160993'):
             assert row['vertices'] == row['bound_1e6'] == 'NA'
             if source == 'pending':
@@ -69,14 +75,14 @@ def main():
     totals = read('profiles.tsv')
     assert totals[-1]['profile'] == 'all'
     assert len(totals) == 20 and len(pending) == 17
-    assert {t['profile'] for t in totals[:-1]} == set(old+first+second+latest+pending)
+    assert {t['profile'] for t in totals[:-1]} == set(old+first+second+latest+private+pending)
     for row in totals:
         p = row['profile']
-        a, b, c, d, e = [sum(t.values()) if p=='all' else t[p] for t in (old,first,second,latest,pending)]
-        assert list(map(int,list(row.values())[1:])) == [a+b+c+d+e, d+e, d, a+b+c+d, e]
-    assert [sum(t.values()) for t in (old, first, second, latest, pending)] == [760, 33, 72, 93, 3341]
-    assert vertices == 1243307+924656 and current == 924656
-    print('All 4299 masks matched. 958 reported exclusions, 3341 open rows in 17 profiles.')
+        a, b, c, d, e, f = [sum(t.values()) if p=='all' else t[p] for t in (old,first,second,latest,private,pending)]
+        assert list(map(int,list(row.values())[1:])) == [a+b+c+d+e+f, e+f, e, a+b+c+d+e, f]
+    assert [sum(t.values()) for t in (old, first, second, latest, private, pending)] == [760, 33, 72, 93, 1, 3340]
+    assert vertices == 1243307+924656+589220 and current == 924656
+    print('All 4299 masks matched. 959 reported exclusions, 3340 open rows in 17 profiles.')
 
 
 if __name__ == '__main__':
