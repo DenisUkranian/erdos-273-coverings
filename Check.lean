@@ -1,3 +1,4 @@
+import TwoPrimes
 import Cover20
 import Pair107
 import Twelve
@@ -315,3 +316,20 @@ import SupportSize
 #check EP273.RowProof.cover20
 #print axioms EP273.Distortion.budget20
 #check EP273.Distortion.budget20
+#print axioms EP273.Distortion.balanceAt
+#print axioms EP273.Distortion.liveIff
+#print axioms EP273.Distortion.targetIff
+#print axioms EP273.Distortion.packing
+#print axioms EP273.Distortion.weightedZ
+#print axioms EP273.Rotation.sliceBound
+#print axioms EP273.Rotation.marginal
+#print axioms EP273.Rotation.remaining
+#print axioms EP273.Rotation.complete
+#print axioms EP273.Rotation.density
+#print axioms EP273.Rotation.uniform
+#print axioms EP273.Rotation.twoPrimes
+#print axioms EP273.Rotation.twentyThree
+#check EP273.Distortion.weightedZ
+#check EP273.Rotation.density
+#check EP273.Rotation.twoPrimes
+#check EP273.Rotation.twentyThree

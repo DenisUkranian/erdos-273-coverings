@@ -47,3 +47,18 @@ Indeed, expand the square of the projected load. Each ordered pair tests an inte
 [Pairs.lean](Pairs.lean) proves the second moment estimate. [Budget.lean](Budget.lean) adds the step bounds over arbitrary finite lists with integer rounding down in the scaled units. [ProfileBudget.lean](ProfileBudget.lean) proves that a cover starting with an admissible 7-smooth family on the specified common period $L$ must have budget at least $0.0334745\,L\prod_i D_i$. This bound has no residue inputs. [The stronger comparison](Cover20.lean) increases the universal coefficient to $88506643/1764000000$. On each of the five outer profiles the earlier proof already gives $12/125$.
 
 **Example.** Take $L=5040\cdot10^7$, one step of size 11 with cap $3/2$, and only the moduli $22,66,88,198,330,352,396,462$. [Example.lean](Example.lean) checks that the normalized budget lies strictly between 0.023 and 0.024. The new universal threshold rules out completing the smooth part with this step alone. Larger lists can exceed the threshold. A large upper bound gives no lower bound on actual loss.
+
+## The exact remaining target
+
+Fix an initial period $L$, initial labels $H$, a set $J$ of additional moduli dividing $L$, and any legal tail schedule. Let $A$ be the residues missed by $H$. Compute the tail alone on each $x\\in A$. Write $D$ for its common scale, $e_x$ for its loss and $b_x=D-e_x$.
+
+[The fibre theorem](Fibre.lean) proves that $b_x>0$ exactly when the tail misses some integer on $x+L\\mathbb N$. Conservation gives the identity by induction, and every surviving child receives positive mass. Hence a cover is equivalent to covering the finite target $\\{x\\in A:b_x>0\\}$ by $J$. In particular that target does not depend on the choice of positive legal caps.
+
+For arbitrary root prices $0\\le w_x\\le W$, charge each modulus $m\\in J$ the sum $f_m$ of $w_x b_x$ at its hits in $A$, ignoring a hit whenever any designated smaller member of $J$ also hits there. Every target point is charged at least once by its smallest hitting modulus. All smaller members may be designated, in which case each point is charged exactly once.
+
+Let $r$ be a nonnegative integer. Any $m$ with $f_m>r$ satisfies $m\\le WDL/(r+1)$ since there are only $L/m$ points in its class. Given a finite pool $P$ containing all such labels and upper bounds $c_m\\ge f_m$ on them, a cover requires
+$$
+D\\sum_{x\\in A} w_x \\le
+\\sum_{x\\in A} w_x e_x + |J|r + \\sum_{m\\in P}(c_m-r)_+ .
+$$
+Indeed, sum the charges and use $f_m\\le r+(f_m-r)_+$. [Packing](Packing.lean) proves the threshold argument and [Weighted](Weighted.lean) proves the signed implication with the automatic cutoff. These are uniform necessary conditions. A numerical choice of prices that rules out every placement is still missing.

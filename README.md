@@ -4,6 +4,10 @@
 
 For a finite family of **distinct** moduli $M=p-1$ with $p\ge5$ prime, can one residue class per modulus cover all integers? This project gives necessary conditions. The question remains open here. See the [verification status](STATUS.md).
 
+## A uniform result verified in Lean
+
+**Theorem.** Allow an arbitrary additional prime $q>7$ besides $2,3,5,7$. The eligible moduli supported on these five primes miss **more than 1/1000** of the integers for every placement and all exponents. Hence any cover needs at least two different prime divisors above 7 and at least 23 moduli containing such a prime. [Short proof](ROTATION.md) · [Signed theorem](TwoPrimes.lean) · [Weighted extension](DISTORTION.md#the-exact-remaining-target).
+
 ## What must already happen below a given size?
 
 **Computer-assisted theorem.** These subfamilies of every proposed cover must already cover the indicated fractions of the integers. Each row imposes both cutoffs at once.
