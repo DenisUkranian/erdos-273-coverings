@@ -1,3 +1,4 @@
+import ThirtyOne
 import Bill
 import Gap13
 import Turn
@@ -374,3 +375,17 @@ import SupportSize
 #check EP273.Distortion.Fees.divided
 #check EP273.Finite.truncated
 #check EP273.Finite.allSizes
+#print axioms EP273.Rotation.exactSlices
+#print axioms EP273.Rotation.onSmooth
+#print axioms EP273.Rotation.onBlock
+#print axioms EP273.Rotation.boxPrice
+#print axioms EP273.Rotation.certify
+#print axioms EP273.Rotation.plan11_13_ok
+#print axioms EP273.Rotation.plan11_17_ok
+#print axioms EP273.Rotation.plan11_19_ok
+#print axioms EP273.Rotation.plan13_17_ok
+#print axioms EP273.Rotation.boundCost
+#print axioms EP273.Rotation.pairBound
+#print axioms EP273.Rotation.thirtyOne
+#check EP273.Rotation.boxPrice
+#check EP273.Rotation.thirtyOne

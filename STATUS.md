@@ -4,6 +4,7 @@ The question remains open in this project.
 
 | Claim | Verification |
 |---|---|
+| [At least 31 moduli with a prime divisor above 7](RECTANGLE.md) | Lean, including the four finite certificates and the reduction from signed covers |
 | [Any one extra prime beyond 7 leaves more than 1/1000 uncovered](ROTATION.md) | Lean, including the deletion certificates |
 | [Two different prime divisors above 7 and 23 moduli with such a divisor](TwoPrimes.lean) | Lean, for signed integer covers |
 | [Exact lifting for a pair of congruences](Lifting.lean) and [weighted overlap deductions](Forest.lean) | Lean |

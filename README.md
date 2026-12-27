@@ -6,7 +6,9 @@ For a finite family of **distinct** moduli $M=p-1$ with $p\ge5$ prime, can one r
 
 ## A uniform result verified in Lean
 
-**Theorem.** Allow an arbitrary additional prime $q>7$ besides $2,3,5,7$. The eligible moduli supported on these five primes miss **more than 1/1000** of the integers for every placement and all exponents. Hence any cover needs at least two different prime divisors above 7 and at least 23 moduli containing such a prime. [Short proof](ROTATION.md) · [Signed theorem](TwoPrimes.lean) · [Weighted extension](DISTORTION.md#the-exact-remaining-target).
+**Theorem.** Every such covering needs at least **31 moduli with a prime factor above 7**. The [proof](RECTANGLE.md) restricts several prime coordinates at once. Four small integer certificates suffice. [Lean theorem](ThirtyOne.lean) · [General rectangle bound](BoxPrice.lean).
+
+**Theorem.** Allow an arbitrary additional prime $q>7$ besides $2,3,5,7$. The eligible moduli supported on these five primes miss **more than 1/1000** of the integers for every placement and all exponents. Hence any cover needs at least two different prime divisors above 7. [Short proof](ROTATION.md) · [Signed theorem](TwoPrimes.lean) · [Weighted extension](DISTORTION.md#the-exact-remaining-target).
 
 ## What must already happen below a given size?
 
