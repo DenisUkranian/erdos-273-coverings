@@ -82,8 +82,9 @@ g++ -std=c++17 -O3 Gap.cpp -o /tmp/ep273-gap
 |---:|---:|---:|---:|---:|
 | 29 | 11038480429797 | 397795445682 | 46704652018 | 11482980527497 |
 | 31 | 8935260595799 | 348997985015 | 40975395777 | 9325233976591 |
+| 71 | 2955955933977 | 165870208311 | 19474564580 | 3141300706868 |
 | 101 | 1837156389358 | 124696939089 | 14640456261 | 1976493784708 |
 
-For 31 the total is less than $12/125$. At least $274766023409/10^{14}$ of the initial unit mass survives. A cover must put all of it in $E$. Apply the cylinder bound to each remaining class and sum. [Reserve.lean](Reserve.lean) proves this step for signed residues. Its theorem `gapReserve` takes the density and initial loss bounds as explicit hypotheses. For 101 the weaker initial bound $1/50$ already suffices. The 29 calculation does not rule out that starting prime. These are upper bounds on loss, not constructions.
+For 31 the total is less than $12/125$. At least $274766023409/10^{14}$ of the initial unit mass survives. A cover must put all of it in $E$. Apply the cylinder bound to each remaining class and sum. [Reserve.lean](Reserve.lean) proves this step for signed residues. Its theorem `gapReserve` takes the density and initial loss bounds as explicit hypotheses. There is a second route independent of the density search. Start at 71 and reserve all moduli with a prime divisor in $[11,67]$. The Lean lower bound $0.0334745$ exceeds the total charge $0.03141300706868$ by $0.00206149293132$. Thus this larger reserved set must contribute at least that much weighted reciprocal mass, now using only caps for primes at least 71. The theorem `reserve71` in [ProfileBudget.lean](ProfileBudget.lean) uses the upper bound on total loss as its only numerical hypothesis. The calculation at 101 gives an additional check. The 29 calculation does not rule out that starting prime. These are upper bounds on loss, not constructions.
 
 The two finite computations and the Euler product reduction are outside Lean. The formalized loss identity, quadratic and cylinder bounds, and unbounded last comparison do not assume their numerical outputs.

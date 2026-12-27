@@ -4,7 +4,8 @@ The question remains open in this project.
 
 | Claim | Verification |
 |---|---|
-| The 7-smooth part misses more than $1/50$ | Lean |
+| [The 7-smooth part misses at least 0.0334745, greater than $1/30$](ProfileDensity.lean) | Lean |
+| At least $12/125$ is missed for each of the five outer profiles, and at least 0.18466 for 111111 | Lean |
 | Translation and all three pair exchanges give one of 24 full parity profiles | Lean |
 | Exact loss identity, cylinder bound and residue-independent upper bound on total loss | Lean |
 | A private point in every subfamily containing a movable smooth class, after one simultaneous choice | Lean |
@@ -16,7 +17,7 @@ The question remains open in this project.
 | [First three prime divisors above 7 at most 29, 67 and 271 respectively](RANKS.md) | Computer-assisted proof, finite loss calculations outside Lean |
 | At least 39 moduli with a factor in this range, given those prime ranks | Lean implication |
 | 871 holes at the optimum on the admissible divisors of 5040 | Exhaustive Python calculation |
-| The 7-smooth part misses at least $12/125$ | Python and C++ enumeration |
+| The 7-smooth part misses at least $12/125$ for **all** placements | Python and C++ enumeration |
 | Sixteen distinct largest prime factors above 103 are necessary | Conditional numerical argument, outside Lean |
 | Sixteen such factors in every irredundant subcover imply at least 2,359 moduli with a prime factor above 103 | Lean implication |
 

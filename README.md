@@ -32,31 +32,34 @@ The classes with a prime divisor in $\{11,13,17,19,23,29\}$ must contribute a we
 
 ## The 7-smooth obstruction
 
-**Theorem 1.** The 7-smooth classes miss more than $1/50$ of the integers. Hence every covering satisfies
+**Theorem 1, verified in Lean.** The 7-smooth classes miss at least $0.0334745>1/30$ of the integers. The five outer profiles satisfy $U_7\ge12/125$. Profile 111111 satisfies $U_7\ge0.18466$. Thus any covering satisfies
 
 $$
-\sum_{M:\ P^+(M)>7}\frac1M>\frac1{50},
+\sum_{M:\ P^+(M)>7}\frac1M>\frac1{30},
 $$
 
 where $P^+$ denotes the largest prime factor.
 
-**Proof.** Add missing members of $H=\{4,6,10,12,16,18,30,42\}$ and the moduli 28 and 70. Write $x=r+6t$ modulo 5040. One row is lost to 6. On each other row let $a,b,c$ indicate parity agreement with the classes for $4,10,16$, and $i,j,k,l$ agreement modulo 6 with those for $12,18,30,42$. Counting the available values of $t$ in the independent coordinates modulo $8,3,5,7$ leaves at least
+**Proof.** Pad the smooth family with any missing members of $H=\{4,6,10,12,16,18,30,42\}$ and $28,40,70,112$. If 12 or 16 has its class inside 4, increase its residue by two. This retains all covered points and all parities.
+
+Write $x=r+6t$ modulo 5040. One row is lost to 6. On each other row let $a,b,c$ indicate parity agreement with the classes for $4,10,16$, and $i,j,k,l$ agreement modulo 6 with those for $12,18,30,42$. The independent coordinates of $t$ modulo $8,3,5,7$ give at least
 
 $$
 f=(8-4a-c-4i)_+(3-j)(5-b-k)(7-l)
 $$
 
-survivors. Select the [certificate](Prices.lean) $(P,Q,U,V,S,T)$ by the parity agreements of $4,10,16,12$ with 6. For all compatible bits, $2f+Pi+Qj+Uk+Vl$ is at least $S$ on the two rows of the parity of 6 and $T$ on the other three. Each penalty occurs at most once. Thus the number of survivors is at least $(2S+3T-P-Q-U-V)/2$.
+survivors of $H$ on this row. Let $A,B,C,D,E$ indicate parity agreement of $4,10,16,12,18$ with 6. Read $(P,Q,U,V,S,T)$ from the [32-row certificate](ProfilePrices.lean). For every compatible choice of bits, $f+Pi+Qj+Uk+Vl$ is at least $S$ on the two rows of the parity of 6 and $T$ on the other three. The indicators $i,j$ can be set only on their assigned sides. Each penalty occurs at most once. Thus $H$ leaves at least $F=2S+3T-P-Q-U-V$ points.
 
-This gives 1577 if 4 and 6 agree in parity. Otherwise it gives 1553 if 6 and 12 agree, and 1510 in the remaining case. When 4 and 6 differ, the class modulo 70 meets one of them in at least 24 points. In the 1510 case, if the class modulo 12 lies inside the class modulo 4, move it inside the class modulo 6 and use 1553. Otherwise 4 and 12 occupy different residues modulo 4 of the same parity, so the class modulo 28 meets one of 4, 6 or 12 in at least 60 points. Thus after allowing for [forced intersections](Overlap.lean), in every case we may start at 1577 and subtract the full costs of 28 and 70.
+Subtract the full costs of all remaining moduli, with the following [savings](FourSavings.lean) against $H$ when $A=0$. The class for 70 meets 4 or 6 in at least 24 points. If $D=0$, every class for $28,40,112$ meets one of $4,6,12$, saving at least $60,42,15$ points respectively. If $D=1$ and $C=0$, the class for 28 meets one of $4,6,16$ in at least 45 points. In this last case, if $B=0$ as well, 112 meets 6 or 10 in at least 9 points. All counts follow from the least common multiples. These savings are applied to distinct costs.
 
-The reciprocal sum over all even 7-smooth numbers is $35/16$. The [400 exclusions](Table.lean) belong to $H$, are below 4 or have a divisor witnessing compositeness of $M+1$. Their $\lfloor10^7/M\rfloor$ sum to 18,950,785. Subtracting the remaining possible mass leaves at least
+Adding the savings to $F$ gives at least 1638 in all 32 cases, at least 1962 in the five outer profiles and at least 2400 for 111111. The sum of reciprocals of all even 7-smooth numbers is $35/16$. The [600 exclusions](Table.lean) belong to $H$, are below 4 or have a divisor witnessing compositeness of $M+1$. Their $\lfloor10^7/M\rfloor$ sum to 18,959,745. Hence
 
 $$
-\frac{1577}{5040}-\frac{35}{16}+\frac{18950785}{10^7}=\frac{2579891}{126000000}>\frac1{50}.
+U_7\ge\frac{1638}{5040}-\frac{35}{16}+\frac{18959745}{10^7}
+=\frac{334745}{10^7}>\frac1{30}.
 $$
 
-Each additional class can cover at most $1/M$ of the integers.
+Use 1962 or 2400 in the same expression for the other conclusions. Each additional class covers at most $1/M$ of the integers. [ProfileDensity.lean](ProfileDensity.lean) proves these bounds, including the reciprocal inequality for signed integer covers. [ProfileBudget.lean](ProfileBudget.lean) applies them to the full loss comparison.
 
 ## A simultaneous bound for prime divisors
 
@@ -80,7 +83,7 @@ For each represented prime choose a residue avoiding the at most $q-1$ matched r
 
 ## Verification
 
-Run `bash check.sh` with Lean 4.19.0 and its standard library. [The density bound](Seven.lean) uses a common period divisible by $5040\cdot10^7$, with no bound on the exponents or the size of the finite family. [The integer statements](Integers.lean) accept signed residues. All finite inequalities and divisor witnesses are checked in Lean. No external search result is assumed.
+Run `bash check.sh` with Lean 4.19.0 and its standard library. [The density bound](ProfileDensity.lean) uses a common period divisible by $5040\cdot10^7$, with no bound on the exponents or the size of the finite family. [The integer statements](Integers.lean) accept signed residues. The formal density proof checks its own inequalities and divisor witnesses without external search results.
 
 ## Separate finite computations
 

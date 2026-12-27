@@ -247,11 +247,15 @@ int main(int argc,char** argv){
         ranks();
         return 0;
     }
-    for(int p:{29,31,101}) {
+    for(int p:{29,31,71,101}) {
         I z=check(p);
         if(p==31) {
             assert(z==9325233976591LL);
             assert(Z(125)*z<Z(12)*S);
+        }
+        if(p==71) {
+            assert(z==3141300706868LL);
+            assert(Z(10000000)*z<Z(334745)*S);
         }
         if(p==101) {
             assert(z==1976493784708LL);

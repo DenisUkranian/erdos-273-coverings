@@ -1,6 +1,6 @@
 import Table
 namespace EP273
-set_option maxHeartbeats 14000000
+set_option maxHeartbeats 26000000
 set_option maxRecDepth 16000
 
 def prime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d, 1 < d → d ∣ p → d=p
@@ -40,7 +40,7 @@ def exclusions := points.map Cert.m
 theorem audited : exclusions.Nodup ∧ ∀ m ∈ exclusions, 0 < m ∧ smooth m ∧ ¬outside m :=
   readAudit points 0 (by decide +kernel)
 
-theorem total : wt exclusions (fee 10000000) = 18950785 := by decide +kernel
+theorem total : wt exclusions (fee 10000000) = 18959745 := by decide +kernel
 
 theorem scale (s : List Nat) (b n : Nat) :
     b * wt s (fee n) ≤ wt s (fee (b*n)) := by
@@ -58,7 +58,7 @@ theorem scale (s : List Nat) (b n : Nat) :
 
 theorem tailBound (s : List Nat) (b : Nat) (nd : s.Nodup)
     (ok : ∀ m ∈ s, smooth m ∧ outside m) :
-    16 * (wt s (fee (b*10000000)) + b * 18950785) ≤ 35*(b*10000000) := by
+    16 * (wt s (fee (b*10000000)) + b * 18959745) ≤ 35*(b*10000000) := by
   obtain ⟨nd',cert⟩ := audited
   have allnd : (s ++ exclusions).Nodup := by
     apply List.pairwise_append.mpr

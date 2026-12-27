@@ -1,3 +1,4 @@
+import ProfileBudget
 import PrivatePoints
 import Ranks
 import Ordered
@@ -112,3 +113,18 @@ import SupportSize
 #print axioms EP273.allPrivate
 #print axioms EP273.privateReduction
 #check EP273.privateReduction
+#print axioms EP273.RowProof.density
+#print axioms EP273.RowProof.universal
+#print axioms EP273.RowProof.outer
+#print axioms EP273.RowProof.top
+#print axioms EP273.RowProof.necessaryZ
+#print axioms EP273.Distortion.uniformBudget
+#print axioms EP273.Distortion.outerBudget
+#check EP273.RowProof.universal
+#check EP273.RowProof.outer
+#check EP273.RowProof.top
+#check EP273.RowProof.necessaryZ
+#check EP273.Distortion.uniformBudget
+#check EP273.Distortion.outerBudget
+#print axioms EP273.Distortion.reserve71
+#check EP273.Distortion.reserve71
