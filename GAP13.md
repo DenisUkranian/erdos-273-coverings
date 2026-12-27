@@ -1,6 +1,6 @@
 # Thirteen selected smooth moduli outside the divisors of 5040
 
-This page records conditional deductions from the 2,988-row and 2,973-row supplements. Its input estimates concern a normalized representative of a hypothetical cover. In particular the number 13 here counts selected moduli, not distinct prime factors.
+This page records conditional deductions through the 2,946-row supplement. Its input estimates concern a normalized representative of a hypothetical cover. In particular the number 13 here counts selected moduli, not distinct prime factors.
 
 Let $E$ be the set of selected 7-smooth moduli which do not divide 5040. For $F\subseteq E$ let $R(F)$ be the density covered by the classes in $F$ and by no other selected 7-smooth class.
 
@@ -31,6 +31,12 @@ $$
 $$
 For $m=2268$ this forbids $k\le49$. This includes every $n\le49$ and every divisor of 5040 since $5040\mid2268\cdot20$. The estimate is required only for the chosen $m$.
 
+## The 2,946-row supplement
+
+The two additional credits sum to $(1587349314411+212852666049)/2^{55}$. The new upper bounds are 0.159044016982 and 0.040227208604 before the geometric deduction. The external window calculation bounds the first thirteen elements of $E$ by 378, 490, 672, 882, 1470, 3000, 4860, 7350, 11250, 22500, 37632, 86016 and 121500 in order.
+
+For $|E|=13$, use the updated input $10^{12}R(\{m\})>481983018$. This implies $m\le2074$. For the 58 integers from 2017 through 2074, [Gap2016.lean](Gap2016.lean) checks a proper factor of the successor or a prime above 7 in the modulus. Thus $m\le2016$. At 2016 the intersection test now forbids all $k\le35$, including every divisor of 5040 as $5040\mid2016\cdot5$.
+
 ## Overlaps after projection
 
 Fix the current period $Q$. For class $i$ put $g_i=\gcd(Q,m_i)$. Over each live cell modulo $Q$ in its projected phase, the fraction hit is exactly $g_i/m_i$. For two labels put $G=\operatorname{lcm}(g_i,g_j)$ and $M=\operatorname{lcm}(m_i,m_j)$. When $\gcd(m_i,m_j)=\gcd(g_i,g_j)$ and $G=\gcd(Q,M)$, every cell in the intersection of the projected phases has simultaneous hit fraction $G/M$. Indeed the first equality gives compatibility of the original phases. The second gives compatibility with the cell. [Lifting.lean](Lifting.lean) proves both exact counts by an injection on a single orbit and repetition over the enlarged period.
@@ -39,7 +45,7 @@ Take any collection of edges in which each label has at most one smaller parent.
 
 ## Additional search
 
-**Conditional result.** Of the 244 pairs for $|E|=13$, another 123 have successful trees with 227,980 vertices. The [remaining list](survivors13.tsv) contains 121 pairs in twelve rows of 121212. This forces at least 14 members of $E$ in 32 of the 44 rows, including all five formerly unresolved rows of 122112. It leaves the larger sizes open. Intersecting with the [100 pairs](supplement13.tsv) from the newer supplement leaves 89 pairs in the same twelve rows. The additional exclusions at size 13 use only the older loss bound.
+**Conditional result.** Of the 244 pairs for $|E|=13$, another 123 have successful trees with 227,980 vertices. The [remaining list](survivors13.tsv) contains 121 pairs in twelve rows of 121212. This forces at least 14 members of $E$ in 32 of the 44 rows, including all five formerly unresolved rows of 122112. It leaves the larger sizes open. Intersecting with the [94 pairs](supplement13.tsv) from the newer supplement leaves 89 pairs in the same twelve rows. The additional exclusions at size 13 use only the older loss bound.
 
 Fix a pair from the original list. Put $Q=907200$ and $T=10^{12}$. Include every mandatory as yet unassigned label and restrict the optional labels above 192 to the supplement's candidate list for this pair. This step uses the external guarantee that each member of a solution is individually available. If $k$ of the six small labels are selected, exactly $13-k$ optional labels must be selected. Thus dummy entries may have price zero. The single-hit coefficient for a label $m$ is rounded up to $\lceil T\gcd(Q,m)/m\rceil$.
 
@@ -56,4 +62,4 @@ bash quota13.sh /path/to/EP273_19_3071_20261227.zip /path/to/EP273_19_2988_20261
 
 The first command checks the partition, forced bits and counts. The second requires the two external archives at the hashes in [the script](quota13.sh). It rebuilds the pinned solver inputs and compares the output against [the records](trees13.tsv). The counts and projection lemmas in this repository do not certify the external normalization, candidates, loss model or search traversal in Lean.
 
-The supplement's 100 pairs are an external input. The file matches exact13.tsv in EP273_19_2973_20261227.zip (SHA-256 9705e07a88ab6ee7b1448bae774f155ed36dbc890cfcfd2bb496a947726ff510). The separate whole-row comparison uses EP273_19_Pairs107_20261227.zip (SHA-256 d6b9b6d2715619a5a27dae6099bcf148cd3cd0770bae9bb96d10d8a71d021cd4).
+The supplement's 94 pairs are an external input. The file matches exact13.tsv in EP273_19_2946_20261227.zip (SHA-256 eb70e91d14912fee929a3167932ec3909c203b89b796486b7d684fa428fb4395). The separate whole-row comparison uses EP273_19_Pairs107_20261227.zip (SHA-256 d6b9b6d2715619a5a27dae6099bcf148cd3cd0770bae9bb96d10d8a71d021cd4).

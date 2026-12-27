@@ -48,7 +48,7 @@ def main():
     batch.update({'records/joint28even.r':159573, 'records/joint28odd.r':159573,
                   'records/trialeven0.r':159573, 'Arc107/win':160726})
     costs.update(batch)
-    batch = {'records/J29_02.r': 159410, 'records/J30_00.r': 159363, 'records/W31_04.r': 159324, 'records/J31_00.r': 159324, 'records/Q29.r': 159370, 'records/J29_01.r': 159526, 'records/J29_00.r': 159526, 'records/add30.r': 159324, 'records/J30_01.r': 159363, 'records/J32_00.r': 159210, 'records/J31_01.r': 159235, 'Turn107/win': 160706, 'Cells107/win': 160694, 'records/J34_gain4031.r': 159127, 'records/J34_joint34late.r': 159139, 'records/J34_plus34late.r': 159139, 'records/J34_joint34odd.r': 159185, 'Pairs107/end': 160688, 'Pairs107/win': 160694}
+    batch = {'records/J29_02.r': 159410, 'records/J30_00.r': 159363, 'records/W31_04.r': 159324, 'records/J31_00.r': 159324, 'records/Q29.r': 159370, 'records/J29_01.r': 159526, 'records/J29_00.r': 159526, 'records/add30.r': 159324, 'records/J30_01.r': 159363, 'records/J32_00.r': 159210, 'records/J31_01.r': 159235, 'Turn107/win': 160706, 'Cells107/win': 160694, 'records/J34_gain4031.r': 159127, 'records/J34_joint34late.r': 159139, 'records/J34_plus34late.r': 159139, 'records/J34_joint34odd.r': 159185, 'Pairs107/end': 160688, 'Pairs107/win': 160694, 'records/J35_second35odd.r': 159050, 'records/J35_joint35odd.r': 159094, 'records/J35_plus35odd.r': 159080}
     costs.update(batch)
     parts = read('branches.tsv')
     assert len(parts) == len({(r['id'], r['residues']) for r in parts}) == 104
@@ -131,12 +131,12 @@ def main():
         a, b, c, d, e, f, g = [sum(t.values()) if p=='all' else t[p] for t in (old,first,second,latest,private,fresh,pending)]
         h = sum(recent.values()) if p=='all' else recent[p]
         assert list(map(int,list(row.values())[1:])) == [a+b+c+d+e+f+g, h+g, h, a+b+c+d+e+f, g]
-    assert [sum(t.values()) for t in (old, first, second, latest, private, fresh, pending)] == [760, 33, 72, 93, 1, 369, 2971]
-    assert [new_counts[k] for k in costs] == [20, 10, 31, 28, 21, 1, 42, 16, 8, 2, 1, 28, 7, 7, 6, 2, 5, 2, 12, 13, 5, 11, 5, 3, 5, 1, 5, 2, 1, 6, 18, 7, 3, 2, 3, 3, 1, 1, 1, 1, 3, 3, 7, 1, 1]
+    assert [sum(t.values()) for t in (old, first, second, latest, private, fresh, pending)] == [760, 33, 72, 93, 1, 394, 2946]
+    assert [new_counts[k] for k in costs] == [20, 10, 31, 28, 21, 1, 42, 16, 8, 2, 1, 28, 7, 7, 6, 2, 5, 2, 12, 13, 5, 11, 5, 3, 5, 1, 5, 2, 1, 6, 18, 7, 3, 2, 3, 3, 1, 1, 1, 1, 3, 3, 7, 1, 1, 4, 8, 13]
     assert [new_vertices[k] for k in costs] == [189483, 90882, 466559, 390092, 78588, 45869, 506658, 132189, 67894, 46762, 31644,
                                                 457525, 93949, 121500, 27388, 5548,
-                                                118369, 11899, 70539, 80707, 42869, 66426, 49866, 14244, 63925, 117420, 21923, 13451, 19914, 25472, 76673, 38420, 32237, 28603, 12203, 13517, 4232, 191812, 146453, 10974, 13972, 7155, 44640, 104936, 181071]
-    assert vertices == 7989948 and current == 924656
+                                                118369, 11899, 70539, 80707, 42869, 66426, 49866, 14244, 63925, 117420, 21923, 13451, 19914, 25472, 76673, 38420, 32237, 28603, 12203, 13517, 4232, 191812, 146453, 10974, 13972, 7155, 44640, 104936, 181071, 17348, 24952, 46430]
+    assert vertices == 8078678 and current == 924656
     exact = read('exact13.tsv')
     live = {r['id']: r['profile'] for r in data if r['status'] == 'open'}
     assert len(exact) == len({r['id'] for r in exact}) == 44
@@ -185,14 +185,14 @@ def main():
         assert live[r['id']] == r['profile']
         masks = list(map(int,r['unresolved_masks'].split(',')))
         assert masks == sorted(set(masks)) and len(masks) == int(r['patterns'])
-        assert int(r['conditional_largest_E']) <= 2268
+        assert int(r['conditional_largest_E']) <= 2016
         latest13.update((int(r['id']), k) for k in masks)
-    assert len(latest13) == 100 and latest13 <= initial13
+    assert len(latest13) == 94 and latest13 <= initial13
     pairs &= latest13
     assert len(pairs) == 89 and len({i for i,k in pairs}) == 12
     assert all(live[str(i)] == '121212' for i,k in pairs)
     print('Supplement intersection verified. 89 pairs across 12 rows of 121212.')
-    print('All 4299 masks matched. 1328 reported exclusions, 2971 open rows in 17 profiles.')
+    print('All 4299 masks matched. 1353 reported exclusions, 2946 open rows in 17 profiles.')
 
 
 if __name__ == '__main__':
