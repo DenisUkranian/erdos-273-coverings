@@ -101,4 +101,14 @@ theorem parallelBounds : check full 159572302753 crossCheck = true ∧
     check late 40731494375 (plus crossCheck (6755399442,2^48)) = true := by
   decide +kernel
 
+/-- The 23 jobs in the next calculation, after both sieve bands.
+The numerical savings and the loss model remain external inputs. -/
+def merged : Q := plus crossCheck (1702693803358,2^55)
+
+theorem merge3042 : check full 159525043507 merged = true ∧
+    check late 40708235128 merged = true ∧
+    check full 159501043507 (plus merged (6755399442,2^48)) = true ∧
+    check late 40684235128 (plus merged (6755399442,2^48)) = true := by
+  decide +kernel
+
 end EP273.Ledger

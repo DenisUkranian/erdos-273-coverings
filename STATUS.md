@@ -9,6 +9,7 @@ The question remains open in this project.
 | At least 0.097760214 is missed for the five outer profiles and the pair. At least 0.098962099 for 121121, 0.105708130 for 121111 and 0.18466 for 111111 | Lean |
 | The [signed cover theorem](Cover22.lean) forces reciprocal mass greater than $1/22$ outside the smooth part | Lean |
 | Translation and all three pair exchanges give one of 24 full parity profiles | Lean |
+| [Rejection modulo 105 for every unit multiplier and joint subtraction of two savings](Sift.lean) | Lean |
 | Exact loss identity, cylinder bound and residue-independent upper bound on total loss | Lean |
 | A private point in every subfamily containing a movable smooth class, after one simultaneous choice | Lean |
 | [Simultaneous incidence for arbitrary prime powers and every exponent interval](PrimePowers.lean) | Lean |
@@ -49,7 +50,9 @@ The following batch reports 57 exclusions relative to 3,160. The three in 121222
 
 The next batch adds 32 whole rows with 281,514 vertices. Twenty-three are in 121222. This left 3,071 open rows.
 
-The latest 16 whole rows have 109,295 vertices. Eleven use odd residue weights and five use even weights. Both calculations reproduced the stored records. The profile counts decrease by 2 in 112122, by 9 in 121122 and by 5 in 122122. This gives **1,244 reported exclusions and 3,055 open rows in 17 profiles**. The 550 retained trees since the 3,539-row checkpoint have 6,501,469 vertices. [Profile counts](profiles.tsv) give the exact split. Under the numerical assumptions, profiles 121111 and 121121 have no remaining row. The seven open rows in 121221 are 4131, 4132, 4134, 6197, 6198, 6199 and 6200. A surviving row does not establish that a cover exists.
+The next 16 whole rows have 109,295 vertices. Eleven use odd residue weights and five use even weights. Both calculations reproduced the stored records. The profile counts decrease by 2 in 112122, by 9 in 121122 and by 5 in 122122. This left 3,055 open rows.
+
+The next 13 whole rows, all at threshold 159573, add 128,035 vertices. They remove six rows from 112122, three from 121222 and four from 122122. This gives **1,257 reported exclusions and 3,042 open rows in 17 profiles**. The 563 retained trees since the 3,539-row checkpoint have 6,629,504 vertices. All ten residues agree across the two releases for each of the 4,299 identifiers. Row 4499 keeps its independently replayed tree of 589,220 vertices. The alternative tree of 63,675 vertices adds no exclusion. [Profile counts](profiles.tsv) give the exact split. Under the numerical assumptions, profiles 121111 and 121121 have no remaining row. The seven open rows in 121221 are 4131, 4132, 4134, 6197, 6198, 6199 and 6200. A surviving row does not establish that a cover exists.
 
 **Correction to the historical loss accounting.** The estimates used in the 3,230 and 3,160 batches may count an improvement at 257 twice. Undo the earlier replacements at 239, 241, 251 and 257 before applying the later deductions. [Refund.lean](Refund.lean) checks the sum of the four refunds and both exact comparisons. To each of the input fractions `full` and `late` add `refund` and subtract
 
@@ -69,7 +72,9 @@ At 3,055 rows the additional deduction is $(2951848358511+17825678566+915293693)
 
 For the seven reported exclusions in 121221, [branches.tsv](branches.tsv) records 2, 9, 9, 31, 7, 10 and 5 representatives for rows 6778, 7314, 7316, 4133, 4705, 4708 and 4936 in that order. The ledger gives the minimum threshold of each row's branches and the sum of their vertex counts. Partial searches which do not account for a full row do not count as exclusions. For 4131 the remaining representative on 28, 42 and 70 is $(2,5,6)$. A further 365 partial trees for 4131 and 4132 leave both rows open. In the order $28,42,70,72,96,100,108$, the reported survivors for 4131 reduce to $(2,5,6,6,9)$ and $(2,5,6,21,9,18,x)$ with $x$ in $\{5,6,9,11\}$.
 
-A separate conditional calculation considers exactly twelve selected 7-smooth moduli which do not divide 5040. Of 721 previously possible rows, 36 retain this option, with 373 surviving row and mask pairs. The 1,076 replayed quota records concern this restriction. They contribute no whole-row exclusions.
+**At 3,042 rows.** Add the 23 subsequent price jobs, a deduction of $1702693803358/2^{55}$, once to the previous comparison. The theorem `EP273.Ledger.merge3042` checks the resulting strict bounds of 0.159525043507 and 0.040708235128 before geometry, or 0.159501043507 and 0.040684235128 after the separate geometric deduction. The verification here matched the supplement's manifests, numerical ledgers and row identities. It did not rerun every tree or every price job.
+
+A separate conditional calculation considers the set $E$ of selected 7-smooth moduli which do not divide 5040. The supplement reports $|E|\ge12$ in every open row. Exactly twelve remains possible in its ledger for rows 1639, 1642 and 1688 in 121212. Their masks are respectively {55,63}, {55,63} and {63}, with bits from low to high corresponding to 96, 100, 108, 150, 162 and 192. These tests alone cannot eliminate a whole row with unrestricted $|E|$. The number of elements of $E$ and the number of prime divisors above 7 are separate quantities.
 
 [The row ledger](ledger.tsv) lists all 4,299 reported starting rows and the ten residues defining each one. Run `python3 ledger.py` to match every free mask against the independent density enumeration, check that there are no duplicates and reproduce the profile counts. Row IDs come from the historical enumeration. The independent search may enumerate masks in a different order. The 760 oldest exclusions are inherited inputs. The row labels and vertex counts do not certify the trees.
 

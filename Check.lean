@@ -1,3 +1,4 @@
+import Sift
 import Ten
 import Cover22
 import Cover24
@@ -251,3 +252,13 @@ import SupportSize
 #check EP273.Ledger.separate
 #print axioms EP273.Ledger.parallelBounds
 #check EP273.Ledger.parallelBounds
+#print axioms EP273.Ledger.merge3042
+#check EP273.Ledger.merge3042
+#print axioms EP273.Sift.unit105
+#check EP273.Sift.unit105
+#print axioms EP273.Sift.periodic
+#check EP273.Sift.periodic
+#print axioms EP273.Sift.wheel
+#check EP273.Sift.wheel
+#print axioms EP273.Sift.clipped
+#check EP273.Sift.clipped

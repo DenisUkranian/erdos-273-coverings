@@ -45,6 +45,8 @@ def main():
     costs.update({'records/plain':159755, 'records/nine.r':159755,
              'records/nine698.r':159698, 'records/plus668.r':159668})
     batch = {'records/joint27even.r':159656, 'records/joint27odd.r':159656}
+    batch.update({'records/joint28even.r':159573, 'records/joint28odd.r':159573,
+                  'records/trialeven0.r':159573})
     costs.update(batch)
     parts = read('branches.tsv')
     assert len(parts) == len({(r['id'], r['residues']) for r in parts}) == 73
@@ -125,13 +127,13 @@ def main():
         a, b, c, d, e, f, g = [sum(t.values()) if p=='all' else t[p] for t in (old,first,second,latest,private,fresh,pending)]
         h = sum(recent.values()) if p=='all' else recent[p]
         assert list(map(int,list(row.values())[1:])) == [a+b+c+d+e+f+g, h+g, h, a+b+c+d+e+f, g]
-    assert [sum(t.values()) for t in (old, first, second, latest, private, fresh, pending)] == [760, 33, 72, 93, 1, 285, 3055]
-    assert [new_counts[k] for k in costs] == [20, 10, 31, 28, 21, 1, 42, 16, 8, 2, 1, 28, 7, 7, 6, 2, 5, 2, 12, 13, 5, 11]
+    assert [sum(t.values()) for t in (old, first, second, latest, private, fresh, pending)] == [760, 33, 72, 93, 1, 298, 3042]
+    assert [new_counts[k] for k in costs] == [20, 10, 31, 28, 21, 1, 42, 16, 8, 2, 1, 28, 7, 7, 6, 2, 5, 2, 12, 13, 5, 11, 5, 3, 5]
     assert [new_vertices[k] for k in costs] == [189483, 90882, 466559, 390092, 78588, 45869, 506658, 132189, 67894, 46762, 31644,
                                                 457525, 93949, 121500, 27388, 5548,
-                                                118369, 11899, 70539, 80707, 42869, 66426]
-    assert vertices == 6501469 and current == 924656
-    print('All 4299 masks matched. 1244 reported exclusions, 3055 open rows in 17 profiles.')
+                                                118369, 11899, 70539, 80707, 42869, 66426, 49866, 14244, 63925]
+    assert vertices == 6629504 and current == 924656
+    print('All 4299 masks matched. 1257 reported exclusions, 3042 open rows in 17 profiles.')
 
 
 if __name__ == '__main__':
