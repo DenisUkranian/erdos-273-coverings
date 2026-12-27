@@ -1,3 +1,6 @@
+import Terminal
+import Charges
+import Moment
 import Profiles
 import Integers
 import Reduction
@@ -47,3 +50,21 @@ import SupportSize
 #print EP273.Profiles.pending
 #print axioms EP273.Profiles.sufficient
 #check EP273.Profiles.sufficient
+#print axioms EP273.Support.fromSixteen
+#check EP273.Support.fromSixteen
+#print axioms EP273.Distortion.conserved
+#print axioms EP273.Distortion.coverLoss
+#print axioms EP273.Distortion.necessaryLossZ
+#print axioms EP273.Distortion.quadratic
+#print axioms EP273.Distortion.necessaryMoment
+#check EP273.Distortion.coverLoss
+#check EP273.Distortion.necessaryLossZ
+#check EP273.Distortion.quadratic
+#check EP273.Distortion.necessaryMoment
+#print EP273.Support.Comparison
+#print EP273.Support.Transfer
+#print axioms EP273.Support.compareCharges
+#print axioms EP273.Support.moduliFromTransfer
+#check EP273.Support.moduliFromTransfer
+#print axioms EP273.Support.terminalCeiling
+#check EP273.Support.terminalCeiling

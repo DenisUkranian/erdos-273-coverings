@@ -74,4 +74,11 @@ theorem fromFifteen (a : Nat → Int) (l : List Nat) (nd : l.Nodup) (cv : covers
   have d : deficit 181 = 532 := by decide +kernel
   have g := fromCount a l nd cv 181 15 (by decide) external
   omega
+
+set_option maxHeartbeats 6000000 in
+theorem fromSixteen (a : Nat → Int) (l : List Nat) (nd : l.Nodup) (cv : coversZ a l)
+    (external : CountHypothesis a l 16) : 2359 ≤ (l.filter large).length := by
+  have d : deficit 191 = 682 := by decide +kernel
+  have g := fromCount a l nd cv 191 16 (by decide) external
+  omega
 end EP273.Support

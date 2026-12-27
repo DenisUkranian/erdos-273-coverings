@@ -1,6 +1,6 @@
 # Conditional reductions for the large moduli
 
-## Fifteen primes imply 2,169 moduli
+## Sixteen primes imply 2,359 moduli
 
 Let $N$ count moduli divisible by some prime greater than 103. Suppose every irredundant subcover has at least $k>0$ distinct prime divisors above 103. For any integer $z>103$, the incidence theorem gives
 
@@ -8,9 +8,25 @@ $$
 N\ge 1+(z-1)k-\sum_{103<q<z,\ q\ \mathrm{prime}}(z-q).
 $$
 
-Indeed each selected prime contributes at least $z-1$ except for the indicated deficits, each used at most once. With $k=15$ and $z=181$ the sum of deficits is 532. Thus $N\ge2169$.
+Indeed each selected prime contributes at least $z-1$ except for the indicated deficits, each used at most once. With $k=16$ and $z=191$ the sum of deficits is 682. Thus $N\ge1+16\cdot190-682=2359$. [SupportSize.lean](SupportSize.lean) proves this implication, including the prime enumeration.
 
-[SupportSize.lean](SupportSize.lean) proves the general implication and this specialization, including the prime enumeration. The hypothesis $k\ge15$ for the covering problem still requires the external numerical argument. No bound on $N$ from above is assumed.
+## The remaining numerical input
+
+For any irredundant subcover let $d$ be the number of missing largest prime factors among the thirteen primes in $(103,173]$. Assume there are at most fifteen active primes above 103. There are at most $d+2$ later ones. In billionths, take the largest ordinary late costs in decreasing order from [Charges.lean](Charges.lean). For $d\le1$ use the first $d+1$ costs plus 198190 for the last step. If there are fewer steps the extra charge is harmless. For $d\ge2$ take the first $d+2$ ordinary costs. Write $A(d)$ for this allowance and put
+
+$$
+R(d)=\min(237000d,157000d+390000).
+$$
+
+Let $U$ be initial surviving mass, $V$ total loss and $C$ a placement credit, all in billionths. The external comparison requires
+
+$$
+U+C\ge123815000,\qquad V+C+R(d)\le 10^9 B_{173}+A(d),
+$$
+
+where $B_{173}=466229205722584649886590418608704377496695139/3778811969918623289129576693760000000000000000$. The computation uses 13,700 masks, 11,362,858 tree vertices and 8,192 selections of early primes. Its smallest lower margin before fitting the two linear bounds is $7068462767/2^{55}$ in units of total mass. The transfer estimates and completeness of the trees are external.
+
+**Lean conclusion.** The fourteen cases give $A(d)-R(d)\le434967$, while $123815000-10^9B_{173}>435162$. Hence $U>V$, contradicting [the loss identity](DISTORTION.md). The theorem `moduliFromTransfer` uses the explicit hypothesis `Transfer`. [Terminal.lean](Terminal.lean) verifies the four Euler products and their last-step rounding from the supplied counts for 179, 181, 191 and 193. The derivation of the counts remains external.
 
 ## Fourteen primes imply 1,989 moduli
 

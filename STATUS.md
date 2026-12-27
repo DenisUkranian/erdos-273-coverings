@@ -6,11 +6,14 @@ The question remains open in this project.
 |---|---|
 | The 7-smooth part misses more than $1/50$ | Lean |
 | Every integer cover gives a cover with one of 24 full parity profiles | Lean |
+| Exact loss identity and quadratic majorant for any legal refinement | Lean |
 | Prime incidence inequality for irredundant covers | Lean |
 | 871 holes at the optimum on the admissible divisors of 5040 | Exhaustive Python calculation |
 | The 7-smooth part misses at least $12/125$ | Python and C++ enumeration |
-| Fifteen distinct largest prime factors above 103 are necessary | Conditional numerical argument, outside Lean |
-| Fifteen such factors in every irredundant subcover imply at least 2,169 moduli with a prime factor above 103 | Lean implication |
+| Sixteen distinct largest prime factors above 103 are necessary | Conditional numerical argument, outside Lean |
+| Sixteen such factors in every irredundant subcover imply at least 2,359 moduli with a prime factor above 103 | Lean implication |
+
+[The numerical transfer](CONDITIONAL.md) is a named hypothesis. Lean checks the final comparison, terminal rounding from supplied counts and conversion to a modulus count. It does not prove the whole transfer.
 
 ## The 19-profile computation
 

@@ -56,6 +56,10 @@ For each represented prime choose a residue avoiding the at most $q-1$ matched r
 
 **Corollary.** If an irredundant cover uses $k$ distinct prime divisors above 103, the number $N$ of moduli with such a divisor satisfies $N\ge178k-503$. Indeed the thirteen primes strictly between 103 and 179 have total deficit $\sum(179-q)=504$. All larger primes contribute at least 178 each. See [linearBound](Fourteen.lean).
 
+## Losses on the remaining classes
+
+[The distortion argument](DISTORTION.md) gives an exact mass identity and a quadratic bound for an arbitrary finite sequence of period refinements. Both are proved in Lean. The estimate still needs a sufficiently strong global bound on the sum of the losses.
+
 ## Verification
 
 Run `bash check.sh` with Lean 4.19.0 and its standard library. [The density bound](Seven.lean) uses a common period divisible by $5040\cdot10^7$, with no bound on the exponents or the size of the finite family. [The integer statements](Integers.lean) accept signed residues. All finite inequalities and divisor witnesses are checked in Lean. No external search result is assumed.
@@ -68,4 +72,4 @@ Run `bash check.sh` with Lean 4.19.0 and its standard library. [The density boun
 
 ## Conditional work
 
-[The conditional reductions](CONDITIONAL.md) convert any lower bound on the number of large prime divisors of an irredundant subcover into a bound on the number of moduli. In particular, fifteen such primes would require at least 2,169 moduli with a prime factor above 103. The script prints the hypotheses. The numerical proof forcing fifteen primes and the profile exclusions remain outside Lean.
+[The conditional reductions](CONDITIONAL.md) convert any lower bound on the number of large prime divisors of an irredundant subcover into a bound on the number of moduli. The latest conditional bound is **16 primes and 2,359 moduli** with a prime factor above 103. The script prints the comparison hypotheses. The numerical inputs that force sixteen primes and the profile exclusions remain outside Lean.
