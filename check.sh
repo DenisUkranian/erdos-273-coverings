@@ -5,7 +5,7 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 export LEAN_PATH="$out"
 lean --version
-for mod in Basics Grid Prices Core Period Overlap Euler Table Tail Seven Necessary Integers Distortion Moment Projection Cylinder Profiles Hall Assign Shift Incidence Reduction Support Conditional Fourteen SupportSize Terminal Charges; do
+for mod in Basics Grid Prices Core Period Overlap Euler Table Tail Seven Necessary Integers Distortion Moment Projection Cylinder Pairs Budget Example Profiles Hall Assign Shift Incidence Reduction Support Conditional Fourteen SupportSize Terminal Charges; do
   lean -o "$out/$mod.olean" "$mod.lean"
 done
 lean Check.lean |tee "$out/axioms"

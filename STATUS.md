@@ -6,7 +6,7 @@ The question remains open in this project.
 |---|---|
 | The 7-smooth part misses more than $1/50$ | Lean |
 | Every integer cover gives a cover with one of 24 full parity profiles | Lean |
-| Exact loss identity, projection, quadratic majorant and cylinder bound for any legal refinement | Lean |
+| Exact loss identity, cylinder bound and residue-independent upper bound on total loss | Lean |
 | Prime incidence inequality for irredundant covers | Lean |
 | 871 holes at the optimum on the admissible divisors of 5040 | Exhaustive Python calculation |
 | The 7-smooth part misses at least $12/125$ | Python and C++ enumeration |
@@ -21,6 +21,6 @@ This is a progress record. The historical numerical inputs have not all been der
 
 The 24 profiles consist of five outside the tracked group and 19 in it. A single numerical check at threshold $160993/10^6$ passed for all 1,667 starting masks outside the tracked group, covering profiles 111111, 111112, 111121, 111122 and 112111. This check uses the inherited geometry, loss estimates and the ten-modulus reduction to 13,700 masks. These inputs are outside Lean.
 
-The tracked list began with 4,299 rows. After the 3,892-row checkpoint two batches removed 208 and 96 rows with 58 in common. Further batches removed 85 and 22 rows. The latter includes row 7863 from a separate run. Counting it once gives 3,539 rows. A joint placement credit for primes from 107 onwards removed 16 further rows at 377,555 vertices, including ten in 121212. This leaves **3,523 rows in 17 profiles**. Under the numerical assumptions, profiles 121111 and 121121 have no remaining row. Profile 121221 has 16. A surviving row does not establish that a cover exists.
+The tracked list began with 4,299 rows. After the 3,892-row checkpoint two batches removed 208 and 96 rows with 58 in common. Further batches removed 85 and 22 rows. The latter includes row 7863 from a separate run. Counting it once gives 3,539 rows. Two further batches removed 16 and 18 rows with only row 4658 in common. The 33 retained trees have 703,879 vertices. This leaves **3,506 rows in 17 profiles**. Under the numerical assumptions, profiles 121111 and 121121 have no remaining row. Profile 121221 has 16. A surviving row does not establish that a cover exists.
 
 The formal reduction in [Profiles.lean](Profiles.lean) requires exclusion of all seven earlier profiles and all seventeen pending profiles. Passing from natural-number residues to parity digits uses the parity of the chosen class modulo 4 as reference. Translating it to zero makes digit 1 even.

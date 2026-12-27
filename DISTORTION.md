@@ -28,3 +28,22 @@ $$
 $$
 
 Initially the projected class has mass at most $1/g_0$. At step $i$ only parents in the previous projection can contribute. When the projection is unchanged use conservation. Otherwise at most $q_i g_{i-1}/g_i$ children contribute per parent and each inherits at most $A_i/(B_i q_i)$ of its mass. Multiply and telescope. [Cylinder.lean](Cylinder.lean) also gives the bound separately for each starting residue, so one can keep its exact initial weight. No primality or independence hypothesis is used.
+
+## One upper bound independent of every residue choice
+
+At step $i$ write $P=L_{i-1}$, $g_m=\gcd(P,m)$ and $w_m=g_m/m$ for its moduli. Put
+$$
+R_i(d)=\frac1d\prod_{j<i:\ \gcd(L_j,d)>\gcd(L_{j-1},d)}\frac{A_j}{B_j}.
+$$
+
+For $A_i>B_i$ the **absolute** loss at this step is at most
+$$
+\frac{A_i^2}{4B_i(A_i-B_i)}
+\sum_{m,n\in\mathcal M_i}w_m w_n R_i(\operatorname{lcm}(g_m,g_n)).
+$$
+
+Indeed, expand the square of the projected load. Each ordered pair tests an intersection contained in a single residue class modulo the indicated least common multiple, or an empty set. Apply the cylinder bound to that intersection. This proof uses the actual measure after all earlier steps. For the optional case $A_i=B_i$ one may instead use $k\le k^2$ for the integer load $k$ and replace the displayed prefactor by $q_i$.
+
+[Pairs.lean](Pairs.lean) proves the second moment estimate. [Budget.lean](Budget.lean) adds the step bounds over arbitrary finite lists with integer rounding down in the scaled units. Its theorem `obstructionZ` says that for a cover starting with an admissible 7-smooth family on the specified common period $L$, the resulting budget must exceed $L\prod_i D_i/50$. This test has no residue inputs.
+
+**Limitation.** Take $L=5040\cdot10^7$, one step of size 11 with cap $3/2$, and only the moduli $22,66,88,198,330,352,396,462$. [Example.lean](Example.lean) checks that even this small list gives a normalized budget strictly between 0.023 and 0.024. This exceeds the guaranteed $1/50$. The calculation is a bound on possible loss and gives no lower bound on actual loss.

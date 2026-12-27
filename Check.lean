@@ -1,6 +1,6 @@
 import Terminal
 import Charges
-import Cylinder
+import Example
 import Profiles
 import Integers
 import Reduction
@@ -73,3 +73,14 @@ import SupportSize
 #print axioms EP273.Distortion.cylinder
 #check EP273.Distortion.projectedMoment
 #check EP273.Distortion.cylinder
+#print axioms EP273.Distortion.secondMoment
+#print axioms EP273.Distortion.globalBound
+#print axioms EP273.Distortion.required
+#print axioms EP273.Distortion.obstructionZ
+#check EP273.Distortion.secondMoment
+#check EP273.Distortion.globalBound
+#check EP273.Distortion.required
+#check EP273.Distortion.obstructionZ
+#print axioms EP273.Distortion.sampleLegal
+#print axioms EP273.Distortion.sampleBudget
+#check EP273.Distortion.sampleBudget
