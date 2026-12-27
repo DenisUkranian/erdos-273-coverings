@@ -5,43 +5,6 @@ namespace EP273.RowProof
 set_option maxHeartbeats 7000000
 set_option autoImplicit false
 
-def cycleOK (m n d k : Nat) :=
-  (List.range n).all fun u => (List.range n).all fun v =>
-    decide (u%d ≠ v%d) || (List.range k).any fun j => decide ((u+m*j)%n=v)
-
-theorem cycle {m n d k : Nat} (hn : 0<n) (dv : d ∣ n) (test : cycleOK m n d k = true)
-    (r b : Nat) (eq : r%d=b%d) : ∃ j < k, (r+m*j)%n=b%n := by
-  have a := List.all_eq_true.mp test (r%n) (List.mem_range.mpr (Nat.mod_lt r hn))
-  have t := List.all_eq_true.mp a (b%n) (List.mem_range.mpr (Nat.mod_lt b hn))
-  simp only [Nat.mod_mod_of_dvd _ dv,eq,ne_eq,not_true_eq_false,decide_false,
-    Bool.false_or] at t
-  obtain ⟨j,hj,g⟩ := List.any_eq_true.mp t
-  exact ⟨j,List.mem_range.mp hj,by simpa only [Nat.mod_add_mod] using of_decide_eq_true g⟩
-
-theorem save (a : RS) (h m n d k count : Nat) (hm : 0<m) (hn : 0<n)
-    (live : n ∈ headMods) (dv : d ∣ n) (per : n ∣ m*k) (full : m*k*count=5040)
-    (test : cycleOK m n d k = true) (side : (a m%m)%d=a n%d) :
-    (used a h m).length + count*h ≤ fee (5040*h) m := by
-  obtain ⟨j,hj,g⟩ := cycle hn dv test (a m%m) (a n) side
-  have f : m ∣ m*k := Nat.dvd_mul_right _ _
-  have l : a m%m+m*j < m*k := by
-    have t := Nat.mul_le_mul_left m hj
-    rw [Nat.mul_succ] at t
-    have u := Nat.mod_lt (a m) hm
-    omega
-  apply discounted a h m hm (full ▸ Nat.dvd_trans f (Nat.dvd_mul_right (m*k) count))
-      (a m%m+m*j) (m*k) count l full
-  · intro i
-    rw [Nat.add_mod, Nat.mod_eq_zero_of_dvd (Nat.dvd_trans f (Nat.dvd_mul_right _ i)),
-      Nat.add_zero, Nat.mod_mod, Nat.add_mul_mod_self_left,Nat.mod_mod]
-  · intro i
-    apply already a _ n live
-    rw [Nat.add_mod, Nat.mod_eq_zero_of_dvd (Nat.dvd_trans per (Nat.dvd_mul_right _ i)),
-      Nat.add_zero, Nat.mod_mod, g]
-
-theorem opposite (x y z t : Nat) (u : x%2 ≠ y%2) (v : x%2 ≠ z%2) (w : x%2 ≠ t%2)
-    (a : y%4 ≠ z%4) (b : t%4 ≠ y%4) : t%4 = z%4 := by omega
-
 theorem save40via12 (a : RS) (h : Nat) (opp : a 6%2 ≠ a 4%2)
     (side : a 6%2 ≠ a 12%2) (diff : a 4%4 ≠ a 12%4) :
     (used a h 40).length + 42*h ≤ fee (5040*h) 40 := by

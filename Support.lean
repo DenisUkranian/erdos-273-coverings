@@ -62,20 +62,23 @@ theorem nine (l : List Nat) (nd : l.Nodup) (e : ∃ q ∈ l, 173 < q)
 
 def screen (n : Nat) := (List.range n).all fun d => decide (d ≤ 1 ∨ n%d ≠ 0)
 
+/-- Only used for the two finite lists below 179. -/
+def screen179 (n : Nat) := (List.range (min 14 n)).all fun d => decide (d ≤ 1 ∨ n%d ≠ 0)
+
 theorem short (q : Nat) (p : prime q) (h : 103 < q) :
     (q < 149 → q ∈ small) ∧ (173 < q → 179 ≤ q) := by
   by_cases z : q < 179
-  · have k : screen q = true := by
+  · have k : screen179 q = true := by
       apply List.all_eq_true.mpr
       intro d hd
-      have := List.mem_range.mp hd
+      have := Nat.lt_of_lt_of_le (List.mem_range.mp hd) (Nat.min_le_right 14 q)
       apply decide_eq_true
       by_cases g : 1 < d
       · right
         intro eq
         exact (Nat.ne_of_lt this) (p.2 d g (Nat.dvd_of_mod_eq_zero eq))
       · exact .inl (by omega)
-    have f : ∀ n : Fin 179, 103 < n.val → screen n.val = true →
+    have f : ∀ n : Fin 179, 103 < n.val → screen179 n.val = true →
          (n.val < 149 → n.val ∈ small) ∧ (173 < n.val → 179 ≤ n.val) := by decide +kernel
     exact f ⟨q,z⟩ h k
   · omega

@@ -1,3 +1,5 @@
+import Cover20
+import Pair107
 import Twelve
 import Sift
 import Ten
@@ -279,3 +281,37 @@ import SupportSize
 #check EP273.Support.fromRank11
 #print axioms EP273.Support.fromRank12
 #check EP273.Support.fromRank12
+#print axioms EP273.Gap.wheelUnit
+#check EP273.Gap.wheelUnit
+#print axioms EP273.Ledger.pairedSuccessors
+#check EP273.Ledger.pairedSuccessors
+#print axioms EP273.Ledger.pairSaving
+#check EP273.Ledger.pairSaving
+#print axioms EP273.Ledger.refineFloor
+#check EP273.Ledger.refineFloor
+#print axioms EP273.Ledger.arcBounds
+#check EP273.Ledger.arcBounds
+#print axioms EP273.Ledger.combinedBounds
+#check EP273.Ledger.combinedBounds
+#print axioms EP273.RowProof.vacant
+#check EP273.RowProof.vacant
+#print axioms EP273.RowProof.fifth
+#check EP273.RowProof.fifth
+#print axioms EP273.RowProof.sideBound
+#check EP273.RowProof.sideBound
+#print axioms EP273.RowProof.sideListOK
+#check EP273.RowProof.sideListOK
+#print axioms EP273.RowProof.table20
+#check EP273.RowProof.table20
+#print axioms EP273.RowProof.sep20
+#check EP273.RowProof.sep20
+#print axioms EP273.RowProof.density20
+#check EP273.RowProof.density20
+#print axioms EP273.RowProof.reciprocal20
+#check EP273.RowProof.reciprocal20
+#print axioms EP273.RowProof.strict20
+#check EP273.RowProof.strict20
+#print axioms EP273.RowProof.cover20
+#check EP273.RowProof.cover20
+#print axioms EP273.Distortion.budget20
+#check EP273.Distortion.budget20

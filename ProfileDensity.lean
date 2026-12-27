@@ -99,11 +99,11 @@ theorem cut (a : RS) (h : Nat) (t v : List Nat) (nd : t.Nodup) (sub : t ⊆ aliv
     rw [wt]
     omega
 
-theorem chargeFlex (w l : List Nat) (a : RS) (h : Nat)
-    (cost : Nat) (stable : ∀ m ∈ w, shift a m = a m)
+theorem chargeFlexFrom (w l : List Nat) (a : RS) (h : Nat)
+    (initial cost : Nat) (head : initial ≤ (alive (shift a) h).length) (stable : ∀ m ∈ w, shift a m = a m)
     (pay : cost + wt w (fun m => (used (shift a) h m).length) ≤ wt w (fee (5040*h)))
     (pos : ∀ m ∈ l, 0<m) (div : ∀ m ∈ l, m ∣ 5040*h) :
-    award (price a)*h + cost ≤ missed a l (5040*h) +
+    initial + cost ≤ missed a l (5040*h) +
       wt (w ++ restOf w l) (fee (5040*h)) := by
   let b := shift a
   let v := alive b h
@@ -144,16 +144,24 @@ theorem chargeFlex (w l : List Nat) (a : RS) (h : Nat)
     have nn : f x = false := by simpa using nf
     have o : m ∈ restOf w l := by simp [restOf,g,j,hm]
     simpa using List.any_eq_false.mp nn m o
-  have z := periodCount b h
+  have z := head
   have d := del v q
   have d' := del t f
   change v.length ≤ t.length + _ at d
   change _ ≤ v.length at z
-  have i : price b = price a := (keeps a).1
-  rw [i] at z
   rw [wtApp]
   change cost + wt w (fun m => (used b h m).length) ≤ _ at pay
   omega
+
+theorem chargeFlex (w l : List Nat) (a : RS) (h : Nat)
+    (cost : Nat) (stable : ∀ m ∈ w, shift a m = a m)
+    (pay : cost + wt w (fun m => (used (shift a) h m).length) ≤ wt w (fee (5040*h)))
+    (pos : ∀ m ∈ l, 0<m) (div : ∀ m ∈ l, m ∣ 5040*h) :
+    award (price a)*h + cost ≤ missed a l (5040*h) +
+      wt (w ++ restOf w l) (fee (5040*h)) := by
+  apply chargeFlexFrom w l a h _ cost _ stable pay pos div
+  have z := periodCount (shift a) h
+  rwa [(keeps a).1] at z
 
 theorem chargeAll (l : List Nat) (a : RS) (h : Nat)
     (pos : ∀ m ∈ l, 0<m) (div : ∀ m ∈ l, m ∣ 5040*h) :

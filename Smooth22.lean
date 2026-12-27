@@ -117,16 +117,10 @@ private theorem extraCharge (a : RS) (b : Nat) (p : a 4%4 ≠ a 12%4)
     exact extraBoth a b h.1.1.1 h.1.1.2 h.1.2 q
   exact eight a b p q
 
-theorem sep22 (l : List Nat) (a : RS) (nd : l.Nodup)
-    (ok : ∀ m ∈ l, eligible m ∧ smooth m)
-    (b : Nat) (div : ∀ m ∈ l, m ∣ size b) (sep : a 6%6 ≠ a 18%6) :
-    45787496 * size b ≤ 1000000000 * missed a l (size b) := by
-  have stable : ∀ m ∈ newSet, shift a m = a m := by
-    intro m j
-    have t : m ≠ 12 ∧ m ≠ 16 := by
-      exact of_decide_eq_true (List.all_eq_true.mp
-        (show newSet.all (fun x => decide (x ≠ 12 ∧ x ≠ 16)) = true from by decide) m j)
-    simp [shift,t]
+theorem savings22 (a : RS) (b : Nat) (sep : a 6%6 ≠ a 18%6) :
+    (revisedCost a*(b*10000000)+refinedGain a*b) +
+      wt newSet (fun m => (used (shift a) (b*10000000) m).length) ≤
+        wt newSet (fee (size b)) := by
   have e : revisedCost (shift a) = revisedCost a ∧ refinedGain (shift a) = refinedGain a := by
     have eq (m : Nat) : flag (shift a 6) (shift a m) 2 = flag (a 6) (a m) 2 := by
       simp only [flag,shift]
@@ -139,15 +133,11 @@ theorem sep22 (l : List Nat) (a : RS) (nd : l.Nodup)
   have y := extraCharge (shift a) b p q
   rw [e.1] at x
   rw [e.2] at y
-  have pay : (revisedCost a*(b*10000000)+refinedGain a*b) +
-      wt newSet (fun m => (used (shift a) (b*10000000) m).length) ≤
-        wt newSet (fee (size b)) := by
-    unfold newSet size at *
-    rw [wtApp,wtApp]
-    omega
-  have h := chargeFlex newSet l a (b*10000000) _ stable pay
-    (fun m hm => Nat.lt_of_lt_of_le (by decide : 0<4) (ok m hm).1.1) div
-  have allOK (m : Nat) (hm : m ∈ newSet) : smooth m ∧ outside m := by
+  unfold newSet size at *
+  rw [wtApp,wtApp]
+  omega
+
+theorem newSetOK (m : Nat) (hm : m ∈ newSet) : smooth m ∧ outside m := by
     rcases List.mem_append.mp hm with j|j
     · rcases List.mem_cons.mp j with rfl|k
       · refine ⟨⟨0,2,0,1,rfl⟩,⟨by decide,by decide,?_⟩,by decide⟩
@@ -164,7 +154,21 @@ theorem sep22 (l : List Nat) (a : RS) (nd : l.Nodup)
       · exact ⟨⟨1,2,0,0,rfl⟩,Profiles.valid 36 (by decide),by decide⟩
       exact allowed m v
     exact extraOK m j
-  obtain ⟨n,v⟩ := padFlex newSet l (by decide) allOK nd ok
+
+theorem sep22 (l : List Nat) (a : RS) (nd : l.Nodup)
+    (ok : ∀ m ∈ l, eligible m ∧ smooth m)
+    (b : Nat) (div : ∀ m ∈ l, m ∣ size b) (sep : a 6%6 ≠ a 18%6) :
+    45787496 * size b ≤ 1000000000 * missed a l (size b) := by
+  have stable : ∀ m ∈ newSet, shift a m = a m := by
+    intro m j
+    have t : m ≠ 12 ∧ m ≠ 16 := by
+      exact of_decide_eq_true (List.all_eq_true.mp
+        (show newSet.all (fun x => decide (x ≠ 12 ∧ x ≠ 16)) = true from by decide) m j)
+    simp [shift,t]
+  have pay := savings22 a b sep
+  have h := chargeFlex newSet l a (b*10000000) _ stable pay
+    (fun m hm => Nat.lt_of_lt_of_le (by decide : 0<4) (ok m hm).1.1) div
+  obtain ⟨n,v⟩ := padFlex newSet l (by decide) newSetOK nd ok
   have t := tailBound _ (5040*b) n v
   rw [Nat.mul_assoc 5040 b 10000000] at t
   have z := Nat.mul_le_mul_right b (revisedScore a)

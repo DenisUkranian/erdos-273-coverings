@@ -6,17 +6,17 @@ def first13 := [107,109,113,127,131,137,139,149,151,157,163,167,173]
 def cut (q : Nat) := 179-q
 
 theorem earlyList (q : Nat) (p : prime q) (h : 103 < q) (lt : q < 179) : q ∈ first13 := by
-  have k : screen q = true := by
+  have k : screen179 q = true := by
     apply List.all_eq_true.mpr
     intro d hd
-    have := List.mem_range.mp hd
+    have := Nat.lt_of_lt_of_le (List.mem_range.mp hd) (Nat.min_le_right 14 q)
     apply decide_eq_true
     by_cases g : 1 < d
     · right
       intro eq
       exact (Nat.ne_of_lt this) (p.2 d g (Nat.dvd_of_mod_eq_zero eq))
     · exact .inl (by omega)
-  have f : ∀ n : Fin 179, 103 < n.val → screen n.val = true →
+  have f : ∀ n : Fin 179, 103 < n.val → screen179 n.val = true →
        n.val ∈ first13 := by decide +kernel
   exact f ⟨q,lt⟩ h k
 

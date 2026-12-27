@@ -61,15 +61,15 @@ All other classes after the smooth stage can lose at most $0.087943294453860$ of
 
 ## The 7-smooth obstruction
 
-**Theorem 1, verified in Lean.** The 7-smooth classes miss at least $0.045787496>1/22$ of the integers. For the five outer profiles together with 121111 and 121121 the lower bound is $0.097760214$. For 121111 and 121121 it is $0.098962099$, rising to $0.105708130$ for 121111 and $0.18466$ for 111111. Thus any covering satisfies
+**Theorem 1, verified in Lean.** The 7-smooth classes miss at least $88506643/1764000000>1/20$ of the integers. For the five outer profiles together with 121111 and 121121 the lower bound is $0.097760214$. For 121111 and 121121 it is $0.098962099$, rising to $0.105708130$ for 121111 and $0.18466$ for 111111. Thus any covering satisfies
 
 $$
-\sum_{M:\ P^+(M)>7}\frac1M>\frac1{22},
+\sum_{M:\ P^+(M)>7}\frac1M>\frac1{20},
 $$
 
 where $P^+$ denotes the largest prime factor.
 
-**Proof.** Pad the smooth family with any missing members of $H=\{4,6,10,12,16,18,30,42\}$ and the fourteen extra moduli used below. If 12 or 16 has its class inside 4, increase its residue by two. Do the same with 18 if it lies in 6. This retains all covered points and all parities.
+**Proof.** Pad the smooth family with any missing members of $H=\{4,6,10,12,16,18,30,42\}$ and the twenty-three extra moduli used below. If 12 or 16 has its class inside 4, increase its residue by two. Do the same with 18 if it lies in 6. This retains all covered points and all parities.
 
 Write $x=r+6t$ modulo 5040. One row is lost to 6. On each other row let $a,b,c$ indicate parity agreement with the classes for $4,10,16$, and $i,j,k,l$ agreement modulo 6 with those for $12,18,30,42$. The independent coordinates of $t$ modulo $8,3,5,7$ give at least
 
@@ -105,14 +105,38 @@ When $B=1$, both 36 and 126 meet 10 in one fifth on the side of 6. On the opposi
 
 Use the original score outside $A=0,D=1$. Write $J'$ for the resulting score. [Checking all 32 choices](Smooth22.lean) gives $J'\ge17000575000$.
 
+**Three projections modulo six.** Set $W=945\cdot5040=4762800$. Write $U=1$ if every residue modulo 6 of the parity of the class for 6 agrees modulo 6 with a class for 6, 12 or 30. Otherwise set $U=0$.
+
+For $A=B=C=0$, $D=E=1$, $U=0$, increase $F$ by 12. Indeed an unoccupied row has $i=k=0$ and its [row bound](RowSlack.lean) satisfies
+$$
+8(3-j)5(7-l)+140j+60l\ge680=668+12.
+$$
+The other rows keep their original bounds. Call this increment $s$, taking $s=0$ in all other cases.
+
+Use the following further savings only when $A=0$. They concern nine distinct moduli outside the previous list. A class for $m$ meeting a class for $n$ loses at least $\gcd(m,n)/n$ of its cost. The [formal proof](SideCosts.lean) counts a progression of this size in the intersection.
+
+| Moduli | Condition | Saving in units of $1/W$ |
+|---|---|---:|
+| 490 | Always | 3240 |
+| 196 | $C=0$ | 6075 |
+| 196 | $C=1,B=0$ | 4860 |
+| 108 | $C=0,B=1$ | 8820 |
+| 150, 210 | $C=1$ | 6804 together |
+| 162, 378, 486, 882 | $B=1$ or $U=1$ | 11440 together |
+
+For 490 the witness is 6 or 4. For 196 with $C=0$ use 6, 4 or 16, and with $C=1,B=0$ use 6 or 10. For 108 use 10, 4 or 16. For 150 and 210 use 4 or 16. In the last row each class meets 4 on its side. On the other side it meets 10 if $B=1$. If $U=1$, it meets 6, 12 or 30 because its modulus is divisible by 6. In all cases the saved fraction is at least one fifth.
+
+Write $G$ for the sum of the applicable entries. [Checking all 64 bit patterns](Smooth20.lean) gives
+$$
+J''=945(J'+10^7s)+10^7G\ge16274455875000.
+$$
 The sum of reciprocals of all even 7-smooth numbers is $35/16$. The [600 exclusions](Table.lean) belong to $H$, are below 4 or have a divisor witnessing compositeness of $M+1$. Their $\lfloor10^7/M\rfloor$ sum to 18,959,745. Thus
-
 $$
-U_7\ge\frac{J'}{R}-\frac{35}{16}+\frac{18959745}{10^7}
-\ge\frac{45787496}{10^9}>\frac1{22}.
+U_7\ge\frac{J''}{945R}-\frac{35}{16}+\frac{18959745}{10^7}
+\ge\frac{88506643}{1764000000}>\frac1{20}.
 $$
 
-Each additional class covers at most $1/M$ of the integers. [Cover22.lean](Cover22.lean) constructs a common period for any such signed integer cover, proves the reciprocal inequality and applies the new bound to the loss comparison. The stronger special case 111111 follows already from [the first four savings](ProfileDensity.lean).
+Each additional class covers at most $1/M$ of the integers. [Cover20.lean](Cover20.lean) constructs a common period for any such signed integer cover, proves the reciprocal inequality and applies the bound to the loss comparison. The stronger special case 111111 follows already from [the first four savings](ProfileDensity.lean).
 
 ## A simultaneous bound for prime powers
 
@@ -138,7 +162,7 @@ Start with a point covered only by a selected neighbor. Process the represented 
 
 ## Verification
 
-Run `bash check.sh` with Lean 4.19.0 and its standard library. [The density bound](Smooth22.lean) uses a common period divisible by $5040\cdot10^7$, with no bound on the exponents or the size of the finite family. [The integer statements](Integers.lean) accept signed residues. The formal density proof checks its own inequalities and divisor witnesses without external search results.
+Run `bash check.sh` with Lean 4.19.0 and its standard library. [The density bound](Smooth20.lean) uses a common period divisible by $4762800\cdot10^7$, with no bound on the exponents or the size of the finite family. [The integer statements](Integers.lean) accept signed residues. The formal density proof checks its own inequalities and divisor witnesses without external search results.
 
 ## Separate finite computations
 
