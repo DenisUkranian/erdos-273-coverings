@@ -6,6 +6,7 @@
 #include <iostream>
 #include <unordered_map>
 #include <vector>
+#include <string>
 #ifdef NDEBUG
 #error Assertions must be enabled
 #endif
@@ -35,17 +36,22 @@ bool reject(I m) {
     }
     return false;
 }
+// In bands mode match the exact cap schedule in Count.cpp.
+int rate(int p) {
+    return p<=7?20:p<=13?36:p<=19?34:p==23?37:40;
+}
 struct Cell {
     I atom, tail;
     int n, divisors;
     bool known;
 };
 struct State {
+    bool bands;
     vector<Cell> v{{S/2,S/2,1,1,true}};
     vector<pair<int,int>> edges;
     I first=S/2;
     void add(int p,int y,bool known) {
-        int m=int(v.size()), a=p<=7?1:A, b=p<=7?1:B;
+        int m=int(v.size()), a=bands?rate(p):(p<=7?1:A), b=bands?20:(p<=7?1:B);
         first=up(Z(first)*(b*(p-1)+a),b*(p-1));
         for(int j=0;j<m;j++) {
             Cell z=v[j];
@@ -59,8 +65,9 @@ struct State {
             }
         }
     }
-    State(const vector<int>& prev,int known,int y) {
-        assert(prev.size()<=7 && y<=30000000 && known<=int(prev.size()));
+    State(const vector<int>& prev,int known,int y,bool useBands=false) : bands(useBands) {
+        assert(prev.size()<=7 && known<=int(prev.size()));
+        assert(y<=(bands?1800000000:30000000));
         vector<int> axes{2,3,5,7};
         axes.insert(axes.end(),prev.begin(),prev.end());
         for(int i=0;i<int(axes.size());i++) add(axes[i],y,i<4+known);
@@ -79,6 +86,7 @@ struct State {
     I loss(int q) const {
         assert(11<=q && q<=Q);
         I den=I(q)*q*q, x=q-1;
+        I num=bands?rate(q):A, div=bands?20:B;
         vector<I> off(v.size());
         Z saved=0, clipped=0;
         // Remove only labels with a divisor witnessing compositeness.
@@ -92,9 +100,9 @@ struct State {
         for(int i=0;i<int(v.size());i++) {
             I all=den*v[i].divisors;
             assert(off[i]*x<=all);
-            clipped+=Z(v[i].atom)*min(A*(all-x*off[i]),(A-B)*den*x);
+            clipped+=Z(v[i].atom)*min(num*(all-x*off[i]),(num-div)*den*x);
         }
-        I total=up(Z(first)*A,B*x)-I(saved*A/(B*den))-I(clipped/(B*den*x));
+        I total=up(Z(first)*num,div*x)-I(saved*num/(div*den))-I(clipped/(div*den*x));
         assert(total>=0);
         return total;
     }
@@ -153,8 +161,35 @@ I suffix(int cutoff,int k) {
     }
     return cost+up(Z(27)*w,20*(N-30030));
 }
-int main() {
+void bands() {
+    // Input is the exact charge log of Count.cpp.
+    const I cumulative[]={2197585823846,4181125496690,5503373824690,6370892498086,
+        7180733954712,7586412466105,7888352453074,8094509875307};
+    const I required[]={12355,11688,10807,9677,8132,6235,4062,1665};
+    constexpr I fee=800000000, total=85725735310020;
+    vector<int> prev;
+    I sum=0,old=0;
+    for(int i=0;i<8;i++) {
+        int q;
+        I excess,subtotal;
+        bool ok=bool(cin>>q>>excess>>subtotal);
+        assert(ok && q==primes[4+i] && subtotal==cumulative[i] && excess==subtotal-old);
+        old=subtotal;
+        sum+=State(prev,i,1800000000,true).loss(q);
+        I rest=total-subtotal*10;
+        I count=up(12*S/125-sum-rest,fee);
+        cout<<q<<" "<<sum<<" "<<rest<<" "<<count<<endl;
+        assert(count==required[i]);
+        prev.push_back(q);
+    }
+}
+int main(int argc,char **argv) {
     sieve();
+    if(argc==2 && string(argv[1])=="bands") {
+        bands();
+        return 0;
+    }
+    assert(argc==1);
     for(int m=0;m<64;m++) {
         // When 11 through 23 are all used, distinguish the status of 31.
         if((m&31)==31) {

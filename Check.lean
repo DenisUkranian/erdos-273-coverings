@@ -1,3 +1,4 @@
+import Bands
 import DivisorAverage
 import Fees
 import Nine
@@ -159,3 +160,10 @@ import SupportSize
 #check EP273.Support.sharper
 #check EP273.Support.fromRankAt
 #print EP273.Support.rankAt
+
+#print axioms EP273.Distortion.Bands.table
+#print axioms EP273.Distortion.Bands.convert
+#print axioms EP273.Distortion.Bands.necessary
+#check EP273.Distortion.Bands.necessary
+#print EP273.Distortion.Bands.suffixCount
+#print EP273.Distortion.Bands.rows

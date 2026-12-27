@@ -89,3 +89,35 @@ bash check.sh
 [Count.cpp](Count.cpp) processes all 1,225 primes in $(7,10000]$. The last positive excess is at 151. The sum is 8,572,573,531,002 units. Even after 12,842 fees the total is 9,599,933,531,002 units, strictly below 9,600,000,000,000.
 
 The Lean theorem `Fees.necessary` uses the actual loss identity with the smooth lower bound and the excess upper bound as explicit inputs. The finite computations and the passage from alignment to the numerical excess remain external. For unrestricted $N$ the fee term can grow without bound. This theorem leaves the existence question open.
+
+## Counts above larger cutoffs
+
+For each cutoff $b$ let $N_b$ count the moduli with largest prime divisor greater than $b$. Keep the same caps as above. Charge the primes through $b$ after the smooth stage at their unrestricted loss $A_b$. For the primes above $b$ use only their excess $E_b$ and the fee for each actual label. In units of $10^{-15}$ the comparison is
+
+$$
+10^{15}U_7 \le A_b+E_b+800000000 N_b.
+$$
+
+Compute $A_b$ by the [first moment with two deductions](NINE.md#at-most-eight-early-primes) using the actual caps $h/20$ throughout, all earlier primes present and their identities known. Insert empty stages if necessary. At each prime set $Y=1800000000$. Reject a label only for $d\le Y$, $j\le3$ and a trial divisor at most 1000 witnessing compositeness. For the clipping deduction use only atoms $n\le Y$. Both truncations enlarge the bound. To get $E_b$, multiply the cumulative excess through $b$ in the output of Count.cpp by ten and subtract it from 85725735310020.
+
+| $b$ | $A_b$ | $E_b$ | Minimum $N_b$ from $U_7\ge0.096$ |
+|---:|---:|---:|---:|
+| 7 | 0 | 85725735310020 | 12843 |
+| 11 | 22366802060646 | 63749877071560 | 12355 |
+| 13 | 42735221179445 | 43914480343120 | 11688 |
+| 17 | 56662654881863 | 30691997063120 | 10807 |
+| 19 | 66242056560692 | 22016810329160 | 9677 |
+| 23 | 75576653784509 | 13918395762900 | 8132 |
+| 29 | 81151054810393 | 9861610648970 | 6235 |
+| 31 | 85908515847562 | 6842210779280 | 4062 |
+| 37 | 89888041646702 | 4780636556950 | 1665 |
+
+These lower bounds hold simultaneously. The sets are nested, so their sizes cannot be added. Every further four millionths of guaranteed initial density increase every lower bound by five.
+
+~~~sh
+g++ -std=c++17 -O3 Nine.cpp -o /tmp/ep273-nine
+/tmp/ep273-count > /tmp/ep273-fees
+/tmp/ep273-nine bands < /tmp/ep273-fees
+~~~
+
+[Bands.lean](Bands.lean) checks all nine integer comparisons and derives the lower bounds from the initial density and the corresponding loss bounds for a covering. Both numerical premises still require the external arguments above.
