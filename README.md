@@ -4,6 +4,12 @@
 
 For a finite family of **distinct** moduli $M=p-1$ with $p\ge5$ prime, can one residue class per modulus cover all integers? This project gives necessary conditions. The question remains open here. See the [verification status](STATUS.md).
 
+## A finite necessary test
+
+**Computer-assisted theorem.** Keep only moduli $m\le2^{768}$ whose prime factors are all at most $2^{52}$. In any covering, these classes alone must miss at most $486928/10^{15}$ of the integers. At least **13,093** of the retained moduli must have a prime factor above 7. [Proof and checks](FINITE.md) control both remainders independently of the number and size of all omitted moduli.
+
+It would suffice to show that every placement of the finite list of admissible retained moduli misses more than this fraction. That lower bound is open here.
+
 ## At least 13,093 moduli
 
 **Computer-assisted theorem.** In any cover, at least **13,093 distinct moduli** have a prime divisor greater than 7. If there are $N$ such moduli, capped redistribution loses at most $N/1250000+0.08572573531002$ after the smooth stage. A cover must lose at least $0.0962$. At least 11,057 moduli have a prime factor above 17 and at least 1,915 have one above 37. [Proof and verification](COUNT.md) apply to all profiles and all finite sizes. The density calculation and the numerical upper bound are external to Lean.

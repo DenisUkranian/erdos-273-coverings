@@ -72,7 +72,7 @@ with the product over primes. It is the product for $\mathbb E k^2$. Use this af
 | All larger primes | 915,678,235,686 |
 | Total | 87,943,294,453,860 |
 
-The surviving mass is at least $481/5000-87943294453860/S$. Each held-back class has at most the mass given by its summand in the theorem by the cylinder bound. Summing proves the claim. The Lean theorem `firstReserve` checks the earlier subtraction with $12/125$ against the actual loss and reserve under the two numerical premises. The stronger density increases the difference by $1/5000$. The enumeration and the conversion of these products to a numerical loss bound are external.
+The surviving mass is at least $481/5000-87943294453860/S$. Each held-back class has at most the mass given by its summand in the theorem by the cylinder bound. Summing proves the claim. The Lean theorem [reserve481](Threshold.lean) checks the subtraction against the actual loss and reserve under the two numerical premises. The enumeration and the conversion of these products to a numerical loss bound are external.
 
 ## Verification
 

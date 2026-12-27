@@ -20,23 +20,28 @@ theorem wheelUnit (p : Nat) (hp : prime p) (h : 20000000<p) :
   exact List.mem_filter.mpr ⟨List.mem_range.mpr (Nat.mod_lt _ (by decide)),decide_eq_true e⟩
 
 /-- A list of distinct previous tail primes forces a linearly growing denominator. -/
-theorem spacing (q : Nat) (hq : 20000000<q) (s : List Nat) (nd : s.Nodup)
-    (hs : ∀ p ∈ s, prime p ∧ 20000000<p ∧ p<q) :
-    (20000000-30030)+5*s.length ≤ q-1 := by
-  let i := fun p : Nat => (p-20000000)/30030
+theorem spacingAfter (N : Nat) (largeN : 20000000 ≤ N) (q : Nat) (hq : N<q) (s : List Nat) (nd : s.Nodup)
+    (hs : ∀ p ∈ s, prime p ∧ N<p ∧ p<q) :
+    (N-30030)+5*s.length ≤ q-1 := by
+  let i := fun p : Nat => (p-N)/30030
   let k := i q + 1
   let candidates := (box (List.range k) units).map
-    (fun z => 20000000 + z.1*30030 + (z.2 + 30030 - 20000000%30030)%30030)
+    (fun z => N + z.1*30030 + (z.2 + 30030 - N%30030)%30030)
   have sub : s ⊆ candidates := by
     intro p hp
     obtain ⟨primeP,big,lt⟩ := hs p hp
     have blk : i p < k := by unfold k i; omega
     apply List.mem_map.mpr
-    exact ⟨(i p,p%30030),inBox.mpr ⟨List.mem_range.mpr blk,wheelUnit p primeP big⟩,
+    exact ⟨(i p,p%30030),inBox.mpr ⟨List.mem_range.mpr blk,wheelUnit p primeP (Nat.lt_of_le_of_lt largeN big)⟩,
       by dsimp [i]; omega⟩
   have n := lenSub s candidates nd sub
   simp only [candidates,List.length_map,lenBox,List.length_range,wheelCount] at n
   unfold k i at n
   omega
+
+theorem spacing (q : Nat) (hq : 20000000<q) (s : List Nat) (nd : s.Nodup)
+    (hs : ∀ p ∈ s, prime p ∧ 20000000<p ∧ p<q) :
+    (20000000-30030)+5*s.length ≤ q-1 :=
+  spacingAfter 20000000 (Nat.le_refl _) q hq s nd hs
 
 end EP273.Gap

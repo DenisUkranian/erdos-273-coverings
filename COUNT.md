@@ -8,7 +8,7 @@ $$
 \frac{N}{1250000}+\frac{8572573531002}{10^{14}}.
 $$
 
-A cover must lose at least $481/5000$ by the [smooth calculation](DENSITY.md). The two inequalities give $N\ge13093$. This proof uses neither the conditional numerical transfer nor the profile ledger.
+A cover must lose at least $481/5000$ by the [smooth calculation](DENSITY.md). The two inequalities give $N\ge13093$. This proof uses neither the conditional numerical transfer nor the profile ledger. [The cutoff argument](FINITE.md) retains the count even when only moduli at most $2^{768}$ with prime factors at most $2^{52}$ are counted.
 
 ## A fee per modulus
 
@@ -88,7 +88,7 @@ bash check.sh
 
 [Count.cpp](Count.cpp) processes all 1,225 primes in $(7,10000]$. The last positive excess is at 151. The sum is 8,572,573,531,002 units. Even after 12,842 fees the total is 9,599,933,531,002 units, strictly below 9,600,000,000,000.
 
-With the stronger density, 13,092 fees give only 9,619,933,531,002 units, below 9,620,000,000,000. The Lean theorem `Fees.necessary` for the baseline uses the actual loss identity with the smooth lower bound and the excess upper bound as explicit inputs. The finite computations and the passage from alignment to the numerical excess remain external. For unrestricted $N$ the fee term can grow without bound. This theorem leaves the existence question open.
+With the stronger density, 13,092 fees give only 9,619,933,531,002 units, below 9,620,000,000,000. The Lean theorems [count13093](Threshold.lean) and `Fees.necessary` for the improved and baseline bounds respectively use the actual loss identity with the smooth lower bound and the excess upper bound as explicit inputs. The finite computations and the passage from alignment to the numerical excess remain external. For unrestricted $N$ the fee term can grow without bound. This theorem leaves the existence question open.
 
 ## Counts above larger cutoffs
 

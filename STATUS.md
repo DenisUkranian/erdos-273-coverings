@@ -4,6 +4,7 @@ The question remains open in this project.
 
 | Claim | Verification |
 |---|---|
+| [Necessary density and count inside the cutoffs $2^{768}$ and $2^{52}$](FINITE.md) | Computer-assisted proof. Lean checks the split, general tail comparison and conclusions from explicit price and product bounds |
 | [The 7-smooth part misses at least 0.037664976, greater than $1/27$](ExtraSavings.lean) | Lean |
 | At least 0.097760214 is missed for the five outer profiles and the pair. At least 0.098962099 for 121121, 0.105708130 for 121111 and 0.18466 for 111111 | Lean |
 | Translation and all three pair exchanges give one of 24 full parity profiles | Lean |
@@ -27,6 +28,7 @@ The question remains open in this project.
 | [Counts above eight further cutoffs from 11 to 37](COUNT.md#counts-above-larger-cutoffs) | Computer-assisted proof. [Lean](Bands.lean) checks all nine comparisons given the density and loss bounds |
 | [Counts for seven profiles with the smooth lower bound proved](SmoothBands.lean) | Lean implication given only the upper loss estimate for a legal schedule |
 | 871 holes at the optimum on the admissible divisors of 5040 | Exhaustive Python calculation |
+| [Necessary density and count inside the cutoffs $2^{768}$ and $2^{52}$](FINITE.md) | Computer-assisted proof. Lean checks the split, general tail comparison and conclusions from explicit price and product bounds |
 | [The 7-smooth part misses at least $481/5000$ for **all** placements](DENSITY.md) | Python and C++ enumeration |
 | Sixteen distinct largest prime factors above 103 are necessary | Conditional numerical argument, outside Lean |
 | Sixteen such factors in every irredundant subcover imply at least 2,359 moduli with a prime factor above 103 | Lean implication |

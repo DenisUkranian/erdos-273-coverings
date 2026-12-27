@@ -1,3 +1,5 @@
+import Finite
+import Threshold
 import SmoothBands
 import Bands
 import DivisorAverage
@@ -178,3 +180,13 @@ import SupportSize
 #print EP273.Distortion.Bands.increment
 #print axioms EP273.RowProof.strongerReciprocal
 #check EP273.RowProof.strongerReciprocal
+#print axioms EP273.Distortion.count13093
+#check EP273.Distortion.count13093
+#print axioms EP273.Distortion.reserve481
+#check EP273.Distortion.reserve481
+#print axioms EP273.Gap.unboundedAfter
+#check EP273.Gap.unboundedAfter
+#print axioms EP273.Finite.almost
+#check EP273.Finite.almost
+#print axioms EP273.Finite.many
+#check EP273.Finite.many
