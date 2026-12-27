@@ -34,8 +34,21 @@ def main():
     ids = [int(d['id']) for d in data]
     assert ids == sorted(set(ids)) and len(ids) == 4299
     assert min(ids) >= 0 and max(ids) < len(all_masks)
-    old, first, second, latest, private, pending = (Counter() for _ in range(6))
+    old, first, second, latest, private, fresh, pending = (Counter() for _ in range(7))
     vertices = current = 0
+    costs = {'tree762':160762, 'tree693':160693, 'tree418':160418, 'tree332':160332,
+             'additional.results':160332, 'required/wins':160747,
+             'ordinary332':160332, 'roots.results':160332, 'proof240.results':160240}
+    parts = read('branches.tsv')
+    assert len(parts) == len({(r['id'], r['residues']) for r in parts}) == 20
+    assert Counter(r['id'] for r in parts) == {'6778':2, '7314':9, '7316':9}
+    for r in parts:
+        mods = (28,42,70,72,96,100,108,112)
+        values = list(map(int, r['residues'].split(',')))
+        assert len(values) == int(r['depth']) == (8 if r['id']=='6778' else 2)
+        assert all(0 <= x < m for x,m in zip(values,mods))
+        assert int(r['vertices']) > 0
+    new_counts, new_vertices = Counter(), Counter()
     for row in data:
         r = [int(row[str(m)]) for m in initial]
         sides = ''.join(str(1 + x % 2) for x in r)
@@ -45,6 +58,22 @@ def main():
         all_masks.remove(mask(r))
         profile = row['profile']
         source = row['ledger'].removeprefix('parent/')
+        if source == 'branches.tsv':
+            pieces = [p for p in parts if p['id']==row['id']]
+            assert pieces and row['status'] == 'excluded' and profile=='121221'
+            assert min(int(p['threshold_1e6']) for p in pieces)==int(row['bound_1e6'])
+            assert sum(int(p['vertices']) for p in pieces)==int(row['vertices'])
+            fresh[profile] += 1
+            vertices += int(row['vertices'])
+            continue
+        if source in costs:
+            assert row['status'] == 'excluded' and int(row['bound_1e6']) == costs[source]
+            assert int(row['vertices']) > 0
+            fresh[profile] += 1
+            new_counts[source] += 1
+            new_vertices[source] += int(row['vertices'])
+            vertices += int(row['vertices'])
+            continue
         if source == 'private/whole':
             assert row['id'] == '4499' and row['status'] == 'excluded'
             assert row['bound_1e6'] == '160762' and row['vertices'] == '589220'
@@ -75,14 +104,16 @@ def main():
     totals = read('profiles.tsv')
     assert totals[-1]['profile'] == 'all'
     assert len(totals) == 20 and len(pending) == 17
-    assert {t['profile'] for t in totals[:-1]} == set(old+first+second+latest+private+pending)
+    assert {t['profile'] for t in totals[:-1]} == set(old+first+second+latest+private+fresh+pending)
     for row in totals:
         p = row['profile']
-        a, b, c, d, e, f = [sum(t.values()) if p=='all' else t[p] for t in (old,first,second,latest,private,pending)]
-        assert list(map(int,list(row.values())[1:])) == [a+b+c+d+e+f, e+f, e, a+b+c+d+e, f]
-    assert [sum(t.values()) for t in (old, first, second, latest, private, pending)] == [760, 33, 72, 93, 1, 3340]
-    assert vertices == 1243307+924656+589220 and current == 924656
-    print('All 4299 masks matched. 959 reported exclusions, 3340 open rows in 17 profiles.')
+        a, b, c, d, e, f, g = [sum(t.values()) if p=='all' else t[p] for t in (old,first,second,latest,private,fresh,pending)]
+        assert list(map(int,list(row.values())[1:])) == [a+b+c+d+e+f+g, f+g, f, a+b+c+d+e+f, g]
+    assert [sum(t.values()) for t in (old, first, second, latest, private, fresh, pending)] == [760, 33, 72, 93, 1, 180, 3160]
+    assert [new_counts[k] for k in costs] == [20, 10, 31, 28, 21, 1, 42, 16, 8]
+    assert [new_vertices[k] for k in costs] == [189483, 90882, 466559, 390092, 78588, 45869, 506658, 132189, 67894]
+    assert vertices == 4968192 and current == 924656
+    print('All 4299 masks matched. 1139 reported exclusions, 3160 open rows in 17 profiles.')
 
 
 if __name__ == '__main__':
