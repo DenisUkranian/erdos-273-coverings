@@ -13,14 +13,14 @@ For a finite family of **distinct** moduli $M=p-1$ with $p\ge5$ prime, can one r
 **Computer-assisted theorem.** Every cover must use at least nine distinct prime divisors above 7. In increasing order they satisfy
 
 $$
-(q_1,\ldots,q_9)\le(29,67,271,700,1200,2000,3000,5000,25000)
+(q_1,\ldots,q_9)\le(17,67,271,700,1200,2000,3000,5000,25000)
 $$
 
-coordinatewise. At least **213 distinct moduli** have a prime factor between 11 and 25,000. See [the first three ranks](RANKS.md) and [the argument for ranks four to nine](NINE.md). Both apply to all profiles without using the profile ledger.
+coordinatewise. At least **213 distinct moduli** have a prime factor between 11 and 25,000. See [the first rank](FIRST.md), [ranks two and three](RANKS.md) and [ranks four to nine](NINE.md). All three proofs apply to every profile without using the profile ledger.
 
-## How much must the first six primes above 7 contribute?
+## A factor 11, 13 or 17 is necessary
 
-The classes with a prime divisor in $\{11,13,17,19,23,29\}$ must contribute a weighted reciprocal sum of at least $274766023409/10^{14}$. The other classes after the 7-smooth stage can lose at most $0.09325233976591$ of the original mass, below the computed $0.096$ that survives this stage. [The short proof and reproduction commands](GAP.md) use no data from the profile ledger. Lean verifies the general distortion estimates, the unbounded final comparison and the conditional subtraction. The finite computations and Euler product reduction are external.
+All other classes after the smooth stage can lose at most $0.087943294453860$ of the original mass. Thus the classes whose moduli have a factor 11, 13 or 17 must absorb at least $0.008056705546140$. [The argument](FIRST.md) averages over divisors, then bounds the entire remainder beyond 20 million. [A second calculation](GAP.md) gives an earlier comparison for factors through 29.
 
 ## Which profiles suffice?
 

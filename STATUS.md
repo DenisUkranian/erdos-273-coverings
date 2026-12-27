@@ -12,6 +12,7 @@ The question remains open in this project.
 | [Simultaneous incidence for arbitrary prime powers and every exponent interval](PrimePowers.lean) | Lean |
 | Unbounded final comparison for prime steps above 20 million under the stated charge and growth inequalities | Lean |
 | Absorbing the remaining mass by a designated list of moduli | Lean |
+| [At least one modulus has a factor 11, 13 or 17](FIRST.md) | Computer-assisted proof. Lean verifies the finite averaging lemma and the reserve implication |
 | [Some modulus has a prime factor between 11 and 29](GAP.md) | Computer-assisted proof with two external calculations and an Euler product argument |
 | Upper charge using the two largest live cells of a common projection | Lean |
 | [First three prime divisors above 7 at most 29, 67 and 271 respectively](RANKS.md) | Computer-assisted proof, finite loss calculations outside Lean |

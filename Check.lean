@@ -1,3 +1,4 @@
+import DivisorAverage
 import Fees
 import Nine
 import PrimePowers
@@ -149,3 +150,7 @@ import SupportSize
 #check EP273.Distortion.Fees.restore
 #check EP273.Distortion.Fees.necessary
 #print EP273.Distortion.Fees.comparison
+#print axioms EP273.Distortion.DivisorAverage.divisors
+#print axioms EP273.Distortion.DivisorAverage.firstReserve
+#check EP273.Distortion.DivisorAverage.divisors
+#check EP273.Distortion.DivisorAverage.firstReserve
