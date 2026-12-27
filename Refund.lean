@@ -1,0 +1,45 @@
+/-! Exact arithmetic for the historical ledger. The input fractions
+and the applicability of the deductions are external hypotheses. -/
+namespace EP273.Ledger
+set_option autoImplicit false
+
+abbrev Q := Nat × Nat
+
+def plus (x y : Q) : Q := (x.1*y.2+y.1*x.2, x.2*y.2)
+def same (x y : Q) : Bool := x.1*y.2 == y.1*x.2 && x.2 > 0 && y.2 > 0
+
+def giveBack239 : Q := (21224656474642604245643482662793872547487919,
+  4797459309655643295675428747758213103285438513152)
+def giveBack241 : Q := (319100606635347894185933094006786952393678975,
+  153518697908980585461613719928262819305134032420864)
+def giveBack251 : Q := (14651264114459176848074046753604020285377846457,
+  15351869790898058546161371992826281930513403242086400)
+def giveBack257 : Q := (2845522290343085972071416172823383288328294297471,
+  7860157332939805975634622460327056348422862459948236800)
+
+def refund : Q := (12291879548946087899333476903707522883760464338611,
+  1572031466587961195126924492065411269684572491989647360)
+def deductions : Q :=
+  (7708054918556 + 639821261154 + 388459711102 + 241163647241, 2^55)
+def full : Q := (7675749972963949962381111369210826594902311800748568481227803753,
+  47974593096556432956754287477582131032854385131520000000000000000)
+def late : Q := (7832960843575659513056715290927230174060617486634417509,
+  190215807457143304610357863539914763631833271530747330560)
+
+theorem restore : same refund
+    (plus (plus giveBack239 giveBack241) (plus giveBack251 giveBack257)) = true := by
+  decide +kernel
+
+/-- x + refund - deductions is strictly below n trillionths,
+and rounding up to a whole trillionth gives exactly n. -/
+def check (x : Q) (n : Nat) : Bool :=
+  let y := plus x refund
+  let z := plus deductions (n, 10^12)
+  let u := plus deductions (n-1, 10^12)
+  y.2 > 0 && z.2 > 0 && u.2 > 0 &&
+    y.1*z.2 < z.1*y.2 && y.1*u.2 > u.1*y.2
+
+theorem corrected : check full 159754788846 = true ∧ check late 40937980468 = true := by
+  decide +kernel
+
+end EP273.Ledger

@@ -39,17 +39,25 @@ def main():
     costs = {'tree762':160762, 'tree693':160693, 'tree418':160418, 'tree332':160332,
              'additional.results':160332, 'required/wins':160747,
              'ordinary332':160332, 'roots.results':160332, 'proof240.results':160240,
-             'three/wins':160740, 'million/wins':160740}
+             'three/wins':160740, 'million/wins':160740,
+             'records/trees':159968, 'records/extra835':159835, 'records/bonus':159755,
+             'records/nine835.r':159835,'records/strong922.r':159922}
     parts = read('branches.tsv')
-    assert len(parts) == len({(r['id'], r['residues']) for r in parts}) == 20
-    assert Counter(r['id'] for r in parts) == {'6778':2, '7314':9, '7316':9}
+    assert len(parts) == len({(r['id'], r['residues']) for r in parts}) == 73
+    assert Counter(r['id'] for r in parts) == {'6778':2, '7314':9, '7316':9,
+                                                   '4133':31, '4705':7, '4708':10, '4936':5}
     for r in parts:
         mods = (28,42,70,72,96,100,108,112)
         values = list(map(int, r['residues'].split(',')))
-        assert len(values) == int(r['depth']) == (8 if r['id']=='6778' else 2)
+        assert len(values) == int(r['depth']) <= len(mods)
+        assert values and len(values) >= 2
         assert all(0 <= x < m for x,m in zip(values,mods))
         assert int(r['vertices']) > 0
     new_counts, new_vertices = Counter(), Counter()
+    for r in parts:
+        prefix = r['residues'] + ','
+        assert not any(t['id']==r['id'] and t['residues'].startswith(prefix) for t in parts)
+    recent = Counter()
     for row in data:
         r = [int(row[str(m)]) for m in initial]
         sides = ''.join(str(1 + x % 2) for x in r)
@@ -64,6 +72,8 @@ def main():
             assert pieces and row['status'] == 'excluded' and profile=='121221'
             assert min(int(p['threshold_1e6']) for p in pieces)==int(row['bound_1e6'])
             assert sum(int(p['vertices']) for p in pieces)==int(row['vertices'])
+            if row['id'] in ('4133','4705','4708','4936'):
+                recent[profile] += 1
             fresh[profile] += 1
             vertices += int(row['vertices'])
             continue
@@ -71,6 +81,8 @@ def main():
             assert row['status'] == 'excluded' and int(row['bound_1e6']) == costs[source]
             assert int(row['vertices']) > 0
             fresh[profile] += 1
+            if source.startswith('records/'):
+                recent[profile] += 1
             new_counts[source] += 1
             new_vertices[source] += int(row['vertices'])
             vertices += int(row['vertices'])
@@ -109,12 +121,14 @@ def main():
     for row in totals:
         p = row['profile']
         a, b, c, d, e, f, g = [sum(t.values()) if p=='all' else t[p] for t in (old,first,second,latest,private,fresh,pending)]
-        assert list(map(int,list(row.values())[1:])) == [a+b+c+d+e+f+g, f+g, f, a+b+c+d+e+f, g]
-    assert [sum(t.values()) for t in (old, first, second, latest, private, fresh, pending)] == [760, 33, 72, 93, 1, 183, 3157]
-    assert [new_counts[k] for k in costs] == [20, 10, 31, 28, 21, 1, 42, 16, 8, 2, 1]
-    assert [new_vertices[k] for k in costs] == [189483, 90882, 466559, 390092, 78588, 45869, 506658, 132189, 67894, 46762, 31644]
-    assert vertices == 5046598 and current == 924656
-    print('All 4299 masks matched. 1142 reported exclusions, 3157 open rows in 17 profiles.')
+        h = sum(recent.values()) if p=='all' else recent[p]
+        assert list(map(int,list(row.values())[1:])) == [a+b+c+d+e+f+g, h+g, h, a+b+c+d+e+f, g]
+    assert [sum(t.values()) for t in (old, first, second, latest, private, fresh, pending)] == [760, 33, 72, 93, 1, 237, 3103]
+    assert [new_counts[k] for k in costs] == [20, 10, 31, 28, 21, 1, 42, 16, 8, 2, 1, 28, 7, 7, 6, 2]
+    assert [new_vertices[k] for k in costs] == [189483, 90882, 466559, 390092, 78588, 45869, 506658, 132189, 67894, 46762, 31644,
+                                                457525, 93949, 121500, 27388, 5548]
+    assert vertices == 6110660 and current == 924656
+    print('All 4299 masks matched. 1196 reported exclusions, 3103 open rows in 17 profiles.')
 
 
 if __name__ == '__main__':

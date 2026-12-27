@@ -1,3 +1,4 @@
+import Refund
 import Finite
 import Threshold
 import SmoothBands
@@ -190,3 +191,6 @@ import SupportSize
 #check EP273.Finite.almost
 #print axioms EP273.Finite.many
 #check EP273.Finite.many
+#print axioms EP273.Ledger.restore
+#print axioms EP273.Ledger.corrected
+#check EP273.Ledger.corrected
