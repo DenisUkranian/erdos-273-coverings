@@ -1,0 +1,8 @@
+Forest upper: 0.079381777630173 reserve: 0.016818222369827
+Two-anchor upper: 0.093777874206202 reserve: 0.002422125793798
+Two-predecessor upper: 0.085639447489231 reserve: 0.010560552510769
+Local reserve through 2^20: 0.00430230654031
+Local reserve through 2^24: 0.008460081782445
+Maximum price of two distinct double-high labels: 0.008403704494501976
+At least three double-high labels with largest prime <= 2^24.
+PASS

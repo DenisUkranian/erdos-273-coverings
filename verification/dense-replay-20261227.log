@@ -1,0 +1,13 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+DenseBlock.lean:61:5: warning: unused variable `hrlen`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+FiniteProducts.lean:38:13: warning: unused variable `i`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'EP273.DenseBlock.fullBlock' depends on axioms: [propext, Quot.sound]
+'EP273.DensePotential.propagation' depends on axioms: [propext, Quot.sound]
+'EP273.DenseCylinders.cylinderStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.FiniteProducts.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.FiniteProducts.capTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.FiniteProducts.coveringOverBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.FiniteProducts.exactWidthCost' depends on axioms: [propext, Quot.sound]
+DENSE_LEAN_PASS

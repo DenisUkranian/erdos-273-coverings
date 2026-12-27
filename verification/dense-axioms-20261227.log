@@ -1,0 +1,7 @@
+'EP273.DenseBlock.fullBlock' depends on axioms: [propext, Quot.sound]
+'EP273.DensePotential.propagation' depends on axioms: [propext, Quot.sound]
+'EP273.DenseCylinders.cylinderStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.FiniteProducts.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.FiniteProducts.capTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.FiniteProducts.coveringOverBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.FiniteProducts.exactWidthCost' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,5 @@
+early prime count 93 loss upper 7467636051/125000000000 cap product <= 2258
+reserve > 0.036; cap product < 2300; exponent < 11
+finite singleton uncovered density > 3/11500000000 2.608695652173913e-10
+If mixed price <= 1/500 then density > 17/85100000000 1.9976498237367802e-10
+PASS

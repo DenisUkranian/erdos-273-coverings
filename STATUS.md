@@ -2,6 +2,22 @@
 
 The question remains open in this project.
 
+## Analytical development — 27 December 2026
+
+| Result | Status |
+|---|---|
+| [Two-axis zero-loss budget](ANALYTIC.md#two-coordinate-look-ahead) | Lean, exact integer proof |
+| [Arbitrary-dimensional conditional cap tree and avoidance](ANALYTIC.md#arbitrarily-many-interacting-coordinates) | Lean, no external search input |
+| [Smaller finite cutoff and screened cubic bound](research/screened-cubic/README.md) | Computer-assisted, inherited estimates explicit |
+| [Single-axis and mixed-price inequalities](research/single-axis/README.md) | Computer-assisted, prior smooth and screening estimates explicit |
+| [Mixed-prime graph obstructions](research/mixed-graph/README.md) | Computer-assisted, not a universal exclusion |
+| Unrestricted mixed shifted-prime configurations | **Open** |
+
+The new analytical statements are audited by [DenseCheck.lean](DenseCheck.lean).
+They do not close the remaining historical profile cases or establish an
+unconditional negative solution.
+
+
 | Claim | Verification |
 |---|---|
 | [Joint smooth density and unused early price at least 1/10 for the first four positions and 51/500 for the first eight](CREDIT.md) | Computer-assisted comparison under the specified prime lists and caps. Lean checks the parity inequalities |

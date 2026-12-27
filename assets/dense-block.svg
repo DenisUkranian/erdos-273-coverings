@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="390" viewBox="0 0 850 390" role="img" aria-labelledby="title desc">
+<title id="title">Look-ahead redistribution on two CRT coordinates</title>
+<desc id="desc">Six rows and six columns, one common blocked column, two additional blocked cells in one row. Five rows have at least four surviving cells and can be retained.</desc>
+<rect x="1" y="1" width="848" height="388" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="32" y="40" fill="#0f172a" font-family="Arial,sans-serif" font-size="21" font-weight="700">Two-coordinate look-ahead</text>
+<text x="32" y="63" fill="#475569" font-family="Arial,sans-serif" font-size="13">Illustrative 6 × 6 CRT product; caps 3/2 on both axes</text>
+<g transform="translate(66 94)">
+<rect width="252" height="252" fill="#dcfce7"/>
+<rect width="42" height="252" fill="#bfdbfe"/>
+<rect y="84" width="252" height="42" fill="#e2e8f0"/>
+<rect y="84" width="42" height="42" fill="#bfdbfe"/>
+<rect x="126" y="84" width="84" height="42" fill="#fca5a5"/>
+<g fill="none" stroke="#94a3b8" stroke-width="1">
+<path d="M0 0H252V252H0Z M42 0V252 M84 0V252 M126 0V252 M168 0V252 M210 0V252 M0 42H252 M0 84H252 M0 126H252 M0 168H252 M0 210H252"/>
+</g>
+<g font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#475569">
+<text x="21" y="-9">0</text><text x="63" y="-9">1</text><text x="105" y="-9">2</text><text x="147" y="-9">3</text><text x="189" y="-9">4</text><text x="231" y="-9">5</text>
+<text x="-13" y="25">0</text><text x="-13" y="67">1</text><text x="-13" y="109">2</text><text x="-13" y="151">3</text><text x="-13" y="193">4</text><text x="-13" y="235">5</text>
+</g>
+<g fill="#15803d" font-family="Arial,sans-serif" font-weight="bold" font-size="17">
+<text x="264" y="27">✓</text><text x="264" y="69">✓</text><text x="264" y="153">✓</text><text x="264" y="195">✓</text><text x="264" y="237">✓</text></g>
+<text x="263" y="111" fill="#b91c1c" font-size="18" font-family="Arial,sans-serif">×</text>
+</g>
+<g transform="translate(390 98)" font-family="Arial,sans-serif">
+<rect width="430" height="248" rx="11" fill="white" stroke="#e2e8f0"/>
+<text x="20" y="31" font-size="16" font-weight="bold" fill="#0f172a">Joint budget</text>
+<text x="20" y="58" font-size="18" fill="#1d4ed8">3rx + 3qy + 9Z ≤ qr</text>
+<text x="20" y="81" font-size="13" fill="#475569">q = r = 6, x = 0, y = 1, Z = 2</text>
+<path d="M20 97H410" stroke="#e2e8f0"/>
+<rect x="20" y="113" width="16" height="16" rx="3" fill="#bfdbfe"/><text x="47" y="126" font-size="13" fill="#334155">Common blocked column</text>
+<rect x="20" y="137" width="16" height="16" rx="3" fill="#fca5a5"/><text x="47" y="150" font-size="13" fill="#334155">Additional mixed hits</text>
+<rect x="20" y="161" width="16" height="16" rx="3" fill="#dcfce7"/><text x="47" y="174" font-size="13" fill="#334155">Unblocked cells on retained rows</text>
+<text x="20" y="204" fill="#166534" font-size="15" font-weight="bold">5 good rows, each with 5 surviving cells</text>
+<text x="20" y="226" font-size="12" fill="#475569">The certificate guarantees ≥4 rows and ≥4 cells per row.</text>
+</g>
+</svg>
