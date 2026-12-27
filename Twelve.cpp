@@ -20,11 +20,14 @@ constexpr I S=1000000000000000LL;
 #ifdef EARLY_TEN
 constexpr I goal=94140000000000LL;
 constexpr int K=10;
+#elif defined(EARLY_TWELVE)
+constexpr int K=12;
+I goal;
 #else
 constexpr I goal=96140000000000LL;
 constexpr int K=11;
 #endif
-constexpr int cap[]={166,171,174,175,196,197,196,200,208,220,229};
+constexpr int cap[]={166,171,174,175,196,197,196,200,208,220,229,232};
 constexpr int top=199;
 constexpr I limits[]={1000000,10000000,100000000,1000000000,24000000000};
 constexpr int COUNT=5;
@@ -279,6 +282,9 @@ int main(){
     for(int m=31;m>=0;m--){
         vector<int> p;
         for(int i=0;i<5;i++)if(m>>i&1)p.push_back(primes[4+i]);
+#ifdef EARLY_TWELVE
+        goal=(m&15)==15?98350000000000LL:96150000000000LL;
+#endif
         visit(p,5);
         cerr<<"mask "<<m<<" "<<calls<<" "<<leaves<<" "<<worst<<" "<<expansions<<" "<<double(clock())/CLOCKS_PER_SEC<<endl;
     }

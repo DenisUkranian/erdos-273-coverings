@@ -1,3 +1,4 @@
+import Thirteen
 import ThirtyOne
 import Bill
 import Gap13
@@ -389,3 +390,8 @@ import SupportSize
 #print axioms EP273.Rotation.thirtyOne
 #check EP273.Rotation.boxPrice
 #check EP273.Rotation.thirtyOne
+#print axioms EP273.RankTree.partition12
+#print axioms EP273.RankTree.gap13
+#print axioms EP273.Support.fromRank13
+#check EP273.RankTree.gap13
+#check EP273.Support.fromRank13

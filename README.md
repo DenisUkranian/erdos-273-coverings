@@ -35,15 +35,15 @@ It would suffice to show that every placement of the finite list of admissible r
 
 The [earlier fee calculation](COUNT.md) gives 13,093 and separately implies at least 11,057 moduli with a prime factor above 17 and at least 1,915 with one above 37.
 
-## Twelve necessary prime divisors
+## Thirteen necessary prime divisors
 
-**Computer-assisted theorem.** Every cover must use at least twelve distinct prime divisors above 7. In increasing order they satisfy
+**Computer-assisted theorem.** Every cover must use at least thirteen distinct prime divisors above 7. In increasing order they satisfy
 
 $$
-(q_1,\ldots,q_{12})\le(17,31,53,103,167,271,419,719,2500,2500,2500,14000)
+(q_1,\ldots,q_{13})\le(17,31,53,103,167,271,419,719,2500,2500,2500,14000,17200)
 $$
 
-coordinatewise. At least **57 distinct moduli** have a prime divisor between 11 and 103, **301** have one between 11 and 2,500 and **353** have one between 11 and 14,000. The [first eight bounds](WINDOWS.md) and [last two rank estimates](TWELVE.md) apply to all profiles. The latter use a sieve for unspecified prime factors and a sifted third moment. These bounds are independent of the historical profile ledger.
+coordinatewise. At least **57 distinct moduli** have a prime divisor between 11 and 103, **301** have one between 11 and 2,500, **353** have one between 11 and 14,000 and **411** have one between 11 and 17,200. The [first eight bounds](WINDOWS.md), [ranks eleven and twelve](TWELVE.md) and [rank thirteen](THIRTEEN.md) apply to all profiles. The latter use a sieve for unspecified prime factors and a sifted third moment. These bounds are independent of the historical profile ledger.
 
 ## A factor 11, 13 or 17 is necessary
 
