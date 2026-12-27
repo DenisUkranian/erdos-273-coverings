@@ -1,3 +1,5 @@
+import Reserve
+import Remainder
 import Terminal
 import Charges
 import Example
@@ -84,3 +86,13 @@ import SupportSize
 #print axioms EP273.Distortion.sampleLegal
 #print axioms EP273.Distortion.sampleBudget
 #check EP273.Distortion.sampleBudget
+#print axioms EP273.Gap.wheelCount
+#print axioms EP273.Gap.spacing
+#print axioms EP273.Gap.telescope
+#print axioms EP273.Gap.unbounded
+#print EP273.Gap.trace
+#check EP273.Gap.unbounded
+#print axioms EP273.Distortion.holdBackZ
+#print axioms EP273.Distortion.gapReserve
+#check EP273.Distortion.holdBackZ
+#check EP273.Distortion.gapReserve

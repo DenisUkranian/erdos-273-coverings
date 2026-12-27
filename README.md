@@ -4,6 +4,10 @@
 
 For a finite family of **distinct** moduli $M=p-1$ with $p\ge5$ prime, can one residue class per modulus cover all integers? This project gives necessary conditions. The question remains open here. See the [verification status](STATUS.md).
 
+## A necessary small prime divisor
+
+**Computer-assisted theorem.** Some modulus of every cover has a prime divisor in $\{11,13,17,19,23,29\}$. More precisely the classes with such a divisor must contribute a weighted reciprocal sum of at least $274766023409/10^{14}$. The other classes after the 7-smooth stage can lose at most $0.09325233976591$ of the original mass, below the computed $0.096$ that survives this stage. [The short proof and reproduction commands](GAP.md) use no data from the profile ledger. Lean verifies the general distortion estimates, the unbounded final comparison and the conditional subtraction. The finite computations and Euler product reduction are external.
+
 ## Which profiles suffice?
 
 **Reduction.** A cover would give a cover with all of $4,6,10,12,16,18,30,36,40,60$ present and one of 24 parity patterns. The six digits refer to the first six moduli, with 1 denoting the parity of the class modulo 4 and 2 the other parity.
