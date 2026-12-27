@@ -154,3 +154,8 @@ import SupportSize
 #print axioms EP273.Distortion.DivisorAverage.firstReserve
 #check EP273.Distortion.DivisorAverage.divisors
 #check EP273.Distortion.DivisorAverage.firstReserve
+#print axioms EP273.Support.sharper
+#print axioms EP273.Support.fromRankAt
+#check EP273.Support.sharper
+#check EP273.Support.fromRankAt
+#print EP273.Support.rankAt

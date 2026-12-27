@@ -13,10 +13,10 @@ For a finite family of **distinct** moduli $M=p-1$ with $p\ge5$ prime, can one r
 **Computer-assisted theorem.** Every cover must use at least nine distinct prime divisors above 7. In increasing order they satisfy
 
 $$
-(q_1,\ldots,q_9)\le(17,67,271,700,1200,2000,3000,5000,25000)
+(q_1,\ldots,q_9)\le(17,31,53,103,167,271,419,719,4397)
 $$
 
-coordinatewise. At least **213 distinct moduli** have a prime factor between 11 and 25,000. See [the first rank](FIRST.md), [ranks two and three](RANKS.md) and [ranks four to nine](NINE.md). All three proofs apply to every profile without using the profile ledger.
+coordinatewise. Thus at least **57 distinct moduli** have a prime divisor between 11 and 103, and at least **213** have one between 11 and 4,397. The [proof and checks for all nine ranks](WINDOWS.md) apply to every profile without using the profile ledger.
 
 ## A factor 11, 13 or 17 is necessary
 

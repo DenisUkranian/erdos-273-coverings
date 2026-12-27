@@ -1,10 +1,11 @@
-// Uniform loss comparison when no modulus has a factor 11, 13 or 17.
+// Divisor averaging for the first nine prime divisors. See FIRST.md and WINDOWS.md.
 #include <algorithm>
 #include <array>
 #include <cassert>
 #include <cstdint>
 #include <iostream>
 #include <map>
+#include <string>
 #include <numeric>
 #include <vector>
 #ifdef NDEBUG
@@ -122,18 +123,37 @@ Table advanceTable(const Table& table,I p,I a,I b) {
     }
     return out;
 }
-int main() {
-    init();
-    for(int i=1;i<W;i++) if(gcd(i,W)==1) wheel.push_back(compute(i,true));
-    assert(wheel.size()==5760);
-    map<int,Curve> exact;
-    for(int i=START;i<=T;i++) if(gcd(i,2*W)==1) exact.emplace(i,compute(i,false));
+map<int,Curve> exact;
+void prepare(bool wide) {
+    for(int i=1;i<W;i++) if(gcd(i,wide?105:W)==1) wheel.push_back(compute(i,true));
+    assert(wheel.size()==(wide?6864:5760));
+    for(int i=wide?11:START;i<=T;i++) if(gcd(i,wide?210:2*W)==1)
+        exact.emplace(i,compute(i,false));
+    cout<<"smooth "<<d.size()<<" "<<upper(0)<<" "<<second<<endl;
+}
+// For ranks two and three, explicitly charge the primes before restart.
+// At higher ranks the caller supplies the bound for that initial segment.
+I check(int restart,int first=0,int next=0,int k0=0,int fixed=0) {
     I maxMean=upper(0),mean=S,early=0,late=0;
     Z weight=second;
     Table table{{{1,1},S}};
-    cout<<"smooth "<<d.size()<<" "<<maxMean<<" "<<second<<endl;
-    for(I q:primes) if(q>=START) {
-        auto [a,b]=cap(int(q));
+    for(int i=0;i<k0;i++) {
+        I p=primes[4+i+(fixed==-1)];
+        table=advanceTable(table,p,7,4);
+        if(!(fixed==1 && i==0)) {
+            Table merged;
+            for(auto [key,w]:table) {
+                int v=key.second, rest=v;
+                if(fixed==1 && v) while(rest%11==0) rest/=11;
+                merged[{key.first,rest==1?v:0}]+=w;
+            }
+            table.swap(merged);
+        }
+        weight+=up(weight*7*(3*p-1),4*(p-1)*(p-1));
+        mean+=up(Z(mean)*7,4*(p-1));
+    }
+    for(I q:primes) if(q==first || q==next || q>=restart) {
+        auto [a,b]=q<=17 ? pair<I,I>{7,4} : cap(int(q));
         if(q<=STOP) {
             Z z=Z(mean)*maxMean;
             for(auto [key,w]:table) {
@@ -147,7 +167,7 @@ int main() {
                 }
             }
             early+=up(z*a,Z(S)*b*(q-1));
-            if(q==97 || q==499 || q==4999 || q==19997) cout<<q<<" "<<early<<endl;
+            if(restart==START && (q==97 || q==499 || q==4999 || q==19997)) cout<<q<<" "<<early<<endl;
             table=advanceTable(table,q,a,b);
             mean+=up(Z(mean)*a,b*(q-1));
         } else late+=up(weight*a*a,4*b*(a-b)*(q-1)*(q-1));
@@ -155,6 +175,48 @@ int main() {
         assert(weight<Z(S)*200000);
     }
     I tail=up(27*weight,20*(LAST-30030));
-    cout<<early<<" "<<late<<" "<<tail<<" "<<early+late+tail<<" / "<<S<<endl;
-    assert(early+late+tail<12*S/125);
+    if(restart==START)
+        cout<<early<<" "<<late<<" "<<tail<<" "<<early+late+tail<<" / "<<S<<endl;
+    return early+late+tail;
+}
+int main(int argc,char **argv) {
+    bool wide=argc==2 && string(argv[1])=="ranks";
+    assert(wide || argc==1);
+    init();
+    prepare(wide);
+    I limit=12*S/125;
+    if(!wide) {
+        assert(check(START)<limit);
+        return 0;
+    }
+    I two=0,three=0;
+    int cases=0;
+    for(int p:{11,13,17}) {
+        two=max(two,check(37,p));
+        for(int q:{13,17,19,23,29,31}) if(p<q) {
+            three=max(three,check(59,p,q));
+            cases++;
+        }
+    }
+    cout<<"ranks 2 and 3 "<<two<<" "<<three<<endl;
+    assert(cases==15 && two<limit && three<limit);
+    // Read the upper bounds on the early losses produced by Nine.cpp.
+    string tag;
+    I prefix[9],unused;
+    for(int k=0;k<=8;k++) {
+        int i;
+        bool ok=bool(cin>>tag>>i>>prefix[k]>>unused);
+        assert(ok && tag=="early" && i==k && 0<=prefix[k] && prefix[k]<limit);
+    }
+    const I expected[]={0,22978944883954,43617413022839,57032397958295,
+        66440717825564,76131041134549,82252021591125,87381035644884,94065754890934};
+    assert(equal(prefix,prefix+9,expected));
+    const int restart[]={0,0,0,107,173,277,421,727,4409};
+    for(int k=3;k<=8;k++) {
+        int p=restart[k];
+        I charge=(k==3) ? max(check(p,0,0,k,1),check(p,0,0,k,-1)) : check(p,0,0,k);
+        int cutoff=*(lower_bound(primes.begin(),primes.end(),p)-1);
+        cout<<"rank "<<k+1<<" "<<cutoff<<" "<<prefix[k]<<" "<<charge<<" "<<charge+prefix[k]<<endl;
+        assert(charge+prefix[k]<limit);
+    }
 }
