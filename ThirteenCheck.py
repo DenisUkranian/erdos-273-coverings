@@ -53,7 +53,7 @@ local_caps = [100,100,100,100,166,171,174,175]
 ps = [2,3,5,7,11,13,17,19]
 keys = [g for g in range(1,361) if 360%g==0]
 
-def credits(j,limit):
+def credits(j,limit,bucket=360):
     q=ps[j]
     den=q**4
     # Every included successor passes all trial divisions through 97
@@ -68,7 +68,7 @@ def credits(j,limit):
             while n<=limit:
                 w[n] = u * F(c*(p-1)*b,100*n*p)
                 n*=p
-    tot={g:F(0) for g in keys}
+    tot={g:F(0) for g in range(1,bucket+1) if bucket%g==0}
     price={}
     for n in w:
         v=0
@@ -83,7 +83,7 @@ def credits(j,limit):
             if n%p==0:
                 price[n]+=price[n//p]
     for n,v in price.items():
-        tot[gcd(n,360)] += w[n] * F(max(0,local_caps[j]*v-(local_caps[j]-100)*den),100*den)
+        tot[gcd(n,bucket)] += w[n] * F(max(0,local_caps[j]*v-(local_caps[j]-100)*den),100*den)
     return tot
 
 def check(limit):

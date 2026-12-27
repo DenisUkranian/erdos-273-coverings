@@ -1,6 +1,6 @@
 # Thirteen selected smooth moduli outside the divisors of 5040
 
-This page records conditional deductions through the 2,946-row supplement. Its input estimates concern a normalized representative of a hypothetical cover. In particular the number 13 here counts selected moduli, not distinct prime factors.
+This page records conditional deductions through the 2,938-row supplement. Its input estimates concern a normalized representative of a hypothetical cover. In particular the number 13 here counts selected moduli, not distinct prime factors.
 
 Let $E$ be the set of selected 7-smooth moduli which do not divide 5040. For $F\subseteq E$ let $R(F)$ be the density covered by the classes in $F$ and by no other selected 7-smooth class.
 
@@ -63,3 +63,21 @@ bash quota13.sh /path/to/EP273_19_3071_20261227.zip /path/to/EP273_19_2988_20261
 The first command checks the partition, forced bits and counts. The second requires the two external archives at the hashes in [the script](quota13.sh). It rebuilds the pinned solver inputs and compares the output against [the records](trees13.tsv). The counts and projection lemmas in this repository do not certify the external normalization, candidates, loss model or search traversal in Lean.
 
 The supplement's 94 pairs are an external input. The file matches exact13.tsv in EP273_19_2946_20261227.zip (SHA-256 eb70e91d14912fee929a3167932ec3909c203b89b796486b7d684fa428fb4395). The separate whole-row comparison uses EP273_19_Pairs107_20261227.zip (SHA-256 d6b9b6d2715619a5a27dae6099bcf148cd3cd0770bae9bb96d10d8a71d021cd4).
+
+## A simultaneous test for every retained subset
+
+Take the 89 pairs obtained by intersecting the 121 surviving pairs with the 94 pairs of the 2,946-row supplement. Suppose $|E|=13$. At a search node use the branch order for assigned members of $E$ and place unassigned members afterwards. Let $A$ exclude the fixed smooth classes outside $E$. Give each member a capacity equal to its mass in $A$ after removing the earlier assigned hits. This only uses the assigned classes preceding that member.
+
+For any $J\subseteq E$, every point counted by $R(E\setminus J)$ has a first hit in $E$ and this hit belongs to $E\setminus J$. The sum of the capacities outside $J$ therefore dominates that density for **all** choices of $J$ simultaneously. [Exclusive.lean](Exclusive.lean) proves this with arbitrary nonnegative integer weights and any subset of the preceding hits removed.
+
+Use the external strict bounds $10^{12}R(E\setminus J)>D_j$ for $j=|J|$ from columns D0 through D12 of lifted.tsv. Bound each assigned capacity by the live count removed when it was selected. For each unassigned compulsory label use the maximum projected mass in any phase. For the optional labels use the largest available maxima up to the required quota. Each such label must still meet the single-member bound of patterns13.tsv. Sorting these thirteen upper estimates in decreasing order gives coordinatewise upper estimates on the sorted capacities. Every suffix after the first $j$ entries must sum to more than $D_j$ in the same units. Otherwise retain the $j$ largest actual capacities to obtain a contradiction. The phase tests in the projected forest use the same necessary single-member bounds.
+
+At threshold $159045/10^6$ this gives [34 further exclusions](debits13.tsv), with 57,510 vertices. The 34 successes were replayed in reverse order within two batches. The 55 remaining pairs still involve 12 rows, all in 121212. There is no conclusion for larger $E$ from this test. To list the pairs run `python3 ledger.py`. To reproduce the search with the two pinned external archives run
+
+~~~sh
+bash exclusive13.sh /path/to/EP273_19_3071_20261227.zip /path/to/EP273_19_2946_20261227.zip
+~~~
+
+## The 2,938-row supplement
+
+The combined extra deduction is $(169659320407+5999137519+1709645804+25194739341)/2^{55}$. The first term includes the Marked107 contribution once. The new external bounds before geometry are $0.159038394734$ and $0.040221586355$. [AfterMarked.lean](AfterMarked.lean) checks the arithmetic with the earlier prices. The exact-size list of 94 pairs is unchanged. At $|E|=13$ the new input $10^{12}R(\{m\})>487605266$ implies that a class modulo 2016 cannot meet one modulo $n$ when $n/\gcd(2016,n)\le58$, by the same intersection argument. The archive EP273_19_2938_20261227.zip has SHA-256 292b6077196d89bb244dc90fa5e07f7d2b94bef5672529cb3ce35e6990c66fbf.

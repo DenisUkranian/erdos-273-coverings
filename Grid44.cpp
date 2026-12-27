@@ -167,7 +167,15 @@ struct Last{
    for(auto&g:gs)if(auto it=periods[i].find(g.m);it!=periods[i].end())g.v+=it->second;
  }
 };
+#if defined(PARITY5040)
+#include "Parity5040.cpp"
+#elif defined(MASK5040)
+#include "Mask5040.cpp"
+#endif
 bool dfs(int i,int live,int L0){
+ #if defined(MASK5040) || defined(PARITY5040)
+ extra::Reset reset(i);
+ #endif
  Fees fee(i);Last end(i);
  if(++nodes>cap)return false;
  #ifdef DIAG
@@ -249,7 +257,11 @@ bool dfs(int i,int live,int L0){
 }
 int main(int argc,char**argv){
  assert(argc==4);
- init();cap=atoi(argv[1]);depth=atoi(argv[2]);assert(depth<=branch.size());
+ init();
+ #if defined(MASK5040) || defined(PARITY5040)
+ extra::load();
+ #endif
+ cap=atoi(argv[1]);depth=atoi(argv[2]);assert(depth<=branch.size());
  vector<vector<int>> cases;int flag;string p;
  ifstream f("K/inst");while(f>>flag>>p){vector<int>x(10);for(auto&v:x)f>>v;cases.push_back(x);}
  int id;int done=0;I vn=0,ve=0;
