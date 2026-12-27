@@ -1629,7 +1629,7 @@ id	profile	sides	4	6	10	12	16	18	30	36	40	60	status	ledger	bound_1e6	vertices
 4028	122122	1221222221	0	1	1	2	1	3	3	15	7	6	open	pending	NA	NA
 4029	122122	1221222221	0	1	1	2	1	3	3	11	3	6	open	pending	NA	NA
 4030	122122	1221222221	0	1	1	2	1	3	5	9	25	6	open	pending	NA	NA
-4031	122122	1221222221	0	1	1	2	1	3	5	5	5	6	open	pending	NA	NA
+4031	122122	1221222221	0	1	1	2	1	3	5	5	5	6	excluded	records/J34_gain4031.r	159127	10974
 4032	122122	1221222221	0	1	1	2	1	3	5	5	9	6	open	pending	NA	NA
 4033	122122	1221222221	0	1	1	2	1	3	5	5	15	6	open	pending	NA	NA
 4034	122122	1221222221	0	1	1	2	1	3	3	5	5	6	open	pending	NA	NA
@@ -1868,7 +1868,7 @@ id	profile	sides	4	6	10	12	16	18	30	36	40	60	status	ledger	bound_1e6	vertices
 4401	122122	1221222212	0	1	1	2	1	3	3	5	2	53	excluded	records/trialeven0.r	159573	16599
 4402	122122	1221222212	0	1	1	2	1	3	3	9	2	53	open	pending	NA	NA
 4403	122122	1221222212	0	1	1	2	1	3	3	15	2	9	open	pending	NA	NA
-4404	122122	1221222212	0	1	1	2	1	3	3	5	2	5	open	pending	NA	NA
+4404	122122	1221222212	0	1	1	2	1	3	3	5	2	5	excluded	records/J34_joint34late.r	159139	6189
 4405	122122	1221222212	0	1	1	2	1	3	3	9	2	5	open	pending	NA	NA
 4406	122122	1221222212	0	1	1	2	1	3	3	5	2	9	open	pending	NA	NA
 4407	122122	1221222221	0	1	1	2	1	3	3	15	3	6	open	pending	NA	NA
@@ -2618,7 +2618,7 @@ id	profile	sides	4	6	10	12	16	18	30	36	40	60	status	ledger	bound_1e6	vertices
 5744	122122	1221222222	0	1	1	2	1	3	3	15	13	9	open	pending	NA	NA
 5745	122122	1221222222	0	1	1	2	1	3	3	15	5	45	open	pending	NA	NA
 5747	122122	1221222222	0	1	1	2	1	3	5	9	5	9	excluded	records/nine698.r	159698	5556
-5748	122122	1221222222	0	1	1	2	1	3	5	5	25	17	open	pending	NA	NA
+5748	122122	1221222222	0	1	1	2	1	3	5	5	25	17	excluded	records/J34_plus34late.r	159139	792
 5750	122122	1221222222	0	1	1	2	1	3	5	5	9	29	open	pending	NA	NA
 5751	122122	1221222222	0	1	1	2	1	3	5	5	25	9	excluded	parent/parent/inherited through 160993	NA	NA
 5752	122122	1221222222	0	1	1	2	1	3	5	5	9	9	excluded	parent/parent/inherited through 160993	NA	NA
@@ -3112,9 +3112,9 @@ id	profile	sides	4	6	10	12	16	18	30	36	40	60	status	ledger	bound_1e6	vertices
 6808	121222	1212221111	0	1	0	3	3	5	2	2	6	14	excluded	records/plus668.r	159668	9640
 6810	121222	1212221221	0	1	0	3	3	5	2	17	7	22	excluded	records/J32_00.r	159210	4626
 6811	121222	1212221221	0	1	0	3	3	5	2	9	7	22	excluded	parent/parent/inherited through 160993	NA	NA
-6812	121222	1212221221	0	1	0	3	3	5	2	17	7	14	open	pending	NA	NA
+6812	121222	1212221221	0	1	0	3	3	5	2	17	7	14	excluded	records/J34_joint34odd.r	159185	9438
 6813	121222	1212221221	0	1	0	3	3	5	2	9	7	14	excluded	parent/parent/inherited through 160993	NA	NA
-6814	121222	1212221221	0	1	0	3	3	5	2	17	7	6	open	pending	NA	NA
+6814	121222	1212221221	0	1	0	3	3	5	2	17	7	6	excluded	records/J34_joint34odd.r	159185	6039
 6815	121222	1212221221	0	1	0	3	3	5	2	9	7	6	excluded	parent/parent/inherited through 160993	NA	NA
 6816	121222	1212222111	0	1	0	3	3	5	3	2	2	2	excluded	parent/parent/inherited through 160993	NA	NA
 6817	121222	1212222121	0	1	0	3	3	5	5	2	5	6	excluded	parent/parent/inherited through 160993	NA	NA
@@ -3483,8 +3483,8 @@ id	profile	sides	4	6	10	12	16	18	30	36	40	60	status	ledger	bound_1e6	vertices
 7684	121222	1212221121	0	1	0	3	1	3	2	6	5	34	excluded	tree693	160693	7376
 7685	121222	1212221121	0	1	0	3	1	3	2	6	5	22	excluded	tree693	160693	5320
 7686	121222	1212221121	0	1	0	3	1	3	2	6	5	14	excluded	ordinary332	160332	12162
-7687	121222	1212221211	0	1	0	3	3	5	2	11	2	22	open	pending	NA	NA
-7689	121222	1212222111	0	1	0	3	1	3	3	2	2	6	open	pending	NA	NA
+7687	121222	1212221211	0	1	0	3	3	5	2	11	2	22	excluded	records/J34_joint34odd.r	159185	2153
+7689	121222	1212222111	0	1	0	3	1	3	3	2	2	6	excluded	records/J34_joint34odd.r	159185	5301
 7697	121222	1212222221	0	1	0	3	1	3	5	9	5	2	excluded	parent/parent/inherited through 160993	NA	NA
 7712	122211	1222111111	0	1	1	3	2	0	0	6	6	18	excluded	parent/parent/inherited through 160993	NA	NA
 7723	122221	1222212121	0	1	1	3	1	0	5	6	9	6	excluded	parent/parent/inherited through 160993	NA	NA
@@ -3678,7 +3678,7 @@ id	profile	sides	4	6	10	12	16	18	30	36	40	60	status	ledger	bound_1e6	vertices
 8161	121211	1212112121	0	1	0	3	2	0	5	6	3	6	excluded	parent/parent/inherited through 160993	NA	NA
 8162	121211	1212112121	0	1	0	3	2	0	5	6	5	6	excluded	parent/parent/inherited through 160993	NA	NA
 8163	121212	1212121111	0	1	0	3	2	3	2	6	22	6	open	pending	NA	NA
-8165	121212	1212121121	0	1	0	3	2	3	2	6	1	42	open	pending	NA	NA
+8165	121212	1212121121	0	1	0	3	2	3	2	6	1	42	excluded	Pairs107/end	160688	104936
 8167	121212	1212121121	0	1	0	3	2	3	2	2	1	6	open	pending	NA	NA
 8169	121212	1212122111	0	1	0	3	2	3	3	2	2	6	open	pending	NA	NA
 8170	121212	1212122212	0	1	0	3	2	3	3	9	2	9	open	pending	NA	NA
@@ -3768,8 +3768,8 @@ id	profile	sides	4	6	10	12	16	18	30	36	40	60	status	ledger	bound_1e6	vertices
 8393	121211	1212111111	0	1	0	3	2	0	2	6	6	14	open	pending	NA	NA
 8394	121211	1212112111	0	1	0	3	2	0	3	2	6	18	open	pending	NA	NA
 8396	121212	1212121111	0	1	0	3	2	3	2	2	22	14	open	pending	NA	NA
-8398	121212	1212121121	0	1	0	3	2	3	2	6	3	34	open	pending	NA	NA
-8399	121212	1212121121	0	1	0	3	2	3	2	6	3	22	open	pending	NA	NA
+8398	121212	1212121121	0	1	0	3	2	3	2	6	3	34	excluded	records/J34_joint34odd.r	159185	8719
+8399	121212	1212121121	0	1	0	3	2	3	2	6	3	22	excluded	records/J34_joint34odd.r	159185	6850
 8400	121212	1212121121	0	1	0	3	2	3	2	6	3	14	open	pending	NA	NA
 8401	121212	1212122112	0	1	0	3	2	3	3	2	2	9	excluded	required/wins	160747	45869
 8402	121212	1212122121	0	1	0	3	2	3	3	2	1	2	excluded	parent/phase/new	160775	19276
@@ -3792,9 +3792,9 @@ id	profile	sides	4	6	10	12	16	18	30	36	40	60	status	ledger	bound_1e6	vertices
 8451	121222	1212221121	0	1	0	3	3	5	2	6	3	34	excluded	parent/parent/inherited through 160993	NA	NA
 8453	121222	1212221121	0	1	0	3	3	5	2	6	3	22	excluded	parent/parent/inherited through 160993	NA	NA
 8454	121222	1212221121	0	1	0	3	3	5	2	6	3	14	excluded	parent/parent/inherited through 160993	NA	NA
-8458	121222	1212221221	0	1	0	3	1	3	2	9	5	22	open	pending	NA	NA
-8460	121222	1212221221	0	1	0	3	1	3	2	9	5	14	open	pending	NA	NA
-8462	121222	1212221221	0	1	0	3	1	3	2	9	5	6	open	pending	NA	NA
+8458	121222	1212221221	0	1	0	3	1	3	2	9	5	22	excluded	records/J34_plus34late.r	159139	2695
+8460	121222	1212221221	0	1	0	3	1	3	2	9	5	14	excluded	records/J34_joint34late.r	159139	3370
+8462	121222	1212221221	0	1	0	3	1	3	2	9	5	6	excluded	records/J34_plus34late.r	159139	3668
 8519	122111	1221111111	0	1	1	2	2	0	0	10	6	18	excluded	parent/parent/inherited through 160993	NA	NA
 8520	122111	1221111111	0	1	1	2	2	0	4	6	14	10	excluded	parent/parent/inherited through 160993	NA	NA
 8531	122211	1222111111	0	1	1	3	2	0	2	2	10	50	excluded	parent/parent/inherited through 160993	NA	NA
@@ -3882,7 +3882,7 @@ id	profile	sides	4	6	10	12	16	18	30	36	40	60	status	ledger	bound_1e6	vertices
 8718	121211	1212112112	0	1	0	3	2	0	3	6	2	9	open	pending	NA	NA
 8720	121212	1212121111	0	1	0	3	2	3	2	6	18	58	excluded	Arc107/win	160726	117420
 8721	121212	1212121111	0	1	0	3	2	3	2	6	18	42	excluded	Cells107/win	160694	146453
-8723	121212	1212121111	0	1	0	3	2	3	2	2	18	6	open	pending	NA	NA
+8723	121212	1212121111	0	1	0	3	2	3	2	2	18	6	excluded	Pairs107/win	160694	181071
 8725	121212	1212121111	0	1	0	3	2	3	2	6	18	38	excluded	Turn107/win	160706	191812
 8728	121212	1212122121	0	1	0	3	2	3	3	2	3	6	excluded	parent/parent/160775/joint/win160993	160993	11353
 8729	121212	1212122121	0	1	0	3	2	3	3	2	13	6	excluded	parent/parent/160775/joint/win160993	160993	13542
@@ -3957,7 +3957,7 @@ id	profile	sides	4	6	10	12	16	18	30	36	40	60	status	ledger	bound_1e6	vertices
 8961	121211	1212112122	0	1	0	3	2	0	3	6	7	57	excluded	parent/parent/inherited through 160993	NA	NA
 8970	121211	1212112122	0	1	0	3	2	0	3	6	1	21	excluded	parent/parent/inherited through 160993	NA	NA
 8975	121211	1212112122	0	1	0	3	2	0	3	6	7	9	excluded	parent/parent/inherited through 160993	NA	NA
-8978	121212	1212121111	0	1	0	3	2	3	2	6	22	22	open	pending	NA	NA
+8978	121212	1212121111	0	1	0	3	2	3	2	6	22	22	excluded	records/J34_joint34odd.r	159185	6140
 8979	121212	1212121121	0	1	0	3	2	3	2	2	1	14	excluded	parent/parent/160775/joint/win161281	161281	45948
 8980	121212	1212122111	0	1	0	3	2	3	3	2	2	22	excluded	parent/parent/160775/joint/win160993	160993	14508
 8981	121212	1212122111	0	1	0	3	2	3	3	2	2	14	excluded	parent/parent/trees	160775	15944
@@ -4042,7 +4042,7 @@ id	profile	sides	4	6	10	12	16	18	30	36	40	60	status	ledger	bound_1e6	vertices
 9367	121211	1212112111	0	1	0	3	2	0	3	6	6	26	open	pending	NA	NA
 9368	121211	1212112111	0	1	0	3	2	0	3	2	6	46	excluded	records/trees	159968	14871
 9369	121212	1212121111	0	1	0	3	2	3	2	2	22	22	excluded	parent/parent/trees	160775	43858
-9371	121212	1212121111	0	1	0	3	2	3	2	6	18	18	open	pending	NA	NA
+9371	121212	1212121111	0	1	0	3	2	3	2	6	18	18	excluded	records/J34_joint34late.r	159139	4413
 9373	121212	1212121121	0	1	0	3	2	3	2	6	3	42	excluded	parent/parent/160775/joint/win161281	161281	23113
 9375	121212	1212121121	0	1	0	3	2	3	2	2	3	6	excluded	parent/parent/160775/joint/win161281	161281	32765
 9408	121222	1212221111	0	1	0	3	1	3	2	2	2	14	excluded	parent/parent/inherited through 160993	NA	NA

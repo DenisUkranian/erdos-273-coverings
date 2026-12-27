@@ -21,6 +21,7 @@ The question remains open in this project.
 | Unbounded final comparison for prime steps above 20 million under the stated charge and growth inequalities | Lean |
 | Absorbing the remaining mass by a designated list of moduli | Lean |
 | [At least one modulus has a factor 11, 13 or 17](FIRST.md) | Computer-assisted proof. Lean verifies the finite averaging lemma and the reserve implication |
+| [Prime ranks 11, 12 and 13 at most 1693, 2777 and 5261](NARROW.md) | Computer-assisted proof. Lean checks 241 rounded comparisons, partitions, the loss implication and three incidence implications. Numerical inputs remain external |
 | [Thirteen prime divisors through 17,200, forcing 411 moduli in their union](THIRTEEN.md) | Computer-assisted proof. Lean checks the 107 intervals, the contradiction given the comparison, and the incidence implication. Numerical charges and the initial credit remain external |
 | [Eleven prime divisors through 2,500 and twelve through 14,000](TWELVE.md) | Computer-assisted proof. Lean verifies both partitions, conditional comparisons and incidence consequences. Per-leaf prices and the tail estimates are external |
 | [Ten prime divisors between 11 and 3600, forcing at least 255 moduli in their union](TEN.md) | Computer-assisted proof. Lean checks cubic averaging, the loss comparison given the numerical bounds, and the incidence implication |
@@ -48,11 +49,13 @@ The question remains open in this project.
 
 ## The 19-profile computation
 
-**Latest conditional count.** Of the 4,299 starting rows, 1,312 have reported exclusions. This leaves 2,987 open rows in 17 profiles. Only 121111 and 121121 have no open row in this group. The 54 entries since 3,041 rows have 880,276 vertices, bringing the sum of the recorded counts since 3,539 rows to 7,627,200. The six remaining rows in 121221 are 4132, 4134, 6197, 6198, 6199 and 6200. See the [profile counts](profiles.tsv).
+**Latest conditional count.** Of the 4,299 starting rows, 1,328 have reported exclusions. This leaves 2,971 open rows in 17 profiles. Only 121111 and 121121 have no open row in this group. The 70 entries since 3,041 rows have 1,243,024 vertices, bringing the sum of the recorded counts since 3,539 rows to 7,989,948. The six remaining rows in 121221 are 4132, 4134, 6197, 6198, 6199 and 6200. See the [profile counts](profiles.tsv).
 
 The 2,988-row supplement and Turn107 both remove 8725. The [ledger](ledger.tsv) counts it once. All 3,410 open rows of Cells107 match the original ten residues. Intersecting the open lists removes one further row, 8721 in 121212 with residues $(0,1,0,3,2,3,2,6,18,42)$. Its replay at 160694 reproduced 146,453 vertices and 146,452 edges. The two price checks on that separate baseline also passed, giving bounds 0.160693611032 and 0.041876802653. Its price credit is not added to the 2,988-row estimates.
 
-**Exactly thirteen selected smooth moduli outside the divisors of 5040.** The [additional forest calculation](GAP13.md#additional-search) reduces the candidate table from 244 pairs in 44 rows to 145 in 17 rows across two profiles. These are conditional restrictions on the size of the smooth family. They make no further changes to the whole-row count.
+The 2,973-row supplement adds 14 distinct exclusions after accounting for 8721. I replayed these 14 trees, totaling 76,741 vertices, and checked the supplement ledger. Pairs107 supplies four successful trees on a separate baseline. Of those, 8978 and 9371 duplicate supplement exclusions. The new rows 8165 and 8723 add 104,936 and 181,071 vertices. All four Pairs107 trees and the price checks were replayed. The ledgers were joined by ID and the ten original residues, keeping the prices separate.
+
+**Exactly thirteen selected smooth moduli outside the divisors of 5040.** The [additional forest calculation](GAP13.md#additional-search) reduces the table from 244 pairs in 44 rows to 121 in 12 rows. Intersecting with the [supplement](supplement13.tsv) leaves 89 pairs, all in 121212. This rules out that size throughout 122112, where 309 whole rows remain open for larger sizes. [Gap2268.lean](Gap2268.lean) checks the updated arithmetic and the upper bound on the largest selected modulus under an explicit exclusive-density assumption.
 
 This is a progress record. The historical numerical inputs have not all been derived in Lean or included in this repository. A profile records the parities of the residues for $4,6,10,12,16,18$ after normalization, with 1 for even and 2 for odd. Rows refine these six choices by fixing the initial ten residues.
 

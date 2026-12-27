@@ -1,3 +1,5 @@
+import Narrow
+import Gap2268
 import Thirteen
 import ThirtyOne
 import Bill
@@ -395,3 +397,18 @@ import SupportSize
 #print axioms EP273.Support.fromRank13
 #check EP273.RankTree.gap13
 #check EP273.Support.fromRank13
+#print axioms EP273.Ledger.afterCellsBounds
+#print axioms EP273.Rotation.limit2268
+#print axioms EP273.Rotation.avoidRatio
+#print axioms EP273.Rotation.avoid2268
+#check EP273.Rotation.limit2268
+#check EP273.Rotation.avoid2268
+#print axioms EP273.RankTree.certified10
+#print axioms EP273.RankTree.certified11
+#print axioms EP273.RankTree.certified12
+#print axioms EP273.RankTree.jointGap
+#print axioms EP273.Support.narrowRank11
+#print axioms EP273.Support.narrowRank12
+#print axioms EP273.Support.narrowRank13
+#check EP273.RankTree.jointGap
+#check EP273.Support.narrowRank13

@@ -40,10 +40,10 @@ The [earlier fee calculation](COUNT.md) gives 13,093 and separately implies at l
 **Computer-assisted theorem.** Every cover must use at least thirteen distinct prime divisors above 7. In increasing order they satisfy
 
 $$
-(q_1,\ldots,q_{13})\le(17,31,53,103,167,271,419,719,2500,2500,2500,14000,17200)
+(q_1,\ldots,q_{13})\le(17,31,53,103,167,271,419,719,1693,1693,1693,2777,5261)
 $$
 
-coordinatewise. At least **57 distinct moduli** have a prime divisor between 11 and 103, **301** have one between 11 and 2,500, **353** have one between 11 and 14,000 and **411** have one between 11 and 17,200. The [first eight bounds](WINDOWS.md), [ranks eleven and twelve](TWELVE.md) and [rank thirteen](THIRTEEN.md) apply to all profiles. The latter use a sieve for unspecified prime factors and a sifted third moment. These bounds are independent of the historical profile ledger.
+coordinatewise. At least **57 distinct moduli** have a prime divisor between 11 and 103, **301** have one between 11 and 1,693, **353** have one between 11 and 2,777 and **411** have one between 11 and 5,261. The [first eight bounds](WINDOWS.md) and [ranks eleven through thirteen](NARROW.md) apply to all profiles. The latter use a sieve for unspecified prime factors and a sifted third moment. These bounds are independent of the historical profile ledger.
 
 ## A factor 11, 13 or 17 is necessary
 
