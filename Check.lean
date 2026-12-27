@@ -1,3 +1,4 @@
+import Ranks
 import Ordered
 import TwoLargest
 import Reserve
@@ -102,3 +103,8 @@ import SupportSize
 #print axioms EP273.Distortion.projectionGroup
 #check EP273.Profiles.normalizeAll
 #check EP273.Distortion.projectionGroup
+#print EP273.Support.RankInput
+#print axioms EP273.Support.fromRanks
+#print axioms EP273.Support.fromBoth
+#check EP273.Support.fromRanks
+#check EP273.Support.fromBoth

@@ -4,9 +4,13 @@
 
 For a finite family of **distinct** moduli $M=p-1$ with $p\ge5$ prime, can one residue class per modulus cover all integers? This project gives necessary conditions. The question remains open here. See the [verification status](STATUS.md).
 
-## A necessary small prime divisor
+## Three necessary prime divisors
 
-**Computer-assisted theorem.** Some modulus of every cover has a prime divisor in $\{11,13,17,19,23,29\}$. More precisely the classes with such a divisor must contribute a weighted reciprocal sum of at least $274766023409/10^{14}$. The other classes after the 7-smooth stage can lose at most $0.09325233976591$ of the original mass, below the computed $0.096$ that survives this stage. [The short proof and reproduction commands](GAP.md) use no data from the profile ledger. Lean verifies the general distortion estimates, the unbounded final comparison and the conditional subtraction. The finite computations and Euler product reduction are external.
+**Computer-assisted theorem.** Every cover must use at least three distinct prime divisors above 7. In increasing order the first three satisfy $p_1\le29$, $p_2\le67$ and $p_3\le271$. At least **39 moduli** must have a prime factor between 11 and 271. See [the proof and checks](RANKS.md). This uses a single argument for every parity pattern.
+
+## How much must the first six primes above 7 contribute?
+
+The classes with a prime divisor in $\{11,13,17,19,23,29\}$ must contribute a weighted reciprocal sum of at least $274766023409/10^{14}$. The other classes after the 7-smooth stage can lose at most $0.09325233976591$ of the original mass, below the computed $0.096$ that survives this stage. [The short proof and reproduction commands](GAP.md) use no data from the profile ledger. Lean verifies the general distortion estimates, the unbounded final comparison and the conditional subtraction. The finite computations and Euler product reduction are external.
 
 ## Which profiles suffice?
 

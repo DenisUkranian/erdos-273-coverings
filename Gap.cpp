@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <iostream>
 #include <numeric>
+#include <string>
 #include <utility>
 #include <vector>
 #ifdef NDEBUG
@@ -21,16 +22,17 @@ I up(Z x, Z y) {
     assert(v < (Z(1)<<62));
     return I(v);
 }
-vector<int> primes, units;
+vector<int> primes, residues;
 vector<I> H(W), exactH(T+1);
+bool extended=false, special=false;
 void sieve(){
     vector<bool> a(N+1,true);
     for(int p=2;p<=N;p++) if(a[p]){
         primes.push_back(p);
         if(p<=N/p) for(int m=p*p;m<=N;m+=p) a[m]=false;
     }
-    for(int i=1;i<W;i++) if(gcd(i,W)==1) units.push_back(i);
-    assert(units.size()==5760);
+    for(int i=1;i<W;i++) if(gcd(i,extended ? 105 : W)==1) residues.push_back(i);
+    assert(residues.size()==(extended ? 6864 : 5760));
 }
 bool keep(I m){
     for(I p:primes){
@@ -84,18 +86,21 @@ void diagonal(){
         assert(0<z && z<27*S);
         return z;
     };
-    for(int n:units) H[n]=calc(n,true);
-    for(int n=17;n<=T;n++) if(H[n%W]) exactH[n]=calc(n,false);
+    for(int n:residues) H[n]=calc(n,true);
+    for(int n=11;n<=T;n++) if(H[n%W]) exactH[n]=calc(n,false);
     cout<<"smooth "<<k<<" maximum "<<*max_element(H.begin(),H.end())<<endl;
 }
 pair<int,int> cap(int p){
+    if(special && p==11) return {9,5};
+    if(special && p==13) return {2,1};
+    if(extended && p<=29) return {5,3};
     if(p<=100) return {5,4};
     if(p<=500) return {4,3};
     if(p<=5000) return {3,2};
     return {5,3};
 }
 // State includes the full Euler product rounded up, lower residue masses,
-// and lower masses at individual small integers. All are in units of 1/S.
+// and lower masses at individual small integers. All are in residues of 1/S.
 struct State {
     I P=S;
     vector<I> A=vector<I>(W);
@@ -108,13 +113,13 @@ struct State {
         assert(P<1000*S);
         if(p>T) return;
         vector<I> a(W);
-        for(int i:units) a[i]=A[i]+I(Z(A[i])*b/(h*x));
+        for(int i:residues) a[i]=A[i]+I(Z(A[i])*b/(h*x));
         int r=1;
         Z pw=1;
         for(int j=1;j<=4;j++){
             r=r*p%W;pw*=p;
             Z m=b*((j+1)*x+1),n=h*x*pw;
-            for(int i:units) a[i*r%W]+=I(Z(A[i])*m/n);
+            for(int i:residues) a[i*r%W]+=I(Z(A[i])*m/n);
         }
         swap(A,a);
         vector<pair<int,I>> small;
@@ -128,7 +133,7 @@ struct State {
     }
     Z saving(int r,I top) const {
         Z z=0;
-        for(int i:units) z+=Z(A[i])*(top-H[i*r%W]);
+        for(int i:residues) z+=Z(A[i])*(top-H[i*r%W]);
         return z;
     }
     I early(int q,I top) const {
@@ -148,7 +153,7 @@ struct State {
     }
     I uniform(I top) const {
         Z z=Z(P)*top;
-        for(int r:units) z=min(z,Z(P)*top-saving(r,top));
+        for(int r:residues) z=min(z,Z(P)*top-saving(r,top));
         return up(z,S);
     }
 };
@@ -156,10 +161,10 @@ I price(I w,int q) {
     auto [b,h]=cap(q);
     return up(Z(w)*b*b,4*Z(h)*(b-h)*(q-1)*(q-1));
 }
-I check(int start){
+I check(int start,int a=0,int b=0){
     State st;
     I top=*max_element(H.begin(),H.end()), initial=0, later=0;
-    for(int p:primes) if(p>=start && p<=T){
+    for(int p:primes) if((p==a || p==b || p>=start) && p<=T){
         initial+=price(st.early(p,top),p);
         st.add(p);
     }
@@ -172,13 +177,76 @@ I check(int start){
         assert(w<50000*S);
     }
     I rest=up(Z(27)*w,20*(N-30030));
+    if (extended) cout<<a<<" "<<b<<" ";
     cout<<start<<" "<<initial<<" "<<fixed<<" "<<later<<" "<<rest
         <<" "<<initial+later+rest<<" / "<<S<<endl;
     return initial+later+rest;
 }
-int main(){
+// Product estimate with no residue deductions, from first through infinity.
+I suffix(int first) {
+    I z=0,w=S;
+    for(int p:primes) if(p>=first) {
+        z+=price(w,p);
+        auto [b,h]=cap(p);
+        w+=up(Z(w)*b*(3LL*p-1),Z(h)*(p-1)*(p-1));
+        assert(w<10000*S);
+    }
+    return z+up(Z(27)*w,20*(N-30030));
+}
+
+// Savings on the diagonal v=w=1, j=k=1, after scaling the loss by (12/125)/U.
+I discount(int q){
+    auto [b,h]=cap(q);
+    I credit=0;
+    for(int d=1;d<=5;d++) if(keep(2*d*q+1))
+        for(int e=1;e<=5;e++) if(keep(2*e*q+1)) {
+            int m=2*lcm(d,e);
+            if(12*m<125)
+                credit+=I(Z(S)*b*b*(125-12*m)/(Z(125)*m*4*h*(b-h)*q*q));
+        }
+    return credit;
+}
+
+void ranks(){
+    I limit=12*S/125;
+    I top=*max_element(H.begin(),H.end());
+    I late=suffix(277),two=0,three=0;
+    int pairs=0;
+    for(int p:primes) if(11<=p && p<=29){
+        two=max(two,check(71,p)-discount(p));
+        State st;
+        I a=price(st.early(p,top),p);
+        st.add(p);
+        for(int q:primes) {
+            if(q>67) break;
+            if(q<=p || (p==11 && (q==13 || q==17))) continue;
+            State t=st;
+            I b=price(t.early(q,top),q);
+            t.add(q);
+            I bound=a+b+up(Z(up(Z(top)*t.P,S))*late,S)-discount(p)-discount(q);
+            three=max(three,bound);
+            pairs++;
+        }
+    }
+    cout<<"ordinary "<<pairs<<" "<<late<<" "<<two<<" "<<three<<endl;
+    assert(pairs==67 && two<limit && three<limit);
+    for(int p:{17,13}) {
+        special=(p==13);
+        I bound=check(277,11,p)-discount(11)-discount(p);
+        cout<<"adjusted "<<p<<" "<<discount(11)<<" "<<discount(p)<<" "<<bound<<endl;
+        assert(bound<limit);
+    }
+}
+
+int main(int argc,char** argv){
+    if(argc==2 && string(argv[1])=="ranks") extended=true;
+    else assert(argc==1);
     sieve();
     diagonal();
+    if(extended) {
+        ranks();
+        return 0;
+    }
     for(int p:{29,31,101}) {
         I z=check(p);
         if(p==31) {

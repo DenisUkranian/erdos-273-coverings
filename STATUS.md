@@ -12,6 +12,8 @@ The question remains open in this project.
 | Absorbing the remaining mass by a designated list of moduli | Lean |
 | [Some modulus has a prime factor between 11 and 29](GAP.md) | Computer-assisted proof with two external calculations and an Euler product argument |
 | Upper charge using the two largest live cells of a common projection | Lean |
+| [First three prime divisors above 7 at most 29, 67 and 271 respectively](RANKS.md) | Computer-assisted proof, finite loss calculations outside Lean |
+| At least 39 moduli with a factor in this range, given those prime ranks | Lean implication |
 | 871 holes at the optimum on the admissible divisors of 5040 | Exhaustive Python calculation |
 | The 7-smooth part misses at least $12/125$ | Python and C++ enumeration |
 | Sixteen distinct largest prime factors above 103 are necessary | Conditional numerical argument, outside Lean |
