@@ -14,7 +14,12 @@ using namespace std;
 using I = int64_t;
 using Z = __int128_t;
 constexpr I S = 1000000000000000LL;
-constexpr int A = 7, B = 4, Q = 127, N = 20000000;
+constexpr int A = 7, B = 4, N = 20000000;
+#ifdef EP273_TEN
+constexpr int Q = 179;
+#else
+constexpr int Q = 127;
+#endif
 vector<int> primes;
 I up(Z u, Z v) {
     assert(u >= 0 && v > 0);
@@ -66,8 +71,8 @@ struct State {
         }
     }
     State(const vector<int>& prev,int known,int y,bool useBands=false) : bands(useBands) {
-        assert(prev.size()<=7 && known<=int(prev.size()));
-        assert(y<=(bands?1800000000:30000000));
+        assert(prev.size()<=8 && known<=int(prev.size()));
+        assert(y<=1800000000);
         vector<int> axes{2,3,5,7};
         axes.insert(axes.end(),prev.begin(),prev.end());
         for(int i=0;i<int(axes.size());i++) add(axes[i],y,i<4+known);
@@ -107,6 +112,7 @@ struct State {
         return total;
     }
 };
+#ifndef EP273_TEN
 array<I,9> worst{};
 int cases=0;
 void check(int mask,int count,int y) {
@@ -208,3 +214,4 @@ int main(int argc,char **argv) {
         assert(total<12*S/125);
     }
 }
+#endif

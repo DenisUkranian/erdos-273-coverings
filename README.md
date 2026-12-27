@@ -27,15 +27,15 @@ It would suffice to show that every placement of the finite list of admissible r
 
 **Computer-assisted theorem.** In any cover, at least **13,093 distinct moduli** have a prime divisor greater than 7. If there are $N$ such moduli, capped redistribution loses at most $N/1250000+0.08572573531002$ after the smooth stage. A cover must lose at least $0.0962$. At least 11,057 moduli have a prime factor above 17 and at least 1,915 have one above 37. [Proof and verification](COUNT.md) apply to all profiles and all finite sizes. The density calculation and the numerical upper bound are external to Lean.
 
-## Nine necessary prime divisors
+## Ten necessary prime divisors
 
-**Computer-assisted theorem.** Every cover must use at least nine distinct prime divisors above 7. In increasing order they satisfy
+**Computer-assisted theorem.** Every cover must use at least ten distinct prime divisors above 7. In increasing order they satisfy
 
 $$
-(q_1,\ldots,q_9)\le(17,31,53,103,167,271,419,719,4397)
+(q_1,\ldots,q_{10})\le(17,31,53,103,167,271,419,719,3600,3600)
 $$
 
-coordinatewise. Thus at least **57 distinct moduli** have a prime divisor between 11 and 103, and at least **213** have one between 11 and 4,397. The [proof and checks for all nine ranks](WINDOWS.md) apply to every profile without using the profile ledger.
+coordinatewise. Thus at least **57 distinct moduli** have a prime divisor between 11 and 103, and at least **255** have one between 11 and 3,600. The [first eight bounds](WINDOWS.md) and [tenth-prime proof](TEN.md) apply to every profile. The latter combines an adaptive search with a sifted third moment. Neither argument uses the profile ledger.
 
 ## A factor 11, 13 or 17 is necessary
 
@@ -61,15 +61,15 @@ All other classes after the smooth stage can lose at most $0.087943294453860$ of
 
 ## The 7-smooth obstruction
 
-**Theorem 1, verified in Lean.** The 7-smooth classes miss at least $0.041868845>1/24$ of the integers. For the five outer profiles together with 121111 and 121121 the lower bound is $0.097760214$. For 121111 and 121121 it is $0.098962099$, rising to $0.105708130$ for 121111 and $0.18466$ for 111111. Thus any covering satisfies
+**Theorem 1, verified in Lean.** The 7-smooth classes miss at least $0.045787496>1/22$ of the integers. For the five outer profiles together with 121111 and 121121 the lower bound is $0.097760214$. For 121111 and 121121 it is $0.098962099$, rising to $0.105708130$ for 121111 and $0.18466$ for 111111. Thus any covering satisfies
 
 $$
-\sum_{M:\ P^+(M)>7}\frac1M>\frac1{24},
+\sum_{M:\ P^+(M)>7}\frac1M>\frac1{22},
 $$
 
 where $P^+$ denotes the largest prime factor.
 
-**Proof.** Pad the smooth family with any missing members of $H=\{4,6,10,12,16,18,30,42\}$ and the thirteen extra moduli used below. If 12 or 16 has its class inside 4, increase its residue by two. This retains all covered points and all parities.
+**Proof.** Pad the smooth family with any missing members of $H=\{4,6,10,12,16,18,30,42\}$ and the fourteen extra moduli used below. If 12 or 16 has its class inside 4, increase its residue by two. Do the same with 18 if it lies in 6. This retains all covered points and all parities.
 
 Write $x=r+6t$ modulo 5040. One row is lost to 6. On each other row let $a,b,c$ indicate parity agreement with the classes for $4,10,16$, and $i,j,k,l$ agreement modulo 6 with those for $12,18,30,42$. The independent coordinates of $t$ modulo $8,3,5,7$ give at least
 
@@ -88,21 +88,31 @@ For [eight more moduli](ExtraSavings.lean) use the full period $R=5040\cdot10^7$
 
 The extra savings in units of $1/R$ are 0 when $A=1$, then 490575000, 211200000 or 67200000 in the respective cases when $A=0$. Let $J$ be $F$ plus the first four savings, scaled by $10^7$, plus these extra savings. [The first comparison](ExtraSavings.lean) gives $J\ge16591200000$. The seven specified profiles give at least 19620000000, the pair gives at least 19680575000 and 121111 gives at least 20020575000.
 
-**The two lowest scores.** When $A=C=0$ and $D=1$, increase $J$ by 211875000. [The intersection argument](OneIn24.lean) has two cases.
+**A disjoint pair.** For $A=0,D=1$ replace the savings for $28,40,70,112$ by the following six terms in units of $1/5040$. These [amounts](Smooth22.lean) replace all previous charges for the same moduli.
 
-* If $B=0$, a class modulo 28 on the side of 6 loses at least one third. On the other side it either lies in 4 or agrees with 16 modulo four. In the latter case, among 20 consecutive terms of the class, five lie in 16 and four lie in 10. Exactly one lies in both since their index periods are 4 and 5. Thus the guaranteed saving rises from 45 to 60 per 5040. Each of 256 and 448 meets 6 or 10 in at least a fifth of its class. Together the gains are $15\cdot10^7+39375000+22500000=211875000$.
-* If $B=1$, a class modulo 36 on the side of 6 meets 10 in one fifth of its positions. On the other side it lies in 4 or meets 16 in one quarter. This saves at least $28\cdot10^7$ and suffices for the same increase.
+| Modulus | Guaranteed saving |
+|---:|---|
+| 28 | 0 if $C=1$, otherwise 72 if $B=0,E=1$ and 45 in the other cases |
+| 40 | 0 |
+| 70 | 32 if $E=1$, otherwise 24 |
+| 112 | 9 if $B=0$, otherwise 0 |
+| 36 | 28 if $B=1,C=0$, otherwise 0 |
+| 126 | 8 if $B=1$, otherwise 0 |
 
-Write $J'$ for the resulting score, unchanged in all other cases. [Checking all 32 choices](Smooth24.lean) gives $J'\ge16803075000$.
+When $E=1$ the classes for 6 and 18 are [disjoint](Disjoint.lean) on the same side. A class for 28 or 70 on that side intersects them in fractions $1/3$ and $1/9$ of itself. On the opposite side 70 loses half to 4. For the 72-point bound on 28, either its class lies in 4 or it agrees with 16 modulo four. In the latter case five terms in twenty lie in 16 and four in 10. Exactly one lies in both, by coprimality of the index periods 4 and 5. This gives $180(5+4-1)/20=72$.
+
+When $B=1$, both 36 and 126 meet 10 in one fifth on the side of 6. On the opposite side 126 loses half to 4, while for $C=0$ the class for 36 either lies in 4 or loses a quarter to 16. When $B=C=0$, each of 256 and 448 meets 6 or 10 in at least a fifth. This [raises the extra savings](OneIn24.lean) from 211200000 to 273075000.
+
+Use the original score outside $A=0,D=1$. Write $J'$ for the resulting score. [Checking all 32 choices](Smooth22.lean) gives $J'\ge17000575000$.
 
 The sum of reciprocals of all even 7-smooth numbers is $35/16$. The [600 exclusions](Table.lean) belong to $H$, are below 4 or have a divisor witnessing compositeness of $M+1$. Their $\lfloor10^7/M\rfloor$ sum to 18,959,745. Thus
 
 $$
 U_7\ge\frac{J'}{R}-\frac{35}{16}+\frac{18959745}{10^7}
-\ge\frac{41868845}{10^9}>\frac1{24}.
+\ge\frac{45787496}{10^9}>\frac1{22}.
 $$
 
-Each additional class covers at most $1/M$ of the integers. [Cover24.lean](Cover24.lean) constructs a common period for any such signed integer cover, proves the reciprocal inequality and applies the new bound to the loss comparison. The stronger special case 111111 follows already from [the first four savings](ProfileDensity.lean).
+Each additional class covers at most $1/M$ of the integers. [Cover22.lean](Cover22.lean) constructs a common period for any such signed integer cover, proves the reciprocal inequality and applies the new bound to the loss comparison. The stronger special case 111111 follows already from [the first four savings](ProfileDensity.lean).
 
 ## A simultaneous bound for prime powers
 
@@ -128,7 +138,7 @@ Start with a point covered only by a selected neighbor. Process the represented 
 
 ## Verification
 
-Run `bash check.sh` with Lean 4.19.0 and its standard library. [The density bound](ProfileDensity.lean) uses a common period divisible by $5040\cdot10^7$, with no bound on the exponents or the size of the finite family. [The integer statements](Integers.lean) accept signed residues. The formal density proof checks its own inequalities and divisor witnesses without external search results.
+Run `bash check.sh` with Lean 4.19.0 and its standard library. [The density bound](Smooth22.lean) uses a common period divisible by $5040\cdot10^7$, with no bound on the exponents or the size of the finite family. [The integer statements](Integers.lean) accept signed residues. The formal density proof checks its own inequalities and divisor witnesses without external search results.
 
 ## Separate finite computations
 

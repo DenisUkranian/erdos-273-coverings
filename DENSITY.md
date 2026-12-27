@@ -16,7 +16,7 @@ Use $d=\gcd(M,Q)$ up to a storage limit. For larger projections use $d=\gcd(M,L_
 
 [TwoLargest.lean](TwoLargest.lean) verifies the group bound for an arbitrary list of live positions with $L$ in that lemma taken to be the common refined period. For a lift count $Q$ the theorem uses the integer volume $z=\sum_M Qd/M$. It bounds the number of deleted lifts by $u_1\min(Q,z)+u_2(z-Q)_+$. It allows ties, repeated positions and arbitrary common factors. The tree traversal and its inputs remain external.
 
-Signed intersections update live counts exactly. At each node prune if the free count minus the upper costs reaches the target density times $Q$, or use the corresponding bound for a fixed next choice. Test every other orbit using the digit criterion from the normalization, with an independent signature check. A depth or node limit without a certificate counts as failure. The driver requires success on every initial mask. This computation is separate from the [Lean density proof](Smooth24.lean) of $0.041868845$ for all placements and [the bound](ExtraSavings.lean) of $0.097760214$ for seven profiles.
+Signed intersections update live counts exactly. At each node prune if the free count minus the upper costs reaches the target density times $Q$, or use the corresponding bound for a fixed next choice. Test every other orbit using the digit criterion from the normalization, with an independent signature check. A depth or node limit without a certificate counts as failure. The driver requires success on every initial mask. This computation is separate from the [Lean density proof](Smooth22.lean) of $0.045787496$ for all placements and [the bound](ExtraSavings.lean) of $0.097760214$ for seven profiles.
 
 ## Exact verification totals
 

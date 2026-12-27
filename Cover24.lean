@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 noncomputable def roughPart (l : List Nat) := l.filter fun m => decide (¬ smooth m)
 
-private theorem periodFor (l : List Nat) (pos : ∀ m ∈ l, 0<m) :
+theorem periodFor (l : List Nat) (pos : ∀ m ∈ l, 0<m) :
     ∃ b : Nat, 0<b ∧ ∀ m ∈ l, m ∣ b := by
   induction l with
   | nil => exact ⟨1,by decide,by simp⟩

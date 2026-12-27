@@ -1,3 +1,5 @@
+import Ten
+import Cover22
 import Cover24
 import Smooth24
 import Compact
@@ -221,3 +223,27 @@ import SupportSize
 #check EP273.RowProof.cover24
 #print axioms EP273.Distortion.budget24
 #check EP273.Distortion.budget24
+#print axioms EP273.RowProof.joint28
+#check EP273.RowProof.joint28
+#print axioms EP273.RowProof.joint70
+#check EP273.RowProof.joint70
+#print axioms EP273.RowProof.fifth126
+#check EP273.RowProof.fifth126
+#print axioms EP273.RowProof.density22
+#check EP273.RowProof.density22
+#print axioms EP273.RowProof.strict22
+#check EP273.RowProof.strict22
+#print axioms EP273.RowProof.cover22
+#check EP273.RowProof.cover22
+#print axioms EP273.Distortion.budget22
+#check EP273.Distortion.budget22
+#print axioms EP273.Ledger.latest
+#check EP273.Ledger.latest
+#print axioms EP273.Cubic.tangent
+#check EP273.Cubic.tangent
+#print axioms EP273.Cubic.average
+#check EP273.Cubic.average
+#print axioms EP273.Distortion.tenthGap
+#check EP273.Distortion.tenthGap
+#print axioms EP273.Support.fromTen
+#check EP273.Support.fromTen

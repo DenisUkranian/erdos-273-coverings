@@ -52,4 +52,12 @@ theorem checkpoint : check full 159655424114 extended = true ∧
     check late 40814615736 (plus extended (6755399442,2^48)) = true := by
   decide +kernel
 
+/-- Price jobs DA to DW and two later deductions from the separate
+calculation above the individual range. -/
+def next : Q := plus extended (2951848358511 + 17825678566 + 915293693, 2^55)
+
+theorem latest : check full 159572973697 next = true ∧
+    check late 40756165319 next = true := by
+  decide +kernel
+
 end EP273.Ledger

@@ -5,9 +5,9 @@ The question remains open in this project.
 | Claim | Verification |
 |---|---|
 | [Density below twelve pairs of size and prime cutoffs](COMPACT.md) | Computer-assisted proof. Lean checks the cubic inequality, unbounded comparison, split and all twelve conclusions from explicit estimates. The numerical estimates are external |
-| [The 7-smooth part misses at least 0.041868845, greater than $1/24$](Smooth24.lean) | Lean |
+| [The 7-smooth part misses at least 0.045787496, greater than $1/22$](Smooth22.lean) | Lean |
 | At least 0.097760214 is missed for the five outer profiles and the pair. At least 0.098962099 for 121121, 0.105708130 for 121111 and 0.18466 for 111111 | Lean |
-| The [signed cover theorem](Cover24.lean) forces reciprocal mass greater than $1/24$ outside the smooth part | Lean |
+| The [signed cover theorem](Cover22.lean) forces reciprocal mass greater than $1/22$ outside the smooth part | Lean |
 | Translation and all three pair exchanges give one of 24 full parity profiles | Lean |
 | Exact loss identity, cylinder bound and residue-independent upper bound on total loss | Lean |
 | A private point in every subfamily containing a movable smooth class, after one simultaneous choice | Lean |
@@ -15,7 +15,8 @@ The question remains open in this project.
 | Unbounded final comparison for prime steps above 20 million under the stated charge and growth inequalities | Lean |
 | Absorbing the remaining mass by a designated list of moduli | Lean |
 | [At least one modulus has a factor 11, 13 or 17](FIRST.md) | Computer-assisted proof. Lean verifies the finite averaging lemma and the reserve implication |
-| [Nine prime divisors above 7, bounded by 17, 31, 53, 103, 167, 271, 419, 719 and 4397](WINDOWS.md) | Computer-assisted proof, finite comparisons outside Lean |
+| [Ten prime divisors between 11 and 3600, forcing at least 255 moduli in their union](TEN.md) | Computer-assisted proof. Lean checks cubic averaging, the loss comparison given the numerical bounds, and the incidence implication |
+| [Earlier result with nine prime divisors above 7, bounded by 17, 31, 53, 103, 167, 271, 419, 719 and 4397](WINDOWS.md) | Computer-assisted proof, finite comparisons outside Lean |
 | [At least 213 moduli with a prime factor between 11 and 4397, given the ninth rank](Nine.lean) | Lean implication |
 | [Some modulus has a prime factor between 11 and 29](GAP.md) | Computer-assisted proof with two external calculations and an Euler product argument |
 | Upper charge using the two largest live cells of a common projection | Lean |
@@ -46,7 +47,9 @@ The tracked list began with 4,299 rows. After the 3,892-row checkpoint two batch
 
 The following batch reports 57 exclusions relative to 3,160. The three in 121222 just listed are duplicates. Adding the other 54 gives 3,103 open rows.
 
-The next batch adds 32 whole rows with 281,514 vertices. Twenty-three are in 121222. This gives **1,228 reported exclusions and 3,071 open rows in 17 profiles**. The 534 retained trees since the 3,539-row checkpoint have 6,392,174 vertices. [Profile counts](profiles.tsv) give the exact split. Under the numerical assumptions, profiles 121111 and 121121 have no remaining row. The seven open rows in 121221 are 4131, 4132, 4134, 6197, 6198, 6199 and 6200. A surviving row does not establish that a cover exists.
+The next batch adds 32 whole rows with 281,514 vertices. Twenty-three are in 121222. This left 3,071 open rows.
+
+The latest 16 whole rows have 109,295 vertices. Eleven use odd residue weights and five use even weights. Both calculations reproduced the stored records. The profile counts decrease by 2 in 112122, by 9 in 121122 and by 5 in 122122. This gives **1,244 reported exclusions and 3,055 open rows in 17 profiles**. The 550 retained trees since the 3,539-row checkpoint have 6,501,469 vertices. [Profile counts](profiles.tsv) give the exact split. Under the numerical assumptions, profiles 121111 and 121121 have no remaining row. The seven open rows in 121221 are 4131, 4132, 4134, 6197, 6198, 6199 and 6200. A surviving row does not establish that a cover exists.
 
 **Correction to the historical loss accounting.** The estimates used in the 3,230 and 3,160 batches may count an improvement at 257 twice. Undo the earlier replacements at 239, 241, 251 and 257 before applying the later deductions. [Refund.lean](Refund.lean) checks the sum of the four refunds and both exact comparisons. To each of the input fractions `full` and `late` add `refund` and subtract
 
@@ -58,7 +61,11 @@ The resulting bounds before geometric deductions are strictly below 0.1597547888
 
 At 3,071 rows the reported further deductions are $(3138441795338+441549972696)/2^{55}$. The first comes from 30 jobs below 20,000 and the second from the sieve extension above 20,000. Applied once to each exact corrected fraction, they give strict upper bounds 0.159655424114 and 0.040838615736. The former is below 0.159656. Applying a separate geometric deduction of $6755399442/2^{48}$ gives 0.159631424114 and 0.040814615736. Tree thresholds must be compared before this geometric deduction. The theorem `EP273.Ledger.checkpoint` checks all four roundings. The validity and disjointness of the underlying estimates remain assumptions here. No unconditional result in this repository uses this accounting.
 
-For the seven reported exclusions in 121221, [branches.tsv](branches.tsv) records 2, 9, 9, 31, 7, 10 and 5 representatives for rows 6778, 7314, 7316, 4133, 4705, 4708 and 4936 in that order. The ledger gives the minimum threshold of each row's branches and the sum of their vertex counts. Partial searches which do not account for a full row do not count as exclusions. In particular the latest supplement for 4131 reports that the only remaining representative for moduli 28, 42 and 70 is $(2,5,6)$. All 24 subtree records in that supplement leave 4131 open.
+At 3,055 rows the additional deduction is $(2951848358511+17825678566+915293693)/2^{55}$. The first term is the total of 18 further price jobs. The other terms come from sieving and pairing at primes above 20,000. The former deduction of $441549972696/2^{55}$ is already in the preceding checkpoint. The theorem `EP273.Ledger.latest` checks strict upper bounds 0.159572973697 and 0.040756165319 before geometry. The 16 whole rows all use the weaker threshold 0.159656.
+
+For the seven reported exclusions in 121221, [branches.tsv](branches.tsv) records 2, 9, 9, 31, 7, 10 and 5 representatives for rows 6778, 7314, 7316, 4133, 4705, 4708 and 4936 in that order. The ledger gives the minimum threshold of each row's branches and the sum of their vertex counts. Partial searches which do not account for a full row do not count as exclusions. For 4131 the remaining representative on 28, 42 and 70 is $(2,5,6)$. A further 365 partial trees for 4131 and 4132 leave both rows open. In the order $28,42,70,72,96,100,108$, the reported survivors for 4131 reduce to $(2,5,6,6,9)$ and $(2,5,6,21,9,18,x)$ with $x$ in $\{5,6,9,11\}$.
+
+A separate conditional calculation considers exactly twelve selected 7-smooth moduli which do not divide 5040. Of 721 previously possible rows, 36 retain this option, with 373 surviving row and mask pairs. The 1,076 replayed quota records concern this restriction. They contribute no whole-row exclusions.
 
 [The row ledger](ledger.tsv) lists all 4,299 reported starting rows and the ten residues defining each one. Run `python3 ledger.py` to match every free mask against the independent density enumeration, check that there are no duplicates and reproduce the profile counts. Row IDs come from the historical enumeration. The independent search may enumerate masks in a different order. The 760 oldest exclusions are inherited inputs. The row labels and vertex counts do not certify the trees.
 
