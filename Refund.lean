@@ -60,4 +60,45 @@ theorem latest : check full 159572973697 next = true ∧
     check late 40756165319 next = true := by
   decide +kernel
 
+/-- Prefix ranges used in three external ledgers. Only their support
+separation and the arithmetic below are verified in this module. -/
+def before (q l : Nat) : Prop :=
+  20000 < q ∧ q ≤ 150000 ∧
+  l ≤ (if q ≤ 40000 then 1601 else if q ≤ 60000 then 547 else if q ≤ 100000 then 199 else 59)
+
+def paired (q l : Nat) : Prop :=
+  20000 < q ∧ q ≤ 100000 ∧ (l ≤ 59 ∨ ∃ p t : Nat, 1 < p ∧ 1 < t ∧ l = p*t)
+
+def band (q l : Nat) : Prop :=
+  (20000 < q ∧ q ≤ 30000 ∧ 1601 < l ∧ l ≤ 2203) ∨
+  (30000 < q ∧ q ≤ 40000 ∧ 1601 < l ∧ l ≤ 1901) ∨
+  (40000 < q ∧ q ≤ 60000 ∧ 547 < l ∧ l ≤ 863) ∨
+  (60000 < q ∧ q ≤ 100000 ∧ 199 < l ∧ l ≤ 347) ∨
+  (100000 < q ∧ q ≤ 150000 ∧ 59 < l ∧ l ≤ 127) ∨
+  (150000 < q ∧ q ≤ 250000 ∧ (l = 1 ∨ (17 ≤ l ∧ l ≤ 37)))
+
+def more (q l : Nat) : Prop :=
+  (20000 < q ∧ q ≤ 30000 ∧ 2203 < l ∧ l ≤ 2441) ∨
+  (30000 < q ∧ q ≤ 40000 ∧ 1901 < l ∧ l ≤ 2111)
+
+theorem separate (q l : Nat) (inRange : band q l ∨ more q l)
+    (simple : ∀ p t : Nat, 1 < p → 1 < t → l ≠ p*t) :
+    ¬before q l ∧ ¬paired q l ∧ ¬(band q l ∧ more q l) := by
+  unfold band more at *
+  refine ⟨?_,?_,?_⟩
+  · unfold before
+    split <;> first | omega | (split <;> first | omega | (split <;> omega))
+  · rintro ⟨a,b,c|⟨p,t,h,k,e⟩⟩
+    · omega
+    exact simple p t h k e
+  · omega
+
+def crossCheck : Q := plus EP273.Ledger.next (20243721806 + 3929590015,2^55)
+
+theorem parallelBounds : check full 159572302753 crossCheck = true ∧
+    check late 40755494375 crossCheck = true ∧
+    check full 159548302753 (plus crossCheck (6755399442,2^48)) = true ∧
+    check late 40731494375 (plus crossCheck (6755399442,2^48)) = true := by
+  decide +kernel
+
 end EP273.Ledger

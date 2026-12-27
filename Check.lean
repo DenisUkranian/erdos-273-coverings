@@ -247,3 +247,7 @@ import SupportSize
 #check EP273.Distortion.tenthGap
 #print axioms EP273.Support.fromTen
 #check EP273.Support.fromTen
+#print axioms EP273.Ledger.separate
+#check EP273.Ledger.separate
+#print axioms EP273.Ledger.parallelBounds
+#check EP273.Ledger.parallelBounds
