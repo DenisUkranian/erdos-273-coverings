@@ -5,12 +5,13 @@ The question remains open in this project.
 | Claim | Verification |
 |---|---|
 | The 7-smooth part misses more than $1/50$ | Lean |
-| Every integer cover gives a cover with one of 24 full parity profiles | Lean |
+| Translation and all three pair exchanges give one of 24 full parity profiles | Lean |
 | Exact loss identity, cylinder bound and residue-independent upper bound on total loss | Lean |
 | Prime incidence inequality for irredundant covers | Lean |
 | Unbounded final comparison for prime steps above 20 million under the stated charge and growth inequalities | Lean |
 | Absorbing the remaining mass by a designated list of moduli | Lean |
 | [Some modulus has a prime factor between 11 and 29](GAP.md) | Computer-assisted proof with two external calculations and an Euler product argument |
+| Upper charge using the two largest live cells of a common projection | Lean |
 | 871 holes at the optimum on the admissible divisors of 5040 | Exhaustive Python calculation |
 | The 7-smooth part misses at least $12/125$ | Python and C++ enumeration |
 | Sixteen distinct largest prime factors above 103 are necessary | Conditional numerical argument, outside Lean |
@@ -25,5 +26,7 @@ This is a progress record. The historical numerical inputs have not all been der
 The 24 profiles consist of five outside the tracked group and 19 in it. A single numerical check at threshold $160993/10^6$ passed for all 1,667 starting masks outside the tracked group, covering profiles 111111, 111112, 111121, 111122 and 112111. This check uses the inherited geometry, loss estimates and the ten-modulus reduction to 13,700 masks. These inputs are outside Lean.
 
 The tracked list began with 4,299 rows. After the 3,892-row checkpoint two batches removed 208 and 96 rows with 58 in common. Further batches removed 85 and 22 rows. The latter includes row 7863 from a separate run. Counting it once gives 3,539 rows. Two further batches removed 16 and 18 rows with only row 4658 in common. The 33 retained trees have 703,879 vertices. A further 72 exclusions with 539,428 vertices leave **3,434 rows in 17 profiles**. The 105 retained trees since the 3,539-row checkpoint have 1,243,307 vertices. [Profile counts](profiles.tsv) give the exact split. Under the numerical assumptions, profiles 121111 and 121121 have no remaining row. Profile 121221 has 16. A surviving row does not establish that a cover exists.
+
+[The row ledger](ledger.tsv) lists all 4,299 reported starting rows and the ten residues defining each one. Run `python3 ledger.py` to match every free mask against the independent density enumeration, check that there are no duplicates and reproduce the profile counts. Row IDs come from the historical enumeration. The independent search may enumerate masks in a different order. The 760 oldest exclusions are inherited inputs. The row labels and vertex counts do not certify the trees.
 
 The formal reduction in [Profiles.lean](Profiles.lean) requires exclusion of all seven earlier profiles and all seventeen pending profiles. Passing from natural-number residues to parity digits uses the parity of the chosen class modulo 4 as reference. Translating it to zero makes digit 1 even.

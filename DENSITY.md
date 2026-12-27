@@ -14,4 +14,6 @@ Indeed any residue absorbs at most one unit. If the next modulus equals $d$ and 
 
 Use $d=\gcd(M,Q)$ up to a storage limit. For larger projections use $d=\gcd(M,L_j)$ up to the last suitable depth $j$, then freeze an upper bound using the maximum at that depth. This is valid because $\mathrm{lcm}(d,L)$ divides $L_j$ before the change and live sets only shrink afterwards. For early cutoffs use separate maxima at periods 720 and then 5040. Each change replaces the previous charge.
 
+[TwoLargest.lean](TwoLargest.lean) verifies the group bound for an arbitrary list of live positions with $L$ in that lemma taken to be the common refined period. For a lift count $Q$ the theorem uses the integer volume $z=\sum_M Qd/M$. It bounds the number of deleted lifts by $u_1\min(Q,z)+u_2(z-Q)_+$. It allows ties, repeated positions and arbitrary common factors. The tree traversal and its inputs remain external.
+
 Signed intersections update live counts exactly. At each node prune if the free count minus the upper costs reaches $12Q/125$, or use the corresponding bound for a fixed next choice. Test every other orbit using the digit criterion from the normalization, with an independent signature check. A depth or node limit without a certificate counts as failure. The driver requires success on every initial mask. This computation is separate from the Lean proof.

@@ -1,3 +1,5 @@
+import Ordered
+import TwoLargest
 import Reserve
 import Remainder
 import Terminal
@@ -96,3 +98,7 @@ import SupportSize
 #print axioms EP273.Distortion.gapReserve
 #check EP273.Distortion.holdBackZ
 #check EP273.Distortion.gapReserve
+#print axioms EP273.Profiles.normalizeAll
+#print axioms EP273.Distortion.projectionGroup
+#check EP273.Profiles.normalizeAll
+#check EP273.Distortion.projectionGroup

@@ -16,6 +16,8 @@ For a finite family of **distinct** moduli $M=p-1$ with $p\ge5$ prime, can one r
 
 [Profiles.lean](Profiles.lean) proves the reduction starting with signed integer residues. It partitions the 24 patterns into five outside the tracked group, two previously excluded numerically and seventeen pending. The theorem `sufficient` states both outstanding Lean hypotheses explicitly.
 
+[Ordered.lean](Ordered.lean) also proves the simultaneous normalization used by the numerical search. Translate by one if the class modulo 4 is odd, then perform the same exchange for each pair $(m,2m)$ with $m=6,18,30$ as needed. Each operation preserves every previously covered point and changes only its pair of labels. These normalizations preserve existence of a cover. A representative need not retain the original parity pattern.
+
 ## The 7-smooth obstruction
 
 **Theorem 1.** The 7-smooth classes miss more than $1/50$ of the integers. Hence every covering satisfies
