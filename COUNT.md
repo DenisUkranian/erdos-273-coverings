@@ -1,5 +1,7 @@
 # A uniform lower bound of 13,093 moduli
 
+[The stronger count of 18,219](SPLIT.md) uses this argument with two rates and a correction for the initial mask.
+
 **Computer-assisted theorem.** In any finite covering of the integers by distinct moduli $p-1$, with $p\ge5$ prime, at least **13,093** moduli have a prime divisor above 7. This applies to the original family, with no normalization of its parities. No size or exponent bound is assumed.
 
 Write $N$ for the number of these moduli. We prove that the total mass lost after the smooth stage is at most

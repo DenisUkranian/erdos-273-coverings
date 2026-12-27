@@ -1,5 +1,7 @@
 # A finite necessary test for all covers
 
+[The stronger count of 18,219](SPLIT.md) uses this argument with two rates and a correction for the initial mask.
+
 Put $Q=2^{52}$ and $R=2^{768}$. Call a modulus **small** here if it is at most $R$ and all its prime factors are at most $Q$.
 
 **Computer-assisted theorem.** In every finite cover by one class per distinct modulus $p-1$, $p\ge5$ prime, both assertions hold.

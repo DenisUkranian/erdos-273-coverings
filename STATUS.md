@@ -32,6 +32,7 @@ The question remains open in this project.
 | [Prime divisors four through nine above 7 at most 700, 1200, 2000, 3000, 5000 and 25000](NINE.md) | Computer-assisted proof, density and finite charges outside Lean |
 | [At least 213 moduli with a factor between 11 and 25000, given the ninth rank](Nine.lean) | Lean implication |
 | [Charging all subsets and removing groups whose marginal cost fits the fee](Fees.lean) | Lean |
+| [At least 18,219 moduli with a prime divisor above 7, even inside the finite cutoffs](SPLIT.md) | Computer-assisted proof. Lean checks the masked coordinate inequality, two-rate pricing for arbitrary subsets, mixing and both final implications from the estimates |
 | [At least 13,093 moduli with a prime divisor above 7](COUNT.md) | Computer-assisted proof. Lean checks the count given the two mass comparisons |
 | [Counts above eight further cutoffs from 11 to 37](COUNT.md#counts-above-larger-cutoffs) | Computer-assisted proof. [Lean](Bands.lean) checks all nine comparisons given the density and loss bounds |
 | [Counts for seven profiles with the smooth lower bound proved](SmoothBands.lean) | Lean implication given only the upper loss estimate for a legal schedule |

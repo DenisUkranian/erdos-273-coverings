@@ -23,13 +23,15 @@ The third row must cover at least **98% of the holes left by all 7-smooth classe
 
 ## A finite necessary test
 
-**Computer-assisted theorem.** Keep only moduli $m\le2^{768}$ whose prime factors are all at most $2^{52}$. In any covering, these classes alone must miss at most $486928/10^{15}$ of the integers. At least **13,093** of the retained moduli must have a prime factor above 7. [Proof and checks](FINITE.md) control both remainders independently of the number and size of all omitted moduli.
+**Computer-assisted theorem.** Keep only moduli $m\le2^{768}$ whose prime factors are all at most $2^{52}$. In any covering, these classes alone must miss at most $486928/10^{15}$ of the integers. At least [**18,219** of the retained moduli](SPLIT.md) must have a prime factor above 7. The [two tail estimates](FINITE.md) are independent of the number and size of the omitted moduli.
 
 It would suffice to show that every placement of the finite list of admissible retained moduli misses more than this fraction. That lower bound is open here.
 
-## At least 13,093 moduli
+## At least 18,219 moduli
 
-**Computer-assisted theorem.** In any cover, at least **13,093 distinct moduli** have a prime divisor greater than 7. If there are $N$ such moduli, capped redistribution loses at most $N/1250000+0.08572573531002$ after the smooth stage. A cover must lose at least $0.0962$. At least 11,057 moduli have a prime factor above 17 and at least 1,915 have one above 37. [Proof and verification](COUNT.md) apply to all profiles and all finite sizes. The density calculation and the numerical upper bound are external to Lean.
+**Computer-assisted theorem.** Let $N$ count moduli with a prime factor above 7 in a finite covering. Under capped redistribution, the smooth mass left initially exceeds the loss allowance before charging $N/1250000$ by at least $1457491508913/10^{14}$. Even the two cutoff errors together cost at most $217103380/10^{15}$. Hence $N$ must be at least **18,219**. [The proof](SPLIT.md) pairs four smooth bounds with their own loss estimates. It applies to all profiles. Lean checks the single-coordinate alignment, the two-rate inequality and the final comparisons. The numerical inputs are external.
+
+The [earlier fee calculation](COUNT.md) gives 13,093 and separately implies at least 11,057 moduli with a prime factor above 17 and at least 1,915 with one above 37.
 
 ## Twelve necessary prime divisors
 

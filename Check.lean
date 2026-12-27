@@ -1,3 +1,4 @@
+import Bill
 import Gap13
 import Turn
 import Singleton
@@ -357,3 +358,19 @@ import SupportSize
 #check EP273.Distortion.forestCredit
 #check EP273.Rotation.sizeLimit
 #check EP273.Rotation.forcedAvoidance
+#print axioms EP273.Distortion.Alignment.splitCost
+#print axioms EP273.Distortion.Alignment.masked
+#print axioms EP273.Distortion.Fees.increment
+#print axioms EP273.Distortion.Fees.twoRates
+#print axioms EP273.Distortion.Fees.common
+#print axioms EP273.Distortion.Fees.divided
+#print axioms EP273.Distortion.Fees.mix
+#print axioms EP273.Distortion.Fees.validFrom
+#print axioms EP273.Finite.surplus
+#print axioms EP273.Finite.gap18219
+#print axioms EP273.Finite.truncated
+#print axioms EP273.Finite.allSizes
+#check EP273.Distortion.Alignment.masked
+#check EP273.Distortion.Fees.divided
+#check EP273.Finite.truncated
+#check EP273.Finite.allSizes
