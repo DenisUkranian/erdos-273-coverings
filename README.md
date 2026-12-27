@@ -4,9 +4,15 @@
 
 For a finite family of **distinct** moduli $M=p-1$ with $p\ge5$ prime, can one residue class per modulus cover all integers? This project gives necessary conditions. The question remains open here. See the [verification status](STATUS.md).
 
-## Three necessary prime divisors
+## Nine necessary prime divisors
 
-**Computer-assisted theorem.** Every cover must use at least three distinct prime divisors above 7. In increasing order the first three satisfy $p_1\le29$, $p_2\le67$ and $p_3\le271$. At least **39 moduli** must have a prime factor between 11 and 271. See [the proof and checks](RANKS.md). This uses a single argument for every parity pattern.
+**Computer-assisted theorem.** Every cover must use at least nine distinct prime divisors above 7. In increasing order they satisfy
+
+$$
+(q_1,\ldots,q_9)\le(29,67,271,700,1200,2000,3000,5000,25000)
+$$
+
+coordinatewise. At least **213 distinct moduli** have a prime factor between 11 and 25,000. See [the first three ranks](RANKS.md) and [the argument for ranks four to nine](NINE.md). Both apply to all profiles without using the profile ledger.
 
 ## How much must the first six primes above 7 contribute?
 

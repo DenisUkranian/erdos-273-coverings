@@ -4,14 +4,14 @@ import Fourteen
 namespace EP273.Support
 open Marriage
 
-def candidates (z : Nat) := (List.range z).filter
-  (fun n => decide (103 < n) && screen n)
+def candidatesFrom (floor z : Nat) := (List.range z).filter
+  (fun n => decide (floor < n) && screen n)
 
-def deficit (z : Nat) := wt (candidates z) (fun q => z-q)
+def deficitFrom (floor z : Nat) := wt (candidatesFrom floor z) (fun q => z-q)
 
-theorem costLower (z : Nat) (ps : List Nat) (nd : ps.Nodup)
-    (ok : ∀ q ∈ ps, prime q ∧ 103 < q) :
-    (z-1)*ps.length ≤ wt ps (fun q => q-1) + deficit z := by
+theorem costFrom (floor z : Nat) (ps : List Nat) (nd : ps.Nodup)
+    (ok : ∀ q ∈ ps, prime q ∧ floor < q) :
+    (z-1)*ps.length ≤ wt ps (fun q => q-1) + deficitFrom floor z := by
   let c := fun q => z-q
   have lhs (s : List Nat) :
       (z-1)*s.length ≤ wt s (fun q => q-1) + wt s c := by
@@ -29,7 +29,7 @@ theorem costLower (z : Nat) (ps : List Nat) (nd : ps.Nodup)
       · simp [wt, t, ih]
       · have h : c q = 0 := by unfold c; omega
         simp [wt, t, ih,h]
-  have b : wt ps c ≤ deficit z := by
+  have b : wt ps c ≤ deficitFrom floor z := by
     rw [eq ps]
     apply wtSub _ _ _ (nd.sublist List.filter_sublist)
     intro q h
@@ -47,6 +47,15 @@ theorem costLower (z : Nat) (ps : List Nat) (nd : ps.Nodup)
       exact (Nat.ne_of_lt (List.mem_range.mp hd)) (p.2 d g (Nat.dvd_of_mod_eq_zero e))
     · exact .inl (by omega)
   exact Nat.le_trans (lhs ps) (Nat.add_le_add_left b _)
+
+
+abbrev candidates := candidatesFrom 103
+abbrev deficit := deficitFrom 103
+
+theorem costLower (z : Nat) (ps : List Nat) (nd : ps.Nodup)
+    (ok : ∀ q ∈ ps, prime q ∧ 103 < q) :
+    (z-1)*ps.length ≤ wt ps (fun q => q-1) + deficit z :=
+  costFrom 103 z ps nd ok
 
 def CountHypothesis (a : Nat → Int) (l : List Nat) (k : Nat) : Prop :=
   ∀ s : List Nat, s ⊆ l → s.Nodup → covers (reduced a) s → essential (reduced a) s →

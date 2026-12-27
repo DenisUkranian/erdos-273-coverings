@@ -16,6 +16,9 @@ The question remains open in this project.
 | Upper charge using the two largest live cells of a common projection | Lean |
 | [First three prime divisors above 7 at most 29, 67 and 271 respectively](RANKS.md) | Computer-assisted proof, finite loss calculations outside Lean |
 | At least 39 moduli with a factor in this range, given those prime ranks | Lean implication |
+| [Alignment of weighted hits under conditional mass bounds, including products](Alignment.lean) | Lean |
+| [Prime divisors four through nine above 7 at most 700, 1200, 2000, 3000, 5000 and 25000](NINE.md) | Computer-assisted proof, density and finite charges outside Lean |
+| [At least 213 moduli with a factor between 11 and 25000, given the ninth rank](Nine.lean) | Lean implication |
 | 871 holes at the optimum on the admissible divisors of 5040 | Exhaustive Python calculation |
 | The 7-smooth part misses at least $12/125$ for **all** placements | Python and C++ enumeration |
 | Sixteen distinct largest prime factors above 103 are necessary | Conditional numerical argument, outside Lean |

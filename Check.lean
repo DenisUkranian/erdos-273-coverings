@@ -1,3 +1,4 @@
+import Nine
 import PrimePowers
 import ProfileBudget
 import PrivatePoints
@@ -134,3 +135,9 @@ import SupportSize
 #print axioms EP273.Marriage.Digits.layers
 #check EP273.Marriage.Digits.localBound
 #check EP273.Marriage.Digits.layers
+#print axioms EP273.Distortion.Alignment.align
+#print axioms EP273.Distortion.Alignment.compress
+#print axioms EP273.Support.fromNine
+#check EP273.Distortion.Alignment.compress
+#check EP273.Support.fromNine
+#print EP273.Support.rankNine
