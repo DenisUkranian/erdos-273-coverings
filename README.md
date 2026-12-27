@@ -22,6 +22,14 @@ The classes with a prime divisor in $\{11,13,17,19,23,29\}$ must contribute a we
 
 [Ordered.lean](Ordered.lean) also proves the simultaneous normalization used by the numerical search. Translate by one if the class modulo 4 is odd, then perform the same exchange for each pair $(m,2m)$ with $m=6,18,30$ as needed. Each operation preserves every previously covered point and changes only its pair of labels. These normalizations preserve existence of a cover. A representative need not retain the original parity pattern.
 
+## A test for every search prefix
+
+**Lemma.** In any finite 7-smooth part, freeze an arbitrary subset of the residues. The other residues can be chosen so that each movable class has a point belonging to no other class of this part. This can be done while retaining every previously covered integer and leaving all other moduli unchanged.
+
+**Proof.** Maximize the union on a common period among choices retaining the original union. A hole exists by Theorem 1. If a movable class has no private point, moving it to that hole strictly enlarges the union. This contradicts maximality. Each private point still works in every subfamily containing its class.
+
+[PrivatePoints.lean](PrivatePoints.lean) proves this for arbitrary finite sets of distinct admissible 7-smooth moduli. In particular, one can freeze the ten classes of a row and prune a branch as soon as any later class has lost all its private points. This is a reduction of the existence question. It does not require every placement to have private points.
+
 ## The 7-smooth obstruction
 
 **Theorem 1.** The 7-smooth classes miss more than $1/50$ of the integers. Hence every covering satisfies

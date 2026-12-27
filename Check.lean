@@ -1,3 +1,4 @@
+import PrivatePoints
 import Ranks
 import Ordered
 import TwoLargest
@@ -108,3 +109,6 @@ import SupportSize
 #print axioms EP273.Support.fromBoth
 #check EP273.Support.fromRanks
 #check EP273.Support.fromBoth
+#print axioms EP273.allPrivate
+#print axioms EP273.privateReduction
+#check EP273.privateReduction
