@@ -1,3 +1,6 @@
+import Gap13
+import Turn
+import Singleton
 import TwoPrimes
 import Cover20
 import Pair107
@@ -333,3 +336,24 @@ import SupportSize
 #check EP273.Rotation.density
 #check EP273.Rotation.twoPrimes
 #check EP273.Rotation.twentyThree
+#print axioms EP273.Ledger.advanceBounds
+#print axioms EP273.Ledger.turnBounds
+#print axioms EP273.Ledger.ifTransfer
+#print axioms EP273.Rotation.oneClass
+#print axioms EP273.Rotation.lastGap
+#print axioms EP273.Rotation.singletonLimit
+#check EP273.Rotation.singletonLimit
+#print axioms EP273.Distortion.factorPeriod
+#print axioms EP273.Distortion.liftPhase
+#print axioms EP273.Distortion.liftCount
+#print axioms EP273.Distortion.pairLift
+#print axioms EP273.Distortion.orderedUnion
+#print axioms EP273.Distortion.forestCredit
+#print axioms EP273.Ledger.refinedBounds
+#print axioms EP273.Rotation.sizeLimit
+#print axioms EP273.Rotation.exclusion
+#print axioms EP273.Rotation.forcedAvoidance
+#check EP273.Distortion.pairLift
+#check EP273.Distortion.forestCredit
+#check EP273.Rotation.sizeLimit
+#check EP273.Rotation.forcedAvoidance
