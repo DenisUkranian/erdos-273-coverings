@@ -27,15 +27,15 @@ It would suffice to show that every placement of the finite list of admissible r
 
 **Computer-assisted theorem.** In any cover, at least **13,093 distinct moduli** have a prime divisor greater than 7. If there are $N$ such moduli, capped redistribution loses at most $N/1250000+0.08572573531002$ after the smooth stage. A cover must lose at least $0.0962$. At least 11,057 moduli have a prime factor above 17 and at least 1,915 have one above 37. [Proof and verification](COUNT.md) apply to all profiles and all finite sizes. The density calculation and the numerical upper bound are external to Lean.
 
-## Ten necessary prime divisors
+## Twelve necessary prime divisors
 
-**Computer-assisted theorem.** Every cover must use at least ten distinct prime divisors above 7. In increasing order they satisfy
+**Computer-assisted theorem.** Every cover must use at least twelve distinct prime divisors above 7. In increasing order they satisfy
 
 $$
-(q_1,\ldots,q_{10})\le(17,31,53,103,167,271,419,719,3600,3600)
+(q_1,\ldots,q_{12})\le(17,31,53,103,167,271,419,719,2500,2500,2500,14000)
 $$
 
-coordinatewise. Thus at least **57 distinct moduli** have a prime divisor between 11 and 103, and at least **255** have one between 11 and 3,600. The [first eight bounds](WINDOWS.md) and [tenth-prime proof](TEN.md) apply to every profile. The latter combines an adaptive search with a sifted third moment. Neither argument uses the profile ledger.
+coordinatewise. At least **57 distinct moduli** have a prime divisor between 11 and 103, **301** have one between 11 and 2,500 and **353** have one between 11 and 14,000. The [first eight bounds](WINDOWS.md) and [last two rank estimates](TWELVE.md) apply to all profiles. The latter use a sieve for unspecified prime factors and a sifted third moment. These bounds are independent of the historical profile ledger.
 
 ## A factor 11, 13 or 17 is necessary
 

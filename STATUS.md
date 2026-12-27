@@ -16,6 +16,7 @@ The question remains open in this project.
 | Unbounded final comparison for prime steps above 20 million under the stated charge and growth inequalities | Lean |
 | Absorbing the remaining mass by a designated list of moduli | Lean |
 | [At least one modulus has a factor 11, 13 or 17](FIRST.md) | Computer-assisted proof. Lean verifies the finite averaging lemma and the reserve implication |
+| [Eleven prime divisors through 2,500 and twelve through 14,000](TWELVE.md) | Computer-assisted proof. Lean verifies both partitions, conditional comparisons and incidence consequences. Per-leaf prices and the tail estimates are external |
 | [Ten prime divisors between 11 and 3600, forcing at least 255 moduli in their union](TEN.md) | Computer-assisted proof. Lean checks cubic averaging, the loss comparison given the numerical bounds, and the incidence implication |
 | [Earlier result with nine prime divisors above 7, bounded by 17, 31, 53, 103, 167, 271, 419, 719 and 4397](WINDOWS.md) | Computer-assisted proof, finite comparisons outside Lean |
 | [At least 213 moduli with a prime factor between 11 and 4397, given the ninth rank](Nine.lean) | Lean implication |

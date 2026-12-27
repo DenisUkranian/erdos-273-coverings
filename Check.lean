@@ -1,3 +1,4 @@
+import Twelve
 import Sift
 import Ten
 import Cover22
@@ -262,3 +263,19 @@ import SupportSize
 #check EP273.Sift.wheel
 #print axioms EP273.Sift.clipped
 #check EP273.Sift.clipped
+#print axioms EP273.RankTree.hit
+#check EP273.RankTree.hit
+#print axioms EP273.RankTree.exclude
+#check EP273.RankTree.exclude
+#print axioms EP273.RankTree.partition10
+#check EP273.RankTree.partition10
+#print axioms EP273.RankTree.partition11
+#check EP273.RankTree.partition11
+#print axioms EP273.RankTree.gap11
+#check EP273.RankTree.gap11
+#print axioms EP273.RankTree.gap12
+#check EP273.RankTree.gap12
+#print axioms EP273.Support.fromRank11
+#check EP273.Support.fromRank11
+#print axioms EP273.Support.fromRank12
+#check EP273.Support.fromRank12
