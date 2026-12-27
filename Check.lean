@@ -1,6 +1,6 @@
 import Terminal
 import Charges
-import Moment
+import Cylinder
 import Profiles
 import Integers
 import Reduction
@@ -68,3 +68,8 @@ import SupportSize
 #check EP273.Support.moduliFromTransfer
 #print axioms EP273.Support.terminalCeiling
 #check EP273.Support.terminalCeiling
+#print axioms EP273.Distortion.projectedMoment
+#print axioms EP273.Distortion.cylinderLocal
+#print axioms EP273.Distortion.cylinder
+#check EP273.Distortion.projectedMoment
+#check EP273.Distortion.cylinder

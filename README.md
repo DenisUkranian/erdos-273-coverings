@@ -58,7 +58,7 @@ For each represented prime choose a residue avoiding the at most $q-1$ matched r
 
 ## Losses on the remaining classes
 
-[The distortion argument](DISTORTION.md) gives an exact mass identity and a quadratic bound for an arbitrary finite sequence of period refinements. Both are proved in Lean. The estimate still needs a sufficiently strong global bound on the sum of the losses.
+[The distortion argument](DISTORTION.md) proves an exact mass identity, a quadratic loss estimate and a bound on the mass of any residue class. Only steps that enlarge the visible modulus contribute distortion factors. All three results hold for arbitrary finite sequences of period refinements. The estimate still needs a sufficiently strong global bound on the sum of the losses.
 
 ## Verification
 
