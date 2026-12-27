@@ -4,9 +4,9 @@
 
 For a finite family of **distinct** moduli $M=p-1$ with $p\ge5$ prime, can one residue class per modulus cover all integers? This project gives necessary conditions. The question remains open here. See the [verification status](STATUS.md).
 
-## At least 12,843 moduli
+## At least 13,093 moduli
 
-**Computer-assisted theorem.** In any cover, at least **12,843 distinct moduli** have a prime divisor greater than 7. If there are $N$ such moduli, capped redistribution loses at most $N/1250000+0.08572573531002$ after the smooth stage. A cover must lose at least $0.096$. [Proof and verification](COUNT.md) apply to all profiles and all finite sizes. The density calculation and the numerical upper bound are external to Lean.
+**Computer-assisted theorem.** In any cover, at least **13,093 distinct moduli** have a prime divisor greater than 7. If there are $N$ such moduli, capped redistribution loses at most $N/1250000+0.08572573531002$ after the smooth stage. A cover must lose at least $0.0962$. At least 11,057 moduli have a prime factor above 17 and at least 1,915 have one above 37. [Proof and verification](COUNT.md) apply to all profiles and all finite sizes. The density calculation and the numerical upper bound are external to Lean.
 
 ## Nine necessary prime divisors
 
@@ -20,7 +20,7 @@ coordinatewise. Thus at least **57 distinct moduli** have a prime divisor betwee
 
 ## A factor 11, 13 or 17 is necessary
 
-All other classes after the smooth stage can lose at most $0.087943294453860$ of the original mass. Thus the classes whose moduli have a factor 11, 13 or 17 must absorb at least $0.008056705546140$. [The argument](FIRST.md) averages over divisors, then bounds the entire remainder beyond 20 million. [A second calculation](GAP.md) gives an earlier comparison for factors through 29.
+All other classes after the smooth stage can lose at most $0.087943294453860$ of the original mass. Thus the classes whose moduli have a factor 11, 13 or 17 must absorb at least $0.008256705546140$ using the improved density. [The argument](FIRST.md) averages over divisors, then bounds the entire remainder beyond 20 million. [A second calculation](GAP.md) gives an earlier comparison for factors through 29.
 
 ## Which profiles suffice?
 
@@ -42,15 +42,15 @@ All other classes after the smooth stage can lose at most $0.087943294453860$ of
 
 ## The 7-smooth obstruction
 
-**Theorem 1, verified in Lean.** The 7-smooth classes miss at least $0.0334745>1/30$ of the integers. The five outer profiles satisfy $U_7\ge12/125$. Profile 111111 satisfies $U_7\ge0.18466$. Thus any covering satisfies
+**Theorem 1, verified in Lean.** The 7-smooth classes miss at least $0.037664976>1/27$ of the integers. For the five outer profiles together with 121111 and 121121 the lower bound is $0.097760214$. For 121111 and 121121 it is $0.098962099$, rising to $0.105708130$ for 121111 and $0.18466$ for 111111. Thus any covering satisfies
 
 $$
-\sum_{M:\ P^+(M)>7}\frac1M>\frac1{30},
+\sum_{M:\ P^+(M)>7}\frac1M>\frac1{27},
 $$
 
 where $P^+$ denotes the largest prime factor.
 
-**Proof.** Pad the smooth family with any missing members of $H=\{4,6,10,12,16,18,30,42\}$ and $28,40,70,112$. If 12 or 16 has its class inside 4, increase its residue by two. This retains all covered points and all parities.
+**Proof.** Pad the smooth family with any missing members of $H=\{4,6,10,12,16,18,30,42\}$ and the twelve extra moduli used below. If 12 or 16 has its class inside 4, increase its residue by two. This retains all covered points and all parities.
 
 Write $x=r+6t$ modulo 5040. One row is lost to 6. On each other row let $a,b,c$ indicate parity agreement with the classes for $4,10,16$, and $i,j,k,l$ agreement modulo 6 with those for $12,18,30,42$. The independent coordinates of $t$ modulo $8,3,5,7$ give at least
 
@@ -62,14 +62,21 @@ survivors of $H$ on this row. Let $A,B,C,D,E$ indicate parity agreement of $4,10
 
 Subtract the full costs of all remaining moduli, with the following [savings](FourSavings.lean) against $H$ when $A=0$. The class for 70 meets 4 or 6 in at least 24 points. If $D=0$, every class for $28,40,112$ meets one of $4,6,12$, saving at least $60,42,15$ points respectively. If $D=1$ and $C=0$, the class for 28 meets one of $4,6,16$ in at least 45 points. In this last case, if $B=0$ as well, 112 meets 6 or 10 in at least 9 points. All counts follow from the least common multiples. These savings are applied to distinct costs.
 
-Adding the savings to $F$ gives at least 1638 in all 32 cases, at least 1962 in the five outer profiles and at least 2400 for 111111. The sum of reciprocals of all even 7-smooth numbers is $35/16$. The [600 exclusions](Table.lean) belong to $H$, are below 4 or have a divisor witnessing compositeness of $M+1$. Their $\lfloor10^7/M\rfloor$ sum to 18,959,745. Hence
+For [eight more moduli](ExtraSavings.lean) use the full period $R=5040\cdot10^7$ and its multiples. If $A=0$, at least a third of the class for 250 lies in 6 or 4. On the side of 6 the intersection has relative size $1/3$. On the other side the relative size is $1/2$.
+
+* If also $D=0$, the same third is guaranteed for each of $100,256,280,400,448,640,700$. Each is divisible by 4 and coprime to 3. On the side of 4 its class either lies in 4 or meets 12 in one third, since the residues of 4 and 12 are distinct modulo 4.
+* If $D=1$ and $C=0$, use a quarter for 100 and 700. Both have greatest common divisor 4 with 16. The same argument uses 16 in place of 12.
+
+The eight extra savings in units of $1/R$ are therefore 0 when $A=1$, then 490575000, 211200000 or 67200000 in the respective cases when $A=0$. Let $J$ be $F$ plus the first four savings, scaled by $10^7$, plus these extra savings. [Checking all 32 choices](ExtraSavings.lean) gives $J\ge16591200000$. The seven specified profiles give at least 19620000000, the pair gives at least 19680575000 and 121111 gives at least 20020575000.
+
+The sum of reciprocals of all even 7-smooth numbers is $35/16$. The [600 exclusions](Table.lean) belong to $H$, are below 4 or have a divisor witnessing compositeness of $M+1$. Their $\lfloor10^7/M\rfloor$ sum to 18,959,745. Thus
 
 $$
-U_7\ge\frac{1638}{5040}-\frac{35}{16}+\frac{18959745}{10^7}
-=\frac{334745}{10^7}>\frac1{30}.
+U_7\ge\frac{J}{R}-\frac{35}{16}+\frac{18959745}{10^7}
+\ge\frac{37664976}{10^9}>\frac1{27}.
 $$
 
-Use 1962 or 2400 in the same expression for the other conclusions. Each additional class covers at most $1/M$ of the integers. [ProfileDensity.lean](ProfileDensity.lean) proves these bounds, including the reciprocal inequality for signed integer covers. [ProfileBudget.lean](ProfileBudget.lean) applies them to the full loss comparison.
+Each additional class covers at most $1/M$ of the integers. [SmoothBands.lean](SmoothBands.lean) proves the reciprocal inequality for signed integer covers and applies the improved bound to the full loss comparison. The stronger special case 111111 follows already from [the first four savings](ProfileDensity.lean).
 
 ## A simultaneous bound for prime powers
 
@@ -101,7 +108,7 @@ Run `bash check.sh` with Lean 4.19.0 and its standard library. [The density boun
 
 [An exhaustive Python proof](SMOOTH.md) gives the exact minimum of 871 missed residues for all 25 admissible divisors of 5040 and the stronger bound $U_7>5/64$. It has no dependency on the profile or large-prime estimates. Run `python3 smooth.py` separately.
 
-[A stronger search](DENSITY.md) proves $U_7\ge12/125$ using two finite trees and the same infinite tail estimate. Run `python3 density.py` with GNU C++17 installed. Neither search is used as a Lean axiom.
+[A stronger search](DENSITY.md) proves $U_7\ge481/5000$ using 13,700 finite trees and the same infinite tail estimate. Run `python3 density.py` with GNU C++17 installed. Neither search is used as a Lean axiom.
 
 ## Conditional work
 

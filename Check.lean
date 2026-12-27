@@ -1,3 +1,4 @@
+import SmoothBands
 import Bands
 import DivisorAverage
 import Fees
@@ -167,3 +168,13 @@ import SupportSize
 #check EP273.Distortion.Bands.necessary
 #print EP273.Distortion.Bands.suffixCount
 #print EP273.Distortion.Bands.rows
+
+#print axioms EP273.RowProof.stronger
+#check EP273.RowProof.stronger
+#print axioms EP273.Distortion.strongerBudget
+#check EP273.Distortion.strongerBudget
+#print axioms EP273.Distortion.Bands.seven
+#check EP273.Distortion.Bands.seven
+#print EP273.Distortion.Bands.increment
+#print axioms EP273.RowProof.strongerReciprocal
+#check EP273.RowProof.strongerReciprocal

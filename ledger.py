@@ -38,7 +38,8 @@ def main():
     vertices = current = 0
     costs = {'tree762':160762, 'tree693':160693, 'tree418':160418, 'tree332':160332,
              'additional.results':160332, 'required/wins':160747,
-             'ordinary332':160332, 'roots.results':160332, 'proof240.results':160240}
+             'ordinary332':160332, 'roots.results':160332, 'proof240.results':160240,
+             'three/wins':160740, 'million/wins':160740}
     parts = read('branches.tsv')
     assert len(parts) == len({(r['id'], r['residues']) for r in parts}) == 20
     assert Counter(r['id'] for r in parts) == {'6778':2, '7314':9, '7316':9}
@@ -109,11 +110,11 @@ def main():
         p = row['profile']
         a, b, c, d, e, f, g = [sum(t.values()) if p=='all' else t[p] for t in (old,first,second,latest,private,fresh,pending)]
         assert list(map(int,list(row.values())[1:])) == [a+b+c+d+e+f+g, f+g, f, a+b+c+d+e+f, g]
-    assert [sum(t.values()) for t in (old, first, second, latest, private, fresh, pending)] == [760, 33, 72, 93, 1, 180, 3160]
-    assert [new_counts[k] for k in costs] == [20, 10, 31, 28, 21, 1, 42, 16, 8]
-    assert [new_vertices[k] for k in costs] == [189483, 90882, 466559, 390092, 78588, 45869, 506658, 132189, 67894]
-    assert vertices == 4968192 and current == 924656
-    print('All 4299 masks matched. 1139 reported exclusions, 3160 open rows in 17 profiles.')
+    assert [sum(t.values()) for t in (old, first, second, latest, private, fresh, pending)] == [760, 33, 72, 93, 1, 183, 3157]
+    assert [new_counts[k] for k in costs] == [20, 10, 31, 28, 21, 1, 42, 16, 8, 2, 1]
+    assert [new_vertices[k] for k in costs] == [189483, 90882, 466559, 390092, 78588, 45869, 506658, 132189, 67894, 46762, 31644]
+    assert vertices == 5046598 and current == 924656
+    print('All 4299 masks matched. 1142 reported exclusions, 3157 open rows in 17 profiles.')
 
 
 if __name__ == '__main__':

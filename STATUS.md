@@ -4,8 +4,8 @@ The question remains open in this project.
 
 | Claim | Verification |
 |---|---|
-| [The 7-smooth part misses at least 0.0334745, greater than $1/30$](ProfileDensity.lean) | Lean |
-| At least $12/125$ is missed for each of the five outer profiles, and at least 0.18466 for 111111 | Lean |
+| [The 7-smooth part misses at least 0.037664976, greater than $1/27$](ExtraSavings.lean) | Lean |
+| At least 0.097760214 is missed for the five outer profiles and the pair. At least 0.098962099 for 121121, 0.105708130 for 121111 and 0.18466 for 111111 | Lean |
 | Translation and all three pair exchanges give one of 24 full parity profiles | Lean |
 | Exact loss identity, cylinder bound and residue-independent upper bound on total loss | Lean |
 | A private point in every subfamily containing a movable smooth class, after one simultaneous choice | Lean |
@@ -23,10 +23,11 @@ The question remains open in this project.
 | [Prime divisors four through nine above 7 at most 700, 1200, 2000, 3000, 5000 and 25000](NINE.md) | Computer-assisted proof, density and finite charges outside Lean |
 | [At least 213 moduli with a factor between 11 and 25000, given the ninth rank](Nine.lean) | Lean implication |
 | [Charging all subsets and removing groups whose marginal cost fits the fee](Fees.lean) | Lean |
-| [At least 12,843 moduli with a prime divisor above 7](COUNT.md) | Computer-assisted proof. Lean checks the count given the two mass comparisons |
+| [At least 13,093 moduli with a prime divisor above 7](COUNT.md) | Computer-assisted proof. Lean checks the count given the two mass comparisons |
 | [Counts above eight further cutoffs from 11 to 37](COUNT.md#counts-above-larger-cutoffs) | Computer-assisted proof. [Lean](Bands.lean) checks all nine comparisons given the density and loss bounds |
+| [Counts for seven profiles with the smooth lower bound proved](SmoothBands.lean) | Lean implication given only the upper loss estimate for a legal schedule |
 | 871 holes at the optimum on the admissible divisors of 5040 | Exhaustive Python calculation |
-| The 7-smooth part misses at least $12/125$ for **all** placements | Python and C++ enumeration |
+| [The 7-smooth part misses at least $481/5000$ for **all** placements](DENSITY.md) | Python and C++ enumeration |
 | Sixteen distinct largest prime factors above 103 are necessary | Conditional numerical argument, outside Lean |
 | Sixteen such factors in every irredundant subcover imply at least 2,359 moduli with a prime factor above 103 | Lean implication |
 
@@ -38,7 +39,7 @@ This is a progress record. The historical numerical inputs have not all been der
 
 The 24 profiles consist of five outside the tracked group and 19 in it. A single numerical check at threshold $160993/10^6$ passed for all 1,667 starting masks outside the tracked group, covering profiles 111111, 111112, 111121, 111122 and 112111. This check uses the inherited geometry, loss estimates and the ten-modulus reduction to 13,700 masks. These inputs are outside Lean.
 
-The tracked list began with 4,299 rows. After the 3,892-row checkpoint two batches removed 208 and 96 rows with 58 in common. Further batches removed 85 and 22 rows. The latter includes row 7863 from a separate run. Counting it once gives 3,539 rows. Two further batches removed 16 and 18 rows with only row 4658 in common. The 33 retained trees have 703,879 vertices. Another 72 exclusions with 539,428 vertices left 3,434 rows. A further 93 exclusions include row 5400 in profile 121221. Their whole-row trees have 924,656 vertices. [The whole-row replay for 4499](replay/README.md) adds 589,220 vertices and verifies 22,210 private-point rejections by a separate direct test. The next batch supplied 111 results, one of them an alternative proof for 4499. Keeping the previous tree for 4499 adds 110 exclusions. Row 8401 and 69 further exclusions give **1,139 reported exclusions and 3,160 rows in 17 profiles**. The 396 retained trees since the 3,539-row checkpoint have 4,968,192 vertices. [Profile counts](profiles.tsv) give the exact split. Under the numerical assumptions, profiles 121111 and 121121 have no remaining row. Profile 121221 has 11. A surviving row does not establish that a cover exists.
+The tracked list began with 4,299 rows. After the 3,892-row checkpoint two batches removed 208 and 96 rows with 58 in common. Further batches removed 85 and 22 rows. The latter includes row 7863 from a separate run. Counting it once gives 3,539 rows. Two further batches removed 16 and 18 rows with only row 4658 in common. The 33 retained trees have 703,879 vertices. Another 72 exclusions with 539,428 vertices left 3,434 rows. A further 93 exclusions include row 5400 in profile 121221. Their whole-row trees have 924,656 vertices. [The whole-row replay for 4499](replay/README.md) adds 589,220 vertices and verifies 22,210 private-point rejections by a separate direct test. The next batch supplied 111 results, one of them an alternative proof for 4499. Keeping the previous tree for 4499 adds 110 exclusions. Row 8401 and 69 further exclusions give 3,160 remaining rows. Replaying the unrestricted trees for rows 5675, 5676 and 5677 from the parallel ThreeTests and 940800 searches adds 78,406 vertices and three distinct exclusions in 121222. This gives **1,142 reported exclusions and 3,157 rows in 17 profiles**. The 399 retained trees since the 3,539-row checkpoint have 5,046,598 vertices. [Profile counts](profiles.tsv) give the exact split. Under the numerical assumptions, profiles 121111 and 121121 have no remaining row. Profile 121221 has 11. A surviving row does not establish that a cover exists.
 
 The checkpoint includes the searches labelled 3230, 8401 and 3160. For the three exclusions in 121221, [branches.tsv](branches.tsv) records two representatives for row 6778 and nine each for 7314 and 7316. For these three rows the ledger gives the minimum threshold of the constituent branches and the sum of their vertex counts. Partial searches which do not account for a full row do not count as exclusions.
 

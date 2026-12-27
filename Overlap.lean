@@ -5,13 +5,13 @@ set_option maxHeartbeats 4000000
 def used (a : RS) (h m : Nat) :=
   (alive a h).filter (fun x => decide (x%m = a m%m))
 
-theorem discounted (a : RS) (h m : Nat) (pos : 0<m) (dv : m ∣ 5040)
-    (r period n : Nat) (lt : r < period) (full : period*n=5040)
+theorem discountedFull (a : RS) (h m : Nat) (pos : 0<m) (dv : m ∣ 5040*h)
+    (r period n : Nat) (lt : r < period) (full : period*n=5040*h)
     (hit : ∀ j : Nat, (r+period*j)%m=a m%m)
     (old : ∀ j : Nat, clear a (r+period*j)=false) :
-    (used a h m).length + n*h ≤ fee (5040*h) m := by
+    (used a h m).length + n ≤ fee (5040*h) m := by
   let f := fun j => r+period*j
-  let t := (List.range (n*h)).map f
+  let t := (List.range (n)).map f
   have pp : 0 < period := by omega
   have nt : t.Nodup := by
     apply ndMap _ List.nodup_range
@@ -30,9 +30,9 @@ theorem discounted (a : RS) (h m : Nat) (pos : 0<m) (dv : m ∣ 5040)
     · exact List.mem_range.mp (List.mem_filter.mp (List.mem_filter.mp g).1).1
     · obtain ⟨j,hj,rfl⟩ := List.mem_map.mp g
       have le := Nat.mul_le_mul_left period (List.mem_range.mp hj)
-      rw [Nat.mul_succ,← Nat.mul_assoc,full] at le
+      rw [Nat.mul_succ,full] at le
       unfold f
-      omega) (by simpa using pos) (by simpa using Nat.dvd_trans dv (Nat.dvd_mul_right 5040 h)) (by
+      omega) (by simpa using pos) (by simpa using dv) (by
     intro x hx
     refine ⟨m,by simp,?_⟩
     rcases List.mem_append.mp hx with g|g
@@ -40,6 +40,15 @@ theorem discounted (a : RS) (h m : Nat) (pos : 0<m) (dv : m ∣ 5040)
     · obtain ⟨j,_,rfl⟩ := List.mem_map.mp g
       exact hit j)
   simpa only [t,wt,List.length_append,List.length_map,List.length_range,Nat.add_zero] using z
+
+theorem discounted (a : RS) (h m : Nat) (pos : 0<m) (dv : m ∣ 5040)
+    (r period n : Nat) (lt : r < period) (full : period*n=5040)
+    (hit : ∀ j : Nat, (r+period*j)%m=a m%m)
+    (old : ∀ j : Nat, clear a (r+period*j)=false) :
+    (used a h m).length + n*h ≤ fee (5040*h) m := by
+  apply discountedFull a h m pos (Nat.dvd_trans dv (Nat.dvd_mul_right 5040 h))
+    r period (n*h) lt _ hit old
+  rw [← Nat.mul_assoc, full]
 
 theorem already (a : RS) (x m : Nat) (hm : m ∈ headMods) (e : x%m=a m%m) :
     clear a x=false := by

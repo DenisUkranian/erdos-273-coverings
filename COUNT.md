@@ -1,6 +1,6 @@
-# A uniform lower bound of 12,843 moduli
+# A uniform lower bound of 13,093 moduli
 
-**Computer-assisted theorem.** In any finite covering of the integers by distinct moduli $p-1$, with $p\ge5$ prime, at least **12,843** moduli have a prime divisor above 7. This applies to the original family, with no normalization of its parities. No size or exponent bound is assumed.
+**Computer-assisted theorem.** In any finite covering of the integers by distinct moduli $p-1$, with $p\ge5$ prime, at least **13,093** moduli have a prime divisor above 7. This applies to the original family, with no normalization of its parities. No size or exponent bound is assumed.
 
 Write $N$ for the number of these moduli. We prove that the total mass lost after the smooth stage is at most
 
@@ -8,7 +8,7 @@ $$
 \frac{N}{1250000}+\frac{8572573531002}{10^{14}}.
 $$
 
-A cover must lose at least $12/125$ by the [smooth calculation](DENSITY.md). The two inequalities give $N\ge12843$. This proof uses neither the conditional numerical transfer nor the profile ledger.
+A cover must lose at least $481/5000$ by the [smooth calculation](DENSITY.md). The two inequalities give $N\ge13093$. This proof uses neither the conditional numerical transfer nor the profile ledger.
 
 ## A fee per modulus
 
@@ -88,7 +88,7 @@ bash check.sh
 
 [Count.cpp](Count.cpp) processes all 1,225 primes in $(7,10000]$. The last positive excess is at 151. The sum is 8,572,573,531,002 units. Even after 12,842 fees the total is 9,599,933,531,002 units, strictly below 9,600,000,000,000.
 
-The Lean theorem `Fees.necessary` uses the actual loss identity with the smooth lower bound and the excess upper bound as explicit inputs. The finite computations and the passage from alignment to the numerical excess remain external. For unrestricted $N$ the fee term can grow without bound. This theorem leaves the existence question open.
+With the stronger density, 13,092 fees give only 9,619,933,531,002 units, below 9,620,000,000,000. The Lean theorem `Fees.necessary` for the baseline uses the actual loss identity with the smooth lower bound and the excess upper bound as explicit inputs. The finite computations and the passage from alignment to the numerical excess remain external. For unrestricted $N$ the fee term can grow without bound. This theorem leaves the existence question open.
 
 ## Counts above larger cutoffs
 
@@ -112,7 +112,7 @@ Compute $A_b$ by the [first moment with two deductions](NINE.md#at-most-eight-ea
 | 31 | 85908515847562 | 6842210779280 | 4062 |
 | 37 | 89888041646702 | 4780636556950 | 1665 |
 
-These lower bounds hold simultaneously. The sets are nested, so their sizes cannot be added. Every further four millionths of guaranteed initial density increase every lower bound by five.
+These lower bounds hold simultaneously. The sets are nested, so their sizes cannot be added. Every further four millionths of guaranteed initial density increase every lower bound by five. Hence $U_7\ge0.0962$ adds **250 to every entry** in the last column. For any cover normalized to one of the 13,699 masks certified at $0.097$, the increment over the table is 1,250 instead. Normalization modifies only smooth moduli and preserves the counts $N_b$.
 
 ~~~sh
 g++ -std=c++17 -O3 Nine.cpp -o /tmp/ep273-nine
@@ -121,3 +121,7 @@ g++ -std=c++17 -O3 Nine.cpp -o /tmp/ep273-nine
 ~~~
 
 [Bands.lean](Bands.lean) checks all nine integer comparisons and derives the lower bounds from the initial density and the corresponding loss bounds for a covering. Both numerical premises still require the external arguments above.
+
+## Seven profiles with a formal initial bound
+
+For the five outer profiles, 121111 and 121121, [the Lean density theorem](ExtraSavings.lean) supplies the initial bound without a search. The last column of the table increases by at least 2,200 for each outer profile, by 3,702 for 121121 and by 12,135 for 121111. For example, $N_7$ is at least 16,545 for 121121 and 24,978 for 121111. These apply when the indicated smooth residue pattern is present. [Theorem seven](SmoothBands.lean) checks the implication for integer covers with only the numerical loss bound for the prescribed schedule left as a premise. Large counts still allow arbitrarily many moduli.

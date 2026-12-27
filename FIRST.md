@@ -4,14 +4,14 @@
 
 $$
 \sum_{m\in E}\frac1m\prod_{\substack{p\mid m\\p\ge19\ \mathrm{prime}}} c_p
-\ \ge\ \frac{8056705546140}{10^{15}}.
+\ \ge\ \frac{8256705546140}{10^{15}}.
 $$
 
 In particular $E$ is nonempty. The caps $c_p$ through 47, 100, 5000, 20000 and 20000000, respectively, are $27/20,5/4,4/3,3/2,5/3$. Beyond that take $4/3$. This proof is independent of the profile ledger. It bounds all primes and arbitrary prime powers.
 
 ## Separate a random divisor
 
-Hold back $E$. Begin with the coordinates through 17, removing only the 7-smooth classes. The [density calculation](DENSITY.md) leaves at least $12/125$. Expose primes $q\ge19$ by [capped redistribution and alignment](NINE.md#aligning-the-earlier-coordinates), processing only classes outside $E$. Include any needed empty steps. Missing intermediate primes can be inserted as well.
+Hold back $E$. Begin with the coordinates through 17, removing only the 7-smooth classes. The [density calculation](DENSITY.md) leaves at least $481/5000$. Expose primes $q\ge19$ by [capped redistribution and alignment](NINE.md#aligning-the-earlier-coordinates), processing only classes outside $E$. Include any needed empty steps. Missing intermediate primes can be inserted as well.
 
 After stripping one factor 2, write the aligned integer as $sb$ where $s$ is 7-smooth and $b$ has primes in $[19,q)$. The measure of $s$ is $4/(35s)$ with total $1/2$. Independently, the exponents in $b$ have tails $c_p/p^e$ for $e\ge1$. Write $k=\tau(b)$. For fixed $s,b$, choose a uniform divisor $v$ of $b$ and independently choose $j\ge1$ with probability $(q-1)/q^j$. Let $N(s,t)$ count the divisors $d\mid s$ for which $2dt+1$ is prime. Supersets are allowed.
 
@@ -72,7 +72,7 @@ with the product over primes. It is the product for $\mathbb E k^2$. Use this af
 | All larger primes | 915,678,235,686 |
 | Total | 87,943,294,453,860 |
 
-The surviving mass is at least $12/125-87943294453860/S$. Each held-back class has at most the mass given by its summand in the theorem by the cylinder bound. Summing proves the claim. The Lean theorem `firstReserve` checks the final subtraction against the actual loss and reserve under the two numerical premises. The enumeration and the conversion of these products to a numerical loss bound are external.
+The surviving mass is at least $481/5000-87943294453860/S$. Each held-back class has at most the mass given by its summand in the theorem by the cylinder bound. Summing proves the claim. The Lean theorem `firstReserve` checks the earlier subtraction with $12/125$ against the actual loss and reserve under the two numerical premises. The stronger density increases the difference by $1/5000$. The enumeration and the conversion of these products to a numerical loss bound are external.
 
 ## Verification
 

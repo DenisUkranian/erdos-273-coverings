@@ -25,7 +25,8 @@ theorem protects (a : RS) (x : Nat) (hx : clear (shift a) x = true) (m : Nat)
     rcases q.1 with rfl|rfl <;> omega
   · exact k
 
-def others (l : List Nat) := l.filter fun m => !(headMods.contains m || special.contains m)
+def restOf (v l : List Nat) := l.filter fun m => !(headMods.contains m || v.contains m)
+abbrev others := restOf special
 
 theorem allowed (m : Nat) (hm : m ∈ special) : smooth m ∧ outside m := by
   have test : special.all (fun k => decide (4 ≤ k) &&
@@ -51,21 +52,25 @@ theorem allowed (m : Nat) (hm : m ∈ special) : smooth m ∧ outside m := by
     · exact ⟨3,0,0,1,rfl⟩
   · rcases hm with rfl|rfl|rfl|rfl <;> decide
 
-theorem pad (l : List Nat) (nd : l.Nodup) (ok : ∀ m ∈ l, eligible m ∧ smooth m) :
-    (special ++ others l).Nodup ∧ ∀ m ∈ special ++ others l, smooth m ∧ outside m := by
-  have other (m : Nat) (h : m ∈ others l) : m ∈ l ∧ m ∉ headMods ∧ m ∉ special := by
-    simpa [others] using h
+theorem padFlex (v l : List Nat) (nv : v.Nodup) (av : ∀ m ∈ v, smooth m ∧ outside m) (nd : l.Nodup) (ok : ∀ m ∈ l, eligible m ∧ smooth m) :
+    (v ++ restOf v l).Nodup ∧ ∀ m ∈ v ++ restOf v l, smooth m ∧ outside m := by
+  have other (m : Nat) (h : m ∈ restOf v l) : m ∈ l ∧ m ∉ headMods ∧ m ∉ v := by
+    simpa [restOf] using h
   constructor
   · apply List.pairwise_append.mpr
-    refine ⟨by decide,nd.sublist List.filter_sublist,?_⟩
+    refine ⟨nv,nd.sublist List.filter_sublist,?_⟩
     intro x hx y hy e
     subst y
     exact (other x hy).2.2 hx
   intro m hm
   rcases List.mem_append.mp hm with g|g
-  · exact allowed m g
+  · exact av m g
   obtain ⟨t,u,_⟩ := other m g
   exact ⟨(ok m t).2,(ok m t).1,u⟩
+
+theorem pad (l : List Nat) (nd : l.Nodup) (ok : ∀ m ∈ l, eligible m ∧ smooth m) :
+    (special ++ others l).Nodup ∧ ∀ m ∈ special ++ others l, smooth m ∧ outside m :=
+  padFlex special l (by decide) allowed nd ok
 
 theorem cut (a : RS) (h : Nat) (t v : List Nat) (nd : t.Nodup) (sub : t ⊆ alive a h)
     (cv : ∀ x ∈ t, ∃ m ∈ v, x%m=a m%m) :
@@ -94,23 +99,25 @@ theorem cut (a : RS) (h : Nat) (t v : List Nat) (nd : t.Nodup) (sub : t ⊆ aliv
     rw [wt]
     omega
 
-theorem chargeAll (l : List Nat) (a : RS) (h : Nat)
+theorem chargeFlex (w l : List Nat) (a : RS) (h : Nat)
+    (cost : Nat) (stable : ∀ m ∈ w, shift a m = a m)
+    (pay : cost + wt w (fun m => (used (shift a) h m).length) ≤ wt w (fee (5040*h)))
     (pos : ∀ m ∈ l, 0<m) (div : ∀ m ∈ l, m ∣ 5040*h) :
-    (award (price a)+credit a)*h ≤ missed a l (5040*h) +
-      wt (special ++ others l) (fee (5040*h)) := by
+    award (price a)*h + cost ≤ missed a l (5040*h) +
+      wt (w ++ restOf w l) (fee (5040*h)) := by
   let b := shift a
   let v := alive b h
-  let q := fun x => special.any (fun m => decide (x%m=b m%m))
-  let f := fun x => (others l).any (fun m => decide (x%m=a m%m))
+  let q := fun x => w.any (fun m => decide (x%m=b m%m))
+  let f := fun x => (restOf w l).any (fun m => decide (x%m=a m%m))
   have nd : v.Nodup := List.nodup_range.sublist List.filter_sublist
-  have r := cut b h (v.filter q) special (nd.sublist List.filter_sublist)
+  have r := cut b h (v.filter q) w (nd.sublist List.filter_sublist)
     (fun _ e => (List.mem_filter.mp e).1) (by
       intro x hx
       obtain ⟨m,hm,g⟩ := List.any_eq_true.mp (List.mem_filter.mp hx).2
       exact ⟨m,hm,of_decide_eq_true g⟩)
   let t := free v q
   have nt : t.Nodup := nd.sublist List.filter_sublist
-  have u : (t.filter f).length ≤ wt (others l) (fee (5040*h)) := by
+  have u : (t.filter f).length ≤ wt (restOf w l) (fee (5040*h)) := by
     apply unionFee a _ _ _ (nt.sublist List.filter_sublist)
     · intro x hx
       exact List.mem_range.mp (List.mem_filter.mp (List.mem_filter.mp (List.mem_filter.mp hx).1).1).1
@@ -129,28 +136,37 @@ theorem chargeAll (l : List Nat) (a : RS) (h : Nat)
     intro m hm
     by_cases g : m ∈ headMods
     · exact decide_eq_true (protects a x k m g)
-    by_cases j : m ∈ special
+    by_cases j : m ∈ w
     · have nn : q x = false := by simpa using nq
       have e := List.any_eq_false.mp nn m j
-      have same : b m = a m := by
-        simp only [special,List.mem_cons,List.not_mem_nil,or_false] at j
-        rcases j with rfl|rfl|rfl|rfl <;> simp [b,shift]
+      have same : b m = a m := stable m j
       simpa [same] using e
     have nn : f x = false := by simpa using nf
-    have o : m ∈ others l := by simp [others,g,j,hm]
+    have o : m ∈ restOf w l := by simp [restOf,g,j,hm]
     simpa using List.any_eq_false.mp nn m o
-  have w := four b h (by simp [b,shift]; split <;> omega) (by simp [b,shift]; split <;> omega)
   have z := periodCount b h
   have d := del v q
   have d' := del t f
   change v.length ≤ t.length + _ at d
   change _ ≤ v.length at z
   have i : price b = price a := (keeps a).1
-  have j : credit b = credit a := (keeps a).2
   rw [i] at z
-  rw [j] at w
-  rw [wtApp,Nat.add_mul]
+  rw [wtApp]
+  change cost + wt w (fun m => (used b h m).length) ≤ _ at pay
   omega
+
+theorem chargeAll (l : List Nat) (a : RS) (h : Nat)
+    (pos : ∀ m ∈ l, 0<m) (div : ∀ m ∈ l, m ∣ 5040*h) :
+    (award (price a)+credit a)*h ≤ missed a l (5040*h) +
+      wt (special ++ others l) (fee (5040*h)) := by
+  rw [Nat.add_mul]
+  apply chargeFlex special l a h _ _ _ pos div
+  · intro m j
+    simp only [special,List.mem_cons,List.not_mem_nil,or_false] at j
+    rcases j with rfl|rfl|rfl|rfl <;> simp [shift]
+  · rw [← (keeps a).2]
+    exact four (shift a) h (by simp [shift]; split <;> omega)
+      (by simp [shift]; split <;> omega)
 
 /-- Per-profile lower bound. The units on the right side are parts in ten million. -/
 theorem density (l : List Nat) (a : RS) (nd : l.Nodup)
