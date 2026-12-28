@@ -2,13 +2,17 @@
 
 [Problem statement](https://www.erdosproblems.com/273) · [Analytical Lean proof](ANALYTIC.md) · [Verification](VERIFICATION.md) · [Research certificates](research/) · [Status register](STATUS.md)
 
-**Status: open.** This repository develops necessary conditions and formal obstructions for finite covering systems. It does not claim a solution to the unrestricted problem.
+**The unrestricted question remains open.** This repository proves necessary conditions for a finite covering system and gives obstructions for restricted families.
 
 Can finitely many residue classes cover all integers when their moduli are **pairwise distinct** and of the form $m=p-1$, with $p\ge5$ prime?
 
+The local Lean model uses a finite list of distinct moduli (`l.Nodup`), [`eligible m`](Tail.lean#L6-L7) for $m\ge 4$ with $m+1$ prime, and [`coversZ`](Integers.lean#L4-L5) for all integer targets and residues. [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/017f9f77ee753c7a00de0171c9f73a19832b4e89/FormalConjectures/ErdosProblems/273.lean#L28-L43) formulates the question using `StrictCoveringSystem ℤ`. The results below use the local model and concern the $p\ge5$ question.
+
+Here $P^+(m)$ denotes the largest prime factor of $m$.
+
 ## Main analytical direction
 
-The new Lean development treats arbitrary finite products of CRT coordinates, including dense mixed constraints. For two axes of sizes $q,r$, let $x$ count blocked rows, $y$ common blocked columns and $Z$ the total additional mixed hits. The following joint budget certifies loss-free capped redistribution:
+The Lean development treats arbitrary finite products of nonempty CRT coordinates. Each forbidden box must constrain at least one coordinate. For two axes of sizes $q,r$, let $x$ count blocked rows, $y$ common blocked columns and $Z$ the total additional mixed hits. The following bound suffices to redistribute the full mass under the density cap.
 
 $$
 \boxed{3rx+3qy+9Z\le qr.}
@@ -18,19 +22,19 @@ $$
 
 At least two-thirds of each successive coordinate can be retained, with conditional density cap $3/2$. [DenseBlock.lean](DenseBlock.lean), [DensePotential.lean](DensePotential.lean) and [FiniteProducts.lean](FiniteProducts.lean) generalize this principle to arbitrarily many interacting coordinates. There is no exhaustive search in the new proofs.
 
-The key remaining obligation is to prove a sufficient global comparison for **all** eligible mixed configurations; the criterion above is not automatically satisfied by every family.
+The key remaining obligation is to prove a sufficient global comparison for **all** eligible mixed configurations. Applying the criterion requires verifying its budget for the blocks in question.
 
 ## Results and proof status
 
 | Result | Verification |
 |---|---|
-| Every covering requires at least **31** moduli with a prime factor above 7 | [Lean theorem](ThirtyOne.lean) · [Proof](RECTANGLE.md) |
-| With just one extra prime beyond 7, uncovered density is greater than $1/1000$ | [Lean proof](TwoPrimes.lean) · [Argument](ROTATION.md) |
-| The entire 7-smooth part misses more than $1/20$ | [Lean theorem](Smooth20.lean) · [Signed version](Cover20.lean) |
-| Conditional cap tree for arbitrary finite products | [Lean theorem](FiniteProducts.lean) · [Analytical proof](ANALYTIC.md) |
-| With two extra primes beyond 7, uncovered density exceeds $1/8000$ | [Computer-assisted](TWOAXES.md) |
-| Every covering requires at least **18,219** rough moduli within the earlier finite cutoffs | [Computer-assisted](SPLIT.md) |
-| Dense mixed interaction graph: cycles, at least three vertices in a vertex cover, and localized mixed-prime obstructions | [Computer-assisted](research/mixed-graph/README.md) |
+| Every covering requires at least **31** moduli with a prime factor above 7 | Lean · [`Rotation.thirtyOne`](ThirtyOne.lean#L28-L30) · [Proof](RECTANGLE.md) |
+| With at most one distinct prime above 7 across the entire family, uncovered density exceeds $1/1000$ | Lean · [`Rotation.uniform`](OneExtra.lean#L48-L50) · [Signed consequence](TwoPrimes.lean#L105-L108) · [Argument](ROTATION.md) |
+| The 7-smooth part misses more than $1/20$ | Lean · [`RowProof.density20`](Smooth20.lean#L101-L104) · [Reciprocal mass for signed covers](Cover20.lean#L9-L13) |
+| Conditional cap tree for finite products under the stated budget | Lean · [`FiniteProducts.capTree`](FiniteProducts.lean#L255-L259) · [Analytical proof](ANALYTIC.md#arbitrary-finite-dimension) |
+| With at most two distinct primes above 7 across the entire family, uncovered density exceeds $1/8000$ | [Computer-assisted](TWOAXES.md) |
+| Every covering requires at least **18,219** moduli with a prime factor above 7 within $m\le2^{768}$ and $P^+(m)\le2^{52}$ | [Computer-assisted](SPLIT.md) |
+| The graph joining primes above 7 that divide a common modulus contains a cycle and has minimum vertex cover size at least three | [Computer-assisted](research/mixed-graph/README.md) |
 
 The [complete verification register](STATUS.md) separates formal theorems, conditional comparisons and numerical inputs.
 
@@ -42,9 +46,9 @@ $$
 m\le 2^{384},\qquad P^+(m)\le 2^{29}.
 $$
 
-For every hypothetical covering, the retained classes alone must miss at most $1.88108\times10^{-10}$ of the integers, subject to the inherited redistribution estimates. Proving a larger universal uncovered density for every placement in this finite pool would settle the question negatively. This remains open. [Proof and exact arithmetic](research/screened-cubic/README.md).
+For every hypothetical covering, the retained classes alone must miss at most $1.88108\times10^{-10}$ of the integers, subject to the inherited redistribution and fee estimates. The corresponding count at these tighter cutoffs is **at least 13,093** moduli with a prime factor above 7. Proving a larger universal uncovered density for every placement in this finite pool would settle the question negatively. This remains open. [Proof and exact arithmetic](research/screened-cubic/README.md).
 
-For the restricted family with at most one distinct rough prime per modulus, an independent calculation gives a lower density above $2.60869565\times10^{-10}$ at the same prime cutoff. [Scope and proof](research/single-axis/README.md).
+If each modulus has at most one distinct prime factor above 7, a separate calculation gives an uncovered density above $2.60869565\times10^{-10}$ at the same prime cutoff. Here the prime may vary with the modulus. [Scope and proof](research/single-axis/README.md).
 
 ## Reproduce the formal development
 
@@ -55,7 +59,7 @@ bash check.sh        # full Lean development and axiom audit
 bash check-dense.sh  # new analytical modules only
 ```
 
-[Verification instructions](VERIFICATION.md) · [New axiom audit](verification/dense-axioms-20261227.log). The optional [numerical supplements](research/README.md) are separate from the Lean build.
+[Verification instructions](VERIFICATION.md) · [New axiom audit](verification/dense-axioms-20261227.log). The optional [numerical supplements](research/README.md) run separately. With Python 3.10+, `python3 ledger.py` checks the historical [profile counts](profiles.tsv) and row identities. Proving the recorded exclusions would also require the underlying search certificates.
 
 [Detailed earlier results and derivations](RESEARCH_NOTES.md) · [Historical profile and verification register](STATUS.md)
 

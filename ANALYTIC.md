@@ -2,12 +2,11 @@
 
 [Return to overview](README.md) · [Lean verification](VERIFICATION.md)
 
-The goal is an unconditional negative solution of Erdős Problem 273.
-This note supplies an abstract analytical tool, not that solution.
+This note gives a sufficient condition for avoiding a family of forbidden boxes. Its application to the full covering problem remains open.
 
 ## Two-coordinate look-ahead
 
-Consider two CRT axes of sizes $q,r$. Let $x$ bound the number of
+Consider two CRT axes of positive sizes $q,r$. Let $x$ bound the number of
 rows blocked by first-axis-only cylinders, $y$ bound the number of
 columns blocked uniformly by second-axis-only cylinders, and $Z$ bound
 the sum, over rows, of the additional mixed blocked-column counts.
@@ -26,14 +25,11 @@ the constraints on the second. Uniform choices among those retained
 values preserve conditional density caps of $3/2$ **without loss of
 the parent mass**.
 
-[Formal statement and proof](DenseBlock.lean), especially
-`EP273.DenseBlock.fullBlock` and `columnCapacity`.
+For $q,r>0$, the budget implies $3x\le q$ and $3y\le r$ by dropping the other nonnegative terms. These are the two separate bounds used in [`fullBlock`](DenseBlock.lean#L96-L104). The [column estimate](DenseBlock.lean#L116-L118) gives the second retained fraction.
 
 ## General conditional potential
 
-For a discard fraction $t/K<1$, write the potential at the next
-coordinate as $A+C+M\le D$, with common scale $D$:
-independent, singleton, and mixed cylinders, respectively. If $x$
+For a discard fraction $0\le t/K<1$ with $K>0$, let $A,C,M$ be the nonnegative contributions from independent, singleton and mixed cylinders. Assume $A+C+M\le D$ with $D>0$. If $x$
 is the number of forbidden rows and $b(i)$ is the residual mixed
 potential on row $i$, assume
 
@@ -55,42 +51,25 @@ events need not be independent or disjoint.
 ## Arbitrary finite dimension
 
 [FiniteProducts.lean](FiniteProducts.lean) defines forbidden boxes
-inductively. In a finite product of coordinate sets, assign each
-nonempty forbidden box its uniform volume fraction multiplied by 3
-for every constrained coordinate. If the sum of these costs is at
-most one, the code constructs an avoidance certificate:
+inductively. The [avoidance theorem](FiniteProducts.lean#L205-L209) assumes that every coordinate set is nonempty and every forbidden box constrains at least one coordinate (`b.isFree = false`). This last hypothesis matters. A box with no constraints covers the whole product at normalized cost one.
 
-- `avoid`: there is an assignment outside all forbidden boxes;
-- `capTree`: every retained prefix has a continuation tree, with
-  at least two-thirds of the next coordinate values retained at
-  each node;
-- `coveringOverBudget`: a covering must violate the potential
-  budget;
-- `exactWidthCost`: if each constrained CRT axis has exactly
-  $q/d$ matching values, the box cost times its modulus equals
-  total product volume times $3^k$, where $k$ is its number of
-  constrained axes.
+For a box that constrains $k$ coordinates, multiply its uniform volume fraction by $3^k$. Lean uses [integer costs](FiniteProducts.lean#L19-L27) obtained by multiplying by the volume of the entire product. The first three theorems describe the budget threshold. The last computes the cost under exact width assumptions.
 
-The proof is induction on the finite product, not enumeration of
-its assignments. Dense interactions and arbitrary finite numbers
+- [`avoid`](FiniteProducts.lean#L205-L209) gives a point outside all boxes if the normalized costs sum to at most one.
+- [`capTree`](FiniteProducts.lean#L255-L259) retains at least two-thirds of the next coordinate values at every surviving prefix under the same budget.
+- [`coveringOverBudget`](FiniteProducts.lean#L315-L320) implies that a covering has total normalized cost strictly greater than one.
+- [`exactWidthCost`](FiniteProducts.lean#L300-L301) gives normalized cost $3^k/m$ when each constrained axis of size $q$ has exactly $q/d$ matches and $m$ is the product of the factors $d$.
+
+The proof uses induction on the number of coordinates. Dense interactions and arbitrary finite numbers
 of coordinates are allowed. The branching certificate strengthens
 a mere union-bound existence assertion by preserving the
 conditional-density caps needed in distortion arguments.
 
 ## Open obligation
 
-This is a sufficient condition for a loss-free block. It has **not**
-been proved that every admissible shifted-prime family satisfies
-it, even after choosing a suitable sequence of blocks. In fact the
-global potential condition is deliberately conservative. The new
-result identifies a reusable analytical transition; the unrestricted
-mixed-configurations obstruction and the final uniform loss
-comparison remain open.
+The budget is sufficient for a loss-free block. It can fail even for eligible classes. For example, a single class modulo $6=7-1$ constrains the size-2 and size-3 axes. Its normalized cost is $3^2/6=3/2$. A uniform argument still needs a suitable choice of blocks and a bound on losses where this criterion fails.
 
-The aim is to replace the older external numerical inputs with
-analytic estimates as far as possible. Historical computational
-results have been kept, labeled separately, rather than promoted
-to unconditional Lean theorems.
+The [verification register](STATUS.md) identifies the numerical estimates still needed for the earlier computational arguments.
 
-Run `bash check-dense.sh` with Lean 4.19.0; see
+Run `bash check-dense.sh` with Lean 4.19.0 to reproduce the
 [axiom audit](verification/dense-axioms-20261227.log).

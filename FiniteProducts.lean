@@ -197,10 +197,10 @@ theorem volumePos (axes : List (List Nat))
       (ia (fun r hr => h r (List.mem_cons_of_mem _ hr)))
 
 /-- Universal avoidance theorem for arbitrary-dimensional finite
-product spaces. Each nonempty forbidden box costs its uniform
-density times 3 raised to the number of constrained coordinates.
-If the total cost is at most one, there is a surviving assignment.
-The proof is an induction on dimensions, not an enumeration of
+products with nonempty axes. Every forbidden box must constrain
+at least one axis. Its normalized cost is its density times 3^k
+for k constrained axes. Total normalized cost ≤ 1 gives avoidance.
+The proof uses induction on dimensions and avoids enumerating
 assignments. -/
 theorem avoid (axes : List (List Nat)) (bs : List (Box axes))
     (nonemptyAxes : ∀ rows ∈ axes, 0<rows.length)
@@ -311,7 +311,7 @@ theorem exactWidthCost {axes : List (List Nat)} (b : Box axes) (m k : Nat)
       _ = 3*(((rows.filter p).length*d)*(b.cost*m)) := by ac_rfl
       _ = _ := by rw [hd,ih]; ac_rfl
 
-/-- Every covered product violates the joint potential budget. -/
+/-- A cover of nonempty axes by boxes with at least one constraint each exceeds the budget. -/
 theorem coveringOverBudget (axes : List (List Nat)) (bs : List (Box axes))
     (nonemptyAxes : ∀ rows ∈ axes, 0<rows.length)
     (nontrivial : ∀ b ∈ bs,b.isFree=false)

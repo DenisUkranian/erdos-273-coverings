@@ -7,7 +7,7 @@ The question remains open in this project.
 | Result | Status |
 |---|---|
 | [Two-axis zero-loss budget](ANALYTIC.md#two-coordinate-look-ahead) | Lean, exact integer proof |
-| [Arbitrary-dimensional conditional cap tree and avoidance](ANALYTIC.md#arbitrarily-many-interacting-coordinates) | Lean, no external search input |
+| [Arbitrary-dimensional conditional cap tree and avoidance](ANALYTIC.md#arbitrary-finite-dimension) | Lean, no external search input |
 | [Smaller finite cutoff and screened cubic bound](research/screened-cubic/README.md) | Computer-assisted, inherited estimates explicit |
 | [Single-axis and mixed-price inequalities](research/single-axis/README.md) | Computer-assisted, prior smooth and screening estimates explicit |
 | [Mixed-prime graph obstructions](research/mixed-graph/README.md) | Computer-assisted, not a universal exclusion |
@@ -23,7 +23,7 @@ unconditional negative solution.
 | [Joint smooth density and unused early price at least 1/10 for the first four positions and 51/500 for the first eight](CREDIT.md) | Computer-assisted comparison under the specified prime lists and caps. Lean checks the parity inequalities |
 | [Two arbitrary primes above seven leave more than 1/8000 uncovered](TWOAXES.md) | Computer-assisted proof. Lean verifies the product inequality and final comparisons. The application to congruences and rational prices are external |
 | [At least 31 moduli with a prime divisor above 7](RECTANGLE.md) | Lean, including the four finite certificates and the reduction from signed covers |
-| [Any one extra prime beyond 7 leaves more than 1/1000 uncovered](ROTATION.md) | Lean, including the deletion certificates |
+| [Any one extra prime beyond 7 leaves more than 1/1000 uncovered](ROTATION.md) | [Lean density theorem](OneExtra.lean#L48-L50), including the deletion certificates |
 | [Two different prime divisors above 7 and 23 moduli with such a divisor](TwoPrimes.lean) | Lean, for signed integer covers |
 | [Exact lifting for a pair of congruences](Lifting.lean) and [weighted overlap deductions](Forest.lean) | Lean |
 | [Exact surviving target, weighted charge and finite cutoff](DISTORTION.md#the-exact-remaining-target) | Lean |
@@ -53,7 +53,7 @@ unconditional negative solution.
 | [Prime divisors four through nine above 7 at most 700, 1200, 2000, 3000, 5000 and 25000](NINE.md) | Computer-assisted proof, density and finite charges outside Lean |
 | [At least 213 moduli with a factor between 11 and 25000, given the ninth rank](Nine.lean) | Lean implication |
 | [Charging all subsets and removing groups whose marginal cost fits the fee](Fees.lean) | Lean |
-| [At least 18,219 moduli with a prime divisor above 7, even inside the finite cutoffs](SPLIT.md) | Computer-assisted proof. Lean checks the masked coordinate inequality, two-rate pricing for arbitrary subsets, mixing and both final implications from the estimates |
+| [At least 18,219 moduli with a prime divisor above 7 within the earlier cutoffs $2^{768}$ and $2^{52}$](SPLIT.md) | Computer-assisted proof. Lean checks the masked coordinate inequality, two-rate pricing for arbitrary subsets, mixing and both final implications from the estimates |
 | [At least 13,093 moduli with a prime divisor above 7](COUNT.md) | Computer-assisted proof. Lean checks the count given the two mass comparisons |
 | [Counts above eight further cutoffs from 11 to 37](COUNT.md#counts-above-larger-cutoffs) | Computer-assisted proof. [Lean](Bands.lean) checks all nine comparisons given the density and loss bounds |
 | [Counts for seven profiles with the smooth lower bound proved](SmoothBands.lean) | Lean implication given only the upper loss estimate for a legal schedule |
