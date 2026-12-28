@@ -1,0 +1,63 @@
+prime 11 row 15 saving 1086799515202
+prime 11 row 16 saving 1086799515202
+prime 11 row 19 saving 1134491649142
+prime 11 row 20 saving 1134491649142
+prime 11 row 27 saving 612428576670
+prime 11 row 28 saving 617751041005
+prime 11 row 31 saving 615563327750
+prime 11 row 32 saving 542323687814
+prime 11 row 55 saving 601588249871
+prime 11 row 62 saving 601588249871
+prime 13 row 55 saving 471554779490
+prime 13 row 62 saving 417343550541
+prime 11 row 59 saving 474398227604
+prime 11 row 66 saving 474398227604
+prime 11 row 74 saving 474398227604
+prime 11 row 79 saving 474398227604
+prime 13 row 59 saving 234511906124
+prime 13 row 66 saving 310205259992
+prime 13 row 74 saving 234511906124
+prime 13 row 79 saving 310205259992
+prime 11 row 72 saving 652800372147
+prime 11 row 77 saving 652800373950
+prime 13 row 72 saving 487161378189
+prime 13 row 77 saving 487161298548
+prime 11 row 70 saving 947690043931
+prime 11 row 73 saving 710308057763
+prime 11 row 78 saving 757100579141
+stage 31 min 18864898782595 row 69 ordinary 326742215522
+stage 37 min 15773856600213 row 69 ordinary 136602504797
+stage 41 min 13337352735030 row 69 ordinary 55663730737
+stage 43 min 10614998088716 row 69 ordinary 20213805906
+stage 47 min 8336162934618 row 69 ordinary 6952244685
+stage 53 min 6522873045522 row 69 ordinary 2220402439
+stage 59 min 4938587710380 row 32 ordinary 642461547
+stage 61 min 3262855832931 row 32 ordinary 149811303
+stage 67 min 1663285970971 row 32 ordinary 25598342
+stage 71 min 77353105832 row 32 ordinary 379940
+smallest [(77353105832, 32), (149114016370, 67), (162759241998, 8), (171239018788, 59), (211819348365, 74), (238226650508, 47), (241543888629, 66), (255880250867, 51)]
+new 11 32 63490100909
+new 11 67 1056971755978
+new 11 59 52821531386
+new 11 74 52821531386
+new 13 59 116811366786
+new 13 74 116811366786
+new 17 32 224667590112
+M71 162759241998 8 799436
+73 unconditional remainder -1539985494242 row 8
+prime 31 required labels 27 submass 20837010940 ordinary 31171
+prime 37 required labels 28 submass 51630945302 ordinary 77238
+prime 41 required labels 27 submass 55468307125 ordinary 82979
+prime 43 required labels 31 submass 29811969757 ordinary 44597
+prime 47 required labels 30 submass 60225896208 ordinary 90096
+prime 53 required labels 32 submass 362993185350 ordinary 543027
+prime 59 required labels 37 submass 101791220120 ordinary 152276
+prime 61 required labels 40 submass 140203396389 ordinary 209740
+prime 67 required labels 45 submass 44227166842 ordinary 66162
+prime 71 required labels 49 submass 5003825539 ordinary 7485
+prime 73 required labels 51 submass 50182376075 ordinary 75071
+total labels required 873 submass 5694711257 ordinary 8519 row 8
+total divisors required 849 submass 5694711257 ordinary 8519 row 8
+cut 1000 sum 3351451456084 price 50000000 minimum 36230 gap 15961842 density 23
+cut 10000 sum 3498564675803 price 50000000 minimum 39172 gap 29181561 density 43
+cut 100000 sum 3014743123532 price 50000000 minimum 29496 gap 7629290 density 11

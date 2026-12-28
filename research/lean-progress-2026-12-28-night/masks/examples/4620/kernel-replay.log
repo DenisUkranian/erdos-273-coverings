@@ -1,0 +1,2 @@
+'EP273.SignedGroupedCompressed4620.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall=155.587 cpu=293.927

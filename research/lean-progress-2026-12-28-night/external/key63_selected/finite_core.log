@@ -1,0 +1,43 @@
+cubic sieve bound 3411/10000
+ratio 47/50 gap 33358752487839/50
+k L s e 25 231 15 7 A 2928556204274249/1000000000000000 tail 444776820360 large 132644073194 rank 38427041129 rem 2206949778869/25
+threshold 0 density 3036282179
+minimum deletions of rank at least 2 to attain the criterion 1
+minimum deletions of rank at least 3 to attain the criterion 1
+minimum deletions of rank at least 4 to attain the criterion 1
+minimum deletions of rank at least 5 to attain the criterion 1
+k L s e 27 273 16 7 A 3054167798300957/1000000000000000 tail 60959371491 large 10846898228 rank 13715381026 rem 14669617451412/25
+threshold 1/40 density 614569659
+minimum deletions of rank at least 2 to attain the criterion 6
+minimum deletions of rank at least 3 to attain the criterion 101
+minimum deletions of rank at least 4 to attain the criterion 1827
+minimum deletions of rank at least 5 to attain the criterion 36196
+k L s e 29 287 16 7 A 3170809435708571/1000000000000000 tail 8453175642 large 17660877450 rank 25193674863 rem 15473644636977/25
+threshold 13/500 density 947232090
+minimum deletions of rank at least 2 to attain the criterion 7
+minimum deletions of rank at least 3 to attain the criterion 105
+minimum deletions of rank at least 4 to attain the criterion 1901
+minimum deletions of rank at least 5 to attain the criterion 37644
+three-axis ratios 64934393/70124800 64934393/69811200 64934393/58675600
+ratio 9259/10000 gap 3460381359117033/10000
+k L s e 26 245 16 7 A 3038139217163881/1000000000000000 tail 223128983088 large 88748166781 rank 12593470801 rem 456107882333503/10000
+threshold 0 density 1592652530
+minimum deletions of rank at least 2 to attain the criterion 1
+minimum deletions of rank at least 3 to attain the criterion 1
+minimum deletions of rank at least 4 to attain the criterion 1
+minimum deletions of rank at least 5 to attain the criterion 1
+k L s e 27 273 16 7 A 3100677967818211/1000000000000000 tail 82739367573 large 13181926729 rank 17525846656 rem 2409974280986911/10000
+threshold 1/100 density 467392911
+minimum deletions of rank at least 2 to attain the criterion 3
+minimum deletions of rank at least 3 to attain the criterion 40
+minimum deletions of rank at least 4 to attain the criterion 699
+minimum deletions of rank at least 5 to attain the criterion 13629
+k L s e 29 301 17 7 A 3219095873815789/1000000000000000 tail 11616996202 large 5521079065 rank 6018886687 rem 3245971048384947/10000
+threshold 131/10000 density 929259892
+minimum deletions of rank at least 2 to attain the criterion 4
+minimum deletions of rank at least 3 to attain the criterion 52
+minimum deletions of rank at least 4 to attain the criterion 915
+minimum deletions of rank at least 5 to attain the criterion 17854
+uniform k L s 29 330 17 tail 182341 large 53012 rank 128964 band 15623
+uniform k L s 29 360 17 tail 182341 large 1657 rank 128964 band 66978
+PASS

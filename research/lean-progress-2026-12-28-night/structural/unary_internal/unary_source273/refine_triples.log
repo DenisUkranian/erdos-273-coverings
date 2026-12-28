@@ -1,0 +1,38 @@
+threshold 5 triples matched 350 worst refined excess 1284737783991 row72 savings 2246858305698
+threshold 10 triples matched 350 worst refined excess 453587166433 row72 savings 756679165492
+threshold 15 triples matched 350 worst refined excess 277802279415 row72 savings 330184718160
+threshold 20 triples matched 350 worst refined excess 202840147753 row72 savings 159701953397
+threshold 25 triples matched 350 worst refined excess 155421915357 row72 savings 83364662869
+threshold 30 triples matched 350 worst refined excess 122546054887 row72 savings 45398390045
+threshold 40 triples matched 350 worst refined excess 80460046053 row72 savings 14122465532
+threshold 50 triples matched 0 worst refined excess 59664538535 row72 savings 0
+counts 3 1 k 0 best (-1983764582328, 70, 15, 72, Fraction(40, 31)) density 0
+counts 3 1 k 1 best (-1983764582328, 70, 15, 72, Fraction(40, 31)) density 0
+counts 3 1 k 2 best (-1983764582328, 70, 15, 72, Fraction(40, 31)) density 0
+counts 3 1 k 3 best (-1983764582328, 70, 15, 72, Fraction(40, 31)) density 0
+counts 3 1 k 4 best (-2369988141899, 70, 15, 72, Fraction(40, 31)) density 0
+counts 3 1 k 5 best (-3354317707562, 80, 20, 72, Fraction(50, 37)) density 0
+counts 2 1 k 0 best (67312643555, 70, 15, 72, Fraction(200, 169)) density 2176277085
+counts 2 1 k 1 best (67312643555, 70, 15, 72, Fraction(200, 169)) density 2176277085
+counts 2 1 k 2 best (67312643555, 70, 15, 72, Fraction(200, 169)) density 2176277085
+counts 2 1 k 3 best (-156099508033, 80, 15, 72, Fraction(40, 33)) density 0
+counts 2 1 k 4 best (-926962490427, 90, 20, 72, Fraction(5, 4)) density 0
+counts 2 1 k 5 best (-2112212194774, 100, 25, 72, Fraction(40, 31)) density 0
+counts 1 2 k 0 best (1854958929723, 100, 10, 72, Fraction(25, 22)) density 59972456878
+counts 1 2 k 1 best (1854958929723, 100, 10, 72, Fraction(25, 22)) density 59972456878
+counts 1 2 k 2 best (1781125030202, 100, 15, 72, Fraction(100, 87)) density 57585341840
+counts 1 2 k 3 best (1221929685883, 130, 15, 72, Fraction(25, 21)) density 39506063568
+counts 1 2 k 4 best (176831237970, 130, 20, 72, Fraction(100, 83)) density 5717109755
+counts 1 2 k 5 best (-1177033057894, 130, 20, 72, Fraction(100, 83)) density 0
+counts 0 3 k 0 best (4986539868648, 0, 10, 72, Fraction(100, 97)) density 161219228335
+counts 0 3 k 1 best (4711671687263, 0, 15, 72, Fraction(200, 191)) density 152332497803
+counts 0 3 k 2 best (3834849940191, 0, 20, 72, Fraction(50, 47)) density 123984078022
+counts 0 3 k 3 best (2764749031379, 0, 25, 72, Fraction(40, 37)) density 89386772616
+counts 0 3 k 4 best (1510406641216, 0, 30, 72, Fraction(100, 91)) density 48832777754
+counts 0 3 k 5 best (34862409772, 0, 30, 72, Fraction(100, 91)) density 1127132430
+counts 1 1 k 0 best (2171821778781, 100, 15, 72, Fraction(200, 177)) density 70216912023
+counts 1 1 k 1 best (2171821778781, 100, 15, 72, Fraction(200, 177)) density 70216912023
+counts 1 1 k 2 best (2071548776719, 110, 15, 72, Fraction(8, 7)) density 66974997501
+counts 1 1 k 3 best (1432134506540, 130, 25, 72, Fraction(200, 169)) density 46302170663
+counts 1 1 k 4 best (353158619593, 130, 30, 72, Fraction(25, 21)) density 11417929392
+counts 1 1 k 5 best (-1022175479875, 130, 30, 72, Fraction(25, 21)) density 0

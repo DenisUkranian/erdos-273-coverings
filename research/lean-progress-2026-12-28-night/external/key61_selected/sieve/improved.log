@@ -1,0 +1,17 @@
+k 0 r 0 lambda18 1200000000000 loss15 2284069541551 supports 91523 density15 3273576 row 31 density-row 31
+k 1 r 0 lambda18 1200000000000 loss15 2284069541551 supports 77195 density15 3723905 row 31 density-row 31
+k 1 r 1 lambda18 1200000000000 loss15 2078723333675 supports 81090 density15 8004626 row 31 density-row 31
+k 2 r 0 lambda18 1200000000000 loss15 2284069541551 supports 60360 density15 1642557 row 31 density-row 31
+k 2 r 2 lambda18 1200000000000 loss15 1930811128642 supports 67061 density15 5622317 row 31 density-row 31
+k 3 r 0 lambda18 1200000000000 loss15 2284069541551 supports 40818 density15 1710182 row 31 density-row 31
+k 3 r 3 lambda18 1200000000000 loss15 1814398715368 supports 49728 density15 978565 row 31 density-row 31
+k 4 r 0 lambda18 1700000000000 loss15 1605256162729 supports 22233 density15 9369557 row 31 density-row 31
+k 4 r 3 lambda18 1400000000000 loss15 1561050103483 supports 27716 density15 7697234 row 31 density-row 31
+k 5 r 0 lambda18 2800000000000 loss15 952125535506 supports 8168 density15 7478276 row 31 density-row 31
+k 5 r 3 lambda18 2200000000000 loss15 994189762215 supports 9960 density15 8862509 row 31 density-row 31
+k 6 r 0 lambda18 10000000000000 loss15 217974294721 supports 581 density15 35087573 row 31 density-row 31
+k 6 r 3 lambda18 9000000000000 loss15 213511778388 supports 657 density15 20299694 row 31 density-row 31
+k 7 r 0 no positive bound
+k 7 r 3 no positive bound
+k 8 r 0 no positive bound
+k 8 r 3 no positive bound

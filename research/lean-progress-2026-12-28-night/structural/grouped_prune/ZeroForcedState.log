@@ -1,0 +1,1 @@
+'EP273.GroupedForcedLookahead.zero_choices_residual' depends on axioms: [propext, Quot.sound]

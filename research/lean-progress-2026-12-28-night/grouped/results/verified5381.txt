@@ -1,0 +1,9 @@
+Lean 4.19.0 kernel replay of SignedGroupedActual5381 (using prior verified states):
+'EP273.SignedGroupedActual5381.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 26.214 s, user 38.085 s
+
+Lean 4.19.0 kernel replay of SignedGroupedCompressed5381 (including actual compressed state checks, no individual node imports):
+'EP273.SignedGroupedCompressed5381.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 58.656 s, user 94.755 s, sys 2.831 s
+
+20 nodes; original existing threshold 103900/1000000. This is not a new mask exclusion. Concrete memoized replay not yet checked.

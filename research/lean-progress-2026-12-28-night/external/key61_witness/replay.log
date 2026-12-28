@@ -1,0 +1,11 @@
+k 0 loss <= 0 / 1e9. E >= 18252
+k 1 loss <= 180207336 / 1e9. E >= 14963
+k 2 loss <= 496893134 / 1e9. E >= 9183
+k 3 loss <= 935460069 / 1e9. E >= 1178
+capacity 197 52
+Pair capacities 197 52 M 18252
+Upper auxiliary loss per 1e9 590358471
+After padding and 71 replacements, E3 >= 401
+Lower density numerator 9248432398
+Padding 6257408, d-mask 170, max prime 4933
+OK witness

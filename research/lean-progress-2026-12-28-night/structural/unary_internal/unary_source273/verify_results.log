@@ -1,0 +1,8 @@
+two high axes PASS 209060757738 6759118532 row 72
+three high axes PASS 687157248540 22216399401 row 72
+three internal supports PASS 450665309614 14570406608 row 72
+triangle or four high axes PASS 67312643555 2176277085 row 72
+common region generic PASS 307221343921 9932736787 row 72
+common region refined PASS 353158619593 11417929392 row 72
+singleton actual unary k8 PASS 379650867825 12274447123
+explicit uniform two-form sieve constant 10319775578685444001/205426954327818240

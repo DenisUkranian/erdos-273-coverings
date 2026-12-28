@@ -1,0 +1,11 @@
+draw.py: OK
+value.cpp: OK
+frozen.py: OK
+sample.bin: OK
+proposal 367726531755576371290986
+draws 300000 discard 0
+sample 300000 sum 23385423347246 positive 130670 mean 11692711673623/150000000000000 mean ceiling in 1e-12 77951411158
+test threshold 21/250 null 19/200 exp(-x) x= 3630/19
+if mean below null, cost at most (1e-15) 42023009093886 slack 1376729878033
+reject null
+OK test

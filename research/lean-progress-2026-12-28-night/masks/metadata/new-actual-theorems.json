@@ -1,0 +1,172 @@
+[
+  {
+    "id": 4590,
+    "threshold": 100700,
+    "module": "SignedTree4590"
+  },
+  {
+    "id": 4594,
+    "threshold": 100700,
+    "module": "SignedTree4594"
+  },
+  {
+    "id": 4595,
+    "threshold": 101000,
+    "module": "SignedTree4595"
+  },
+  {
+    "id": 4597,
+    "threshold": 101000,
+    "module": "SignedTree4597"
+  },
+  {
+    "id": 4620,
+    "threshold": 99000,
+    "module": "SignedGroupedCompressed4620"
+  },
+  {
+    "id": 4640,
+    "threshold": 101300,
+    "module": "SignedTree4640"
+  },
+  {
+    "id": 4659,
+    "threshold": 101500,
+    "module": "SignedTree4659"
+  },
+  {
+    "id": 4665,
+    "threshold": 101500,
+    "module": "SignedTree4665"
+  },
+  {
+    "id": 4666,
+    "threshold": 101500,
+    "module": "SignedTree4666"
+  },
+  {
+    "id": 4668,
+    "threshold": 101800,
+    "module": "SignedTree4668"
+  },
+  {
+    "id": 4678,
+    "threshold": 101800,
+    "module": "SignedTree4678"
+  },
+  {
+    "id": 4686,
+    "threshold": 101800,
+    "module": "SignedTree4686"
+  },
+  {
+    "id": 4807,
+    "threshold": 105300,
+    "module": "SignedTree4807"
+  },
+  {
+    "id": 4821,
+    "threshold": 105300,
+    "module": "SignedTree4821"
+  },
+  {
+    "id": 4998,
+    "threshold": 105100,
+    "module": "SignedTree4998"
+  },
+  {
+    "id": 5015,
+    "threshold": 101100,
+    "module": "SignedTree5015"
+  },
+  {
+    "id": 5019,
+    "threshold": 98000,
+    "module": "SignedTree5019"
+  },
+  {
+    "id": 5039,
+    "threshold": 101100,
+    "module": "SignedTree5039"
+  },
+  {
+    "id": 5041,
+    "threshold": 101100,
+    "module": "SignedGroupedCompressed5041"
+  },
+  {
+    "id": 5042,
+    "threshold": 101100,
+    "module": "SignedTree5042"
+  },
+  {
+    "id": 5180,
+    "threshold": 104100,
+    "module": "SignedTree5180"
+  },
+  {
+    "id": 5181,
+    "threshold": 101600,
+    "module": "SignedTree5181"
+  },
+  {
+    "id": 5381,
+    "threshold": 103900,
+    "module": "SignedTree5381"
+  },
+  {
+    "id": 5448,
+    "threshold": 103900,
+    "module": "SignedTree5448"
+  },
+  {
+    "id": 5461,
+    "threshold": 103900,
+    "module": "SignedTree5461"
+  },
+  {
+    "id": 8776,
+    "threshold": 102100,
+    "module": "SignedTree8776"
+  },
+  {
+    "id": 8851,
+    "threshold": 103000,
+    "module": "SignedTree8851"
+  },
+  {
+    "id": 8906,
+    "threshold": 102200,
+    "module": "SignedTree8906"
+  },
+  {
+    "id": 9007,
+    "threshold": 103000,
+    "module": "SignedTree9007"
+  },
+  {
+    "id": 9055,
+    "threshold": 103000,
+    "module": "SignedTree9055"
+  },
+  {
+    "id": 10888,
+    "threshold": 103200,
+    "module": "SignedTree10888"
+  },
+  {
+    "id": 10928,
+    "threshold": 103700,
+    "module": "SignedTree10928"
+  },
+  {
+    "id": 10977,
+    "threshold": 102700,
+    "module": "SignedTree10977"
+  },
+  {
+    "id": 11017,
+    "threshold": 102700,
+    "module": "SignedTree11017"
+  }
+]

@@ -1,0 +1,3 @@
+'EP273.PackedFrameMass.compactMass863_checked' depends on axioms: [propext, Quot.sound]
+'EP273.PackedFrameMass.compactMass863_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedFrameMass.compactMissing863_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

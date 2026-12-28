@@ -2,6 +2,10 @@
 
 The question remains open in this project.
 
+## Consolidated late-night checkpoint — 28 December 2026
+
+See [the global research checkpoint](research/lean-progress-2026-12-28-night/README.md) for 13,566 individually verified inner density floors out of 13,700, 144 actual compact transitions out of 162, a source-replayed 46-module outer Lean chain, and positive conditional rank-7/8 numerical reserves. These do **not** establish a complete aggregate theorem or the unrestricted mixed-family obstruction. The 54/64 historical conditional combination register remains separate.
+
 ## Analytical development — 27 December 2026
 
 | Result | Status |

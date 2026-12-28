@@ -1,0 +1,88 @@
+START CompactFrameData859
+START CompactFrameData863
+
+CompactFrameData859 elapsed=21.496s peakrss_kib=1080136 olean=14471968
+
+CompactFrameData863 elapsed=22.324s peakrss_kib=1082292 olean=14473648
+Data_COMPLETE 859 EP273_Lean_CompactData859_Batch144.zip 5443203 854283e2976fedd39f151ad39a72ab75fedc64bd2e5787a9e1440919342d6949
+Data_COMPLETE 863 EP273_Lean_CompactData863_Batch144.zip 5458331 5fe9377151cad2bd83e062455016e05c64f6afc242db3718fdcd0d708a82fcea
+PAIR_DATA_COMPILED ['859', '863']
+START CompactCheck863
+START CompactCheck859
+'EP273.CachedFrame17.compactCheck859' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CompactCheck859 elapsed=35.468s peakrss_kib=1558712 olean=319216
+LOCAL_COMPLETE 859
+START CompactActual859
+'EP273.CachedFrame17.compactCheck863' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CompactCheck863 elapsed=37.092s peakrss_kib=1606144 olean=319216
+LOCAL_COMPLETE 863
+'EP273.CachedFrame17.compactActual859' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CompactActual859 elapsed=6.475s peakrss_kib=3085628 olean=25176
+Actual_COMPLETE 859 EP273_Lean_CompactActual859_Batch144.zip 5552501 b879b88bb847bdfe23fa4501838b2a6cfb0cb15a3943ba202c9898f4a406bc18
+START CompactActual863
+'EP273.CachedFrame17.compactActual863' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CompactActual863 elapsed=4.431s peakrss_kib=3095252 olean=25176
+Actual_COMPLETE 863 EP273_Lean_CompactActual863_Batch144.zip 5567800 d29f52ad475b46550f003cbb3aca795822847fffe1d8c94cf97d5498fcd758e4
+START CompactFrameData877
+START CompactFrameData881
+
+CompactFrameData881 elapsed=19.933s peakrss_kib=948232 olean=14480224
+
+CompactFrameData877 elapsed=20.136s peakrss_kib=950964 olean=14475528
+Data_COMPLETE 881 EP273_Lean_CompactData881_Batch144.zip 5485875 49b486e12261efa8b6e2d834d8562d30d41bdfebd4f85eec611a12da16c459ec
+Data_COMPLETE 877 EP273_Lean_CompactData877_Batch144.zip 5475611 e8cad4aa9ba8b029c10d7781d34dceeba0bb4d9a507b13516d38e4dae99fec08
+PAIR_DATA_COMPILED ['877', '881']
+START CompactCheck877
+START CompactCheck881
+'EP273.CachedFrame17.compactCheck877' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CompactCheck877 elapsed=46.431s peakrss_kib=1588536 olean=319216
+LOCAL_COMPLETE 877
+START CompactActual877
+'EP273.CachedFrame17.compactCheck881' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CompactCheck881 elapsed=49.851s peakrss_kib=1560560 olean=319216
+LOCAL_COMPLETE 881
+'EP273.CachedFrame17.compactActual877' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CompactActual877 elapsed=9.761s peakrss_kib=3104288 olean=25176
+Actual_COMPLETE 877 EP273_Lean_CompactActual877_Batch144.zip 5585099 39673a62e283ca1d000d06a1aca366c8cad81b581dc8d1416f8fef24b1186dce
+START CompactActual881
+'EP273.CachedFrame17.compactActual881' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CompactActual881 elapsed=9.109s peakrss_kib=3011960 olean=25176
+Actual_COMPLETE 881 EP273_Lean_CompactActual881_Batch144.zip 5595455 498488bafa937b01066235f63609ba00a62eacda526a1e505ae653af6dc3bc90
+START CompactFrameData887
+START CompactFrameData883
+
+CompactFrameData883 elapsed=23.672s peakrss_kib=1078524 olean=14483112
+
+CompactFrameData887 elapsed=23.677s peakrss_kib=1077260 olean=14487488
+Data_COMPLETE 887 EP273_Lean_CompactData887_Batch144.zip 5519931 70dfa38b9b2e5bf44a9285d7b49b474e50f4e066a15937675c6d64b54c14d9e4
+Data_COMPLETE 883 EP273_Lean_CompactData883_Batch144.zip 5512295 8453cd057c645ea2fdca187f8ade92c7ac9d1011344f3223d5de2114c769b98a
+PAIR_DATA_COMPILED ['883', '887']
+START CompactCheck883
+START CompactCheck887
+'EP273.CachedFrame17.compactCheck883' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CompactCheck883 elapsed=46.395s peakrss_kib=1385648 olean=319216
+LOCAL_COMPLETE 883
+START CompactActual883
+'EP273.CachedFrame17.compactCheck887' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CompactCheck887 elapsed=46.771s peakrss_kib=1426440 olean=319216
+LOCAL_COMPLETE 887
+'EP273.CachedFrame17.compactActual883' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CompactActual883 elapsed=9.403s peakrss_kib=3139100 olean=25176
+Actual_COMPLETE 883 EP273_Lean_CompactActual883_Batch144.zip 5621590 4082c9c2dbb82ae3293626a401f65c9cb8eae9d37afa2baa4a99b5d7eb40d2a3
+START CompactActual887
+'EP273.CachedFrame17.compactActual887' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CompactActual887 elapsed=4.822s peakrss_kib=3165648 olean=25176
+Actual_COMPLETE 887 EP273_Lean_CompactActual887_Batch144.zip 5629265 7d7aab6b199fb0d78e7a983c05b9118a6246480eb731459b53202524116a8dd2
+COMPACT_BATCH_COMPLETE 6

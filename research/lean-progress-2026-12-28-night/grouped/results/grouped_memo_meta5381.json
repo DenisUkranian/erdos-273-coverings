@@ -1,0 +1,10 @@
+{
+  "gid": 5381,
+  "terms_times_rows": 5526,
+  "shapes": 1279,
+  "zero_shapes": 0,
+  "cache_bytes": 3896382,
+  "cache_sha256": "4449bdb90abadbc2f49a7e42b624801f6a6fb00c6098a6e14fb330601df962ca",
+  "cache_chunks": 10,
+  "node_chunks": 5
+}

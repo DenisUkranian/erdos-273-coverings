@@ -1,0 +1,7 @@
+grouped_prune273/GroupedForcedLookahead.lean:109:26: warning: unused variable `hKQ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'EP273.GroupedForcedLookahead.after_other_count' depends on axioms: [propext, Quot.sound]
+'EP273.GroupedForcedLookahead.overlap_crt' depends on axioms: [propext, Quot.sound]
+'EP273.GroupedForcedLookahead.residual_after' depends on axioms: [propext, Quot.sound]
+'EP273.GroupedForcedLookahead.projection_intermediate' depends on axioms: [propext]
+'EP273.GroupedForcedLookahead.forced_all_group_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
