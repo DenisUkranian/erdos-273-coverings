@@ -2,6 +2,8 @@
 
 [Problem statement](https://www.erdosproblems.com/273) · [Analytical Lean proof](ANALYTIC.md) · [Verification](VERIFICATION.md) · [Research certificates](research/) · [Status register](STATUS.md)
 
+[Lean formalization checkpoint (28 December 2026)](research/lean-progress-2026-12-28/README.md) — verified components and explicitly conditional source obligations.
+
 **The unrestricted question remains open.** This repository proves necessary conditions for a finite covering system and gives obstructions for restricted families.
 
 Can finitely many residue classes cover all integers when their moduli are **pairwise distinct** and of the form $m=p-1$, with $p\ge5$ prime?
