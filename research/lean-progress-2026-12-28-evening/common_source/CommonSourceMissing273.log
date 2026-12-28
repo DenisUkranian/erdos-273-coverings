@@ -1,0 +1,4 @@
+'EP273.CommonSourceGrouping.source_missing_exact' does not depend on any axioms
+'EP273.CommonSourceGrouping.oldZ_all' does not depend on any axioms
+'EP273.CommonSourceGrouping.sourceMissing_actual' depends on axioms: [propext, Quot.sound]
+'EP273.CommonSourceGrouping.cell_source_literal_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

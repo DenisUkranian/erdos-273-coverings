@@ -1,0 +1,3 @@
+'EP273.CommonSourceGrouping.cell_source_stage_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.CommonSourceGrouping.cell_source_stage_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.CommonSourceGrouping.cell_source_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

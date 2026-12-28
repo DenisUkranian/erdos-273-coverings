@@ -1,0 +1,6 @@
+'EP273.SlotRouting.slots16' depends on axioms: [propext, Quot.sound]
+'EP273.SlotRouting.decode_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.SlotRouting.surviving_positive_slot_zero' depends on axioms: [propext, Quot.sound]
+'EP273.SlotRouting.maskedUnitRotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.SlotRouting.slotRoute_partition' depends on axioms: [propext, Quot.sound]
+'EP273.SlotRouting.slot_residue_transport' depends on axioms: [propext, Classical.choice, Quot.sound]

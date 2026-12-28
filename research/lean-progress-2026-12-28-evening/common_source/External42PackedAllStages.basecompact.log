@@ -1,0 +1,4 @@
+'EP273.External42PackedAllStages.initialPackedRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.External42PackedAllStages.packedRun_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.External42PackedAllStages.actual_goodcap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.External42PackedAllStages.all162_packed_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]

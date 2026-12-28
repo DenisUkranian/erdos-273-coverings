@@ -1,0 +1,3 @@
+'EP273.CommonSourceGrouping.row_valid' depends on axioms: [propext, Quot.sound]
+'EP273.CommonSourceGrouping.row_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.CommonSourceGrouping.stage_residue_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

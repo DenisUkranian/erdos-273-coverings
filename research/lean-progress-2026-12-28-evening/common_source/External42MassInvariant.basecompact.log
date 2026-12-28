@@ -1,0 +1,8 @@
+'EP273.External42MassInvariant.lawRun_total' depends on axioms: [propext, Quot.sound]
+'EP273.External42MassInvariant.actual_cap_range' does not depend on any axioms
+'EP273.External42MassInvariant.actual_euler_end' depends on axioms: [propext, Quot.sound]
+'EP273.External42MassInvariant.actual_source_mass_bound' depends on axioms: [propext, Quot.sound]
+'EP273.External42MassInvariant.source_round_den' depends on axioms: [propext]
+'EP273.External42MassInvariant.total_contrib_bound' depends on axioms: [propext, Quot.sound]
+'EP273.External42MassInvariant.total_sparse_euler' depends on axioms: [propext, Quot.sound]
+'EP273.External42MassInvariant.key_le_total' depends on axioms: [propext]

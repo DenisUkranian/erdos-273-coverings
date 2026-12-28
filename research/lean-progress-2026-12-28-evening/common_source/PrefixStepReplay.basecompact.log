@@ -1,0 +1,8 @@
+'EP273.PrefixStepReplay.dedup_nodup' depends on axioms: [propext]
+'EP273.PrefixStepReplay.step_entry_sound' depends on axioms: [propext, Quot.sound]
+'EP273.PrefixStepReplay.exactE37_entries' depends on axioms: [propext]
+'EP273.PrefixStepReplay.exactE41_entries' depends on axioms: [propext]
+'EP273.PrefixStepReplay.stage37_E' depends on axioms: [propext]
+'EP273.PrefixStepReplay.stage37_D' depends on axioms: [propext]
+'EP273.PrefixStepReplay.stage41_E' depends on axioms: [propext]
+'EP273.PrefixStepReplay.stage41_D' depends on axioms: [propext]

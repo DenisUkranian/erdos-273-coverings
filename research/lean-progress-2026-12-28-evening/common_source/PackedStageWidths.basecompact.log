@@ -1,0 +1,6 @@
+'EP273.PackedStageWidths.pack_width' depends on axioms: [propext, Quot.sound]
+'EP273.PackedStageWidths.sum_width' depends on axioms: [propext, Quot.sound]
+'EP273.PackedStageWidths.rowRound_width_D' depends on axioms: [propext, Quot.sound]
+'EP273.PackedStageWidths.wheel_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedStageWidths.route_E_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedStageWidths.route_D_width' depends on axioms: [propext, Classical.choice, Quot.sound]

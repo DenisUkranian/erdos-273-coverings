@@ -1,0 +1,14 @@
+External42PackedBridge.lean:88:5: warning: unused variable `hi`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+External42PackedBridge.lean:122:28: warning: unused variable `hunit`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+External42PackedBridge.lean:123:20: warning: unused variable `hr`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+External42PackedBridge.lean:124:5: warning: unused variable `hvalid`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'EP273.External42PackedBridge.valid_ekey_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.External42PackedBridge.nextKey_valid' depends on axioms: [propext, Quot.sound]
+'EP273.External42PackedBridge.dkey_route' does not depend on any axioms
+'EP273.External42PackedBridge.ekey_route_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.External42PackedBridge.exact_destination_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.External42PackedBridge.actual_sourceOK' depends on axioms: [propext, Quot.sound]

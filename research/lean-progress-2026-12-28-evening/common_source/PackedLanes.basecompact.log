@@ -1,0 +1,20 @@
+PackedLanes.lean:183:5: warning: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'EP273.PackedLanes.pack_bit' depends on axioms: [propext, Quot.sound]
+'EP273.PackedLanes.indexedMask_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedLanes.axisRotate_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PackedLanes.lean:234:4: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'EP273.PackedLanes.pack_sum_mod' depends on axioms: [propext, Quot.sound]
+'EP273.PackedLanes.pack_sum_exact' depends on axioms: [propext, Quot.sound]
+'EP273.PackedLanes.fastAxisRotate_eq' depends on axioms: [propext]
+'EP273.PackedLanes.pack_replicate_closed' depends on axioms: [propext, Quot.sound]
+'EP273.PackedLanes.fastFloorMask_correct' depends on axioms: [propext, Quot.sound]
+'EP273.PackedLanes.mixed_local' depends on axioms: [propext, Quot.sound]
+'EP273.PackedLanes.fastAxisLow_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedLanes.fastAxisRotate_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedLanes.pack_mul' depends on axioms: [propext]
+'EP273.PackedLanes.pack_add' depends on axioms: [propext]
+'EP273.PackedLanes.packedShiftFloor_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedLanes.packedMulFloor_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedLanes.concrete_lane_fit' depends on axioms: [propext, Quot.sound]

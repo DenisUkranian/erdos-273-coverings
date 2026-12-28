@@ -1,0 +1,8 @@
+'EP273.PrefixBudget.advance_missing_sound' depends on axioms: [propext, Quot.sound]
+'EP273.PrefixBudget.trialPrime_iff' depends on axioms: [propext, Quot.sound]
+'EP273.PrefixBudget.smallPrime_iff' depends on axioms: [propext, Quot.sound]
+'EP273.PrefixBudget.ledger_valid' depends on axioms: [propext, Quot.sound]
+'EP273.PrefixBudget.ledger_missing' depends on axioms: [propext, Quot.sound]
+'EP273.PrefixBudget.ledger_omitted' depends on axioms: [propext, Quot.sound]
+'EP273.PrefixBudget.ledger_tailfactor' depends on axioms: [propext, Quot.sound]
+'EP273.PrefixBudget.ledger_prime_schedule' does not depend on any axioms

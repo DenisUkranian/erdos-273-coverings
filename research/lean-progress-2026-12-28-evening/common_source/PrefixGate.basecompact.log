@@ -1,0 +1,8 @@
+'EP273.PrefixGate.powAcc_sound' depends on axioms: [propext, Quot.sound]
+'EP273.PrefixGate.powMod_fermat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PrefixGate.forbidden_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PrefixGate.subtract_bucket_bound' depends on axioms: [propext, Quot.sound]
+'EP273.PrefixGate.fermat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PrefixGate.modBits_sound' depends on axioms: [propext]
+'EP273.PrefixGate.sourceGate_accept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PrefixGate.gate_count_upper' depends on axioms: [propext]

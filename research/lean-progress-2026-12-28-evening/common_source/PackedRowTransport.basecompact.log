@@ -1,0 +1,6 @@
+'EP273.PackedRowTransport.source_unique' depends on axioms: [propext, Quot.sound]
+'EP273.PackedRowTransport.wheelMultiply_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedRowTransport.maskedUnitRotate_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedRowTransport.packedRound_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedRowTransport.retainedSlot_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedRowTransport.overflowSlot0_digit' depends on axioms: [propext, Classical.choice, Quot.sound]

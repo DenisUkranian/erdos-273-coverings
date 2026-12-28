@@ -1,0 +1,5 @@
+'EP273.PackedStageAuto.roundOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedStageAuto.routeOK_D_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedStageAuto.routeOK_E_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedStageAuto.stageTerm_origin' depends on axioms: [propext, Quot.sound]
+'EP273.PackedStageAuto.stage_auto' depends on axioms: [propext, Classical.choice, Quot.sound]

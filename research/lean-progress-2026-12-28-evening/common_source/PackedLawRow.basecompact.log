@@ -1,0 +1,7 @@
+PackedLawRow.lean:128:62: warning: unused variable `hb`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'EP273.PackedLawRow.pack_unpack' depends on axioms: [propext, Quot.sound]
+'EP273.PackedLawRow.pack_sum_unpack' depends on axioms: [propext, Quot.sound]
+'EP273.PackedLawRow.digit_sum_exact' depends on axioms: [propext, Quot.sound]
+'EP273.PackedLawRow.route_E_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedLawRow.route_D_digit' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'EP273.External42BlockReplay.sameRows_sound' depends on axioms: [propext, Quot.sound]
+'EP273.External42BlockReplay.weight_filterN' depends on axioms: [propext]
+'EP273.External42BlockReplay.extBlock_weight' depends on axioms: [propext]
+'EP273.External42BlockReplay.partition_replay' depends on axioms: [propext, Quot.sound]

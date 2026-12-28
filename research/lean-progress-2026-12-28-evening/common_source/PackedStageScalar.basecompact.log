@@ -1,0 +1,7 @@
+PackedStageScalar.lean:29:53: warning: unused variable `hi`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'EP273.PackedStageScalar.preSum_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedStageScalar.route_scalar_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedStageScalar.route_scalar_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedStageScalar.stage_scalar_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedStageScalar.stage_scalar_E' depends on axioms: [propext, Classical.choice, Quot.sound]

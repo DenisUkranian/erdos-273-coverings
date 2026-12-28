@@ -1,0 +1,13 @@
+PrefixAssembly.lean:142:5: warning: unused variable `hdiv`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+PrefixAssembly.lean:179:5: warning: unused variable `hA`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'EP273.PrefixAssembly.assembled_stage_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PrefixAssembly.secondPowerGrouped' depends on axioms: [propext, Quot.sound]
+'EP273.PrefixAssembly.D_grouped_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PrefixAssembly.rawCoeff_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PrefixAssembly.rawCoeff_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PrefixAssembly.q12_split' depends on axioms: [propext, Quot.sound]
+'EP273.PrefixAssembly.grouped_occurrence_sum' depends on axioms: [propext, Quot.sound]
+'EP273.PrefixAssembly.actual_jensen_to_keys' depends on axioms: [propext, Quot.sound]
+'EP273.PrefixAssembly.stage_coeff_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

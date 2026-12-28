@@ -1,0 +1,17 @@
+PackedHinge.lean:64:33: warning: unused variable `hb`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+PackedHinge.lean:86:52: warning: unused variable `hb`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+PackedHinge.lean:87:5: warning: unused variable `hh`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'EP273.PackedHinge.pack_equal_lane' depends on axioms: [propext, Quot.sound]
+'EP273.PackedHinge.packedTerms_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedHinge.checkPackedBlock_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedHinge.activeBits_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedHinge.pack_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedHinge.constantHinge_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedHinge.pack_sub' depends on axioms: [propext, Quot.sound]
+'EP273.PackedHinge.pack_mono' depends on axioms: [propext, Quot.sound]
+'EP273.PackedHinge.guard_bit' depends on axioms: [propext, Quot.sound]
+'EP273.PackedHinge.packedGuard_eq' depends on axioms: [propext, Quot.sound]
+'EP273.PackedHinge.guarded_lane_active' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export LEAN_PATH=.
+LEAN=${LEAN:-lean}
+for f in ConditionalHinge PrefixCore PrefixGate PrefixRecurrence PrefixBudget PrefixStepReplay External42Budget External42Steps External42BlockReplay PrefixAssembly PackedLanes Reduction273 CRT273 CRTWheelPacked SlotRouting PackedRowTransport PackedHinge PackedLawRow PackedStageSound PackedStageBudgets PackedStageWidths PackedStageAuto External42MassInvariant SparseRouteMasks External42PackedBridge PackedStageScalar External42SourceMap External42ReindexE External42ReindexD External42PackedAllStages PackedReciprocal PackedDConcrete PackedDStage43 External42CoefficientWord External42Buckets External42PackedBuckets PackedFrameCertificate External42BucketBatch External42BucketSource External42BucketReindex External42ExactCuts External42CommonAssembly CommonSourceRegroupCore273 CommonSourceGrouping273 CommonCellGrouping273 CommonSourceStageInterface273 CommonSourceMissing273; do
+ "$LEAN" -o "$f.olean" "$f.lean"
+done

@@ -1,0 +1,6 @@
+'EP273.PackedStageSound.roundWord_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedStageSound.roundWord_concrete_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedStageSound.rowRound_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedStageSound.rowRound_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedStageSound.stage_D_digit' depends on axioms: [propext, Quot.sound]
+'EP273.PackedStageSound.stage_E_digit' depends on axioms: [propext, Quot.sound]

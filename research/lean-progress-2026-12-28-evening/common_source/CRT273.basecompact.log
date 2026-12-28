@@ -1,0 +1,4 @@
+CRT273.lean:16:44: warning: unused variable `ha`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+CRT273.lean:16:55: warning: unused variable `hb`
+note: this linter can be disabled with `set_option linter.unusedVariables false`

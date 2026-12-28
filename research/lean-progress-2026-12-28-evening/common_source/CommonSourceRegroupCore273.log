@@ -1,0 +1,3 @@
+'EP273.SourceRegroupCore.atom_decomposed' depends on axioms: [propext, Quot.sound]
+'EP273.SourceRegroupCore.source_coarse_exact' depends on axioms: [propext, Quot.sound]
+'EP273.SourceRegroupCore.source_cell_exact' depends on axioms: [propext, Quot.sound]

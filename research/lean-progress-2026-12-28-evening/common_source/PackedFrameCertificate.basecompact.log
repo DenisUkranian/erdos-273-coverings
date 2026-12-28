@@ -1,0 +1,4 @@
+'EP273.PackedFrameCertificate.ns_closed' depends on axioms: [propext, Quot.sound]
+'EP273.PackedFrameCertificate.frameCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedFrameCertificate.checkChain_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.PackedFrameCertificate.actual_chain_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'EP273.CommonSourceGrouping.sourceAtom_mode_split' depends on axioms: [propext, Quot.sound]
+'EP273.CommonSourceGrouping.cell_coarse_regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.CommonSourceGrouping.cell_source_regroup' depends on axioms: [propext, Classical.choice, Quot.sound]

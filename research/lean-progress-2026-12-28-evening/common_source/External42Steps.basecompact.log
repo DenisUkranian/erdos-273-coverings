@@ -1,0 +1,7 @@
+'EP273.External42Steps.weight_insert' depends on axioms: [propext]
+'EP273.External42Steps.weight_sumRows' depends on axioms: [propext]
+'EP273.External42Steps.extStep_weight' depends on axioms: [propext]
+'EP273.External42Steps.exact_step37' does not depend on any axioms
+'EP273.External42Steps.exact_step41' does not depend on any axioms
+'EP273.External42Steps.exact_step41_E' does not depend on any axioms
+'EP273.External42Steps.exact_step41_D' does not depend on any axioms

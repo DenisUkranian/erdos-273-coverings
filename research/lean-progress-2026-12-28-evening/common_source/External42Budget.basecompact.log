@@ -1,0 +1,6 @@
+'EP273.External42Budget.nextEuler_upper' depends on axioms: [propext, Quot.sound]
+'EP273.External42Budget.all_valid' depends on axioms: [propext, Quot.sound]
+'EP273.External42Budget.exact_missing' depends on axioms: [propext, Quot.sound]
+'EP273.External42Budget.exact_Zup' depends on axioms: [propext, Quot.sound]
+'EP273.External42Budget.exact_jobs' depends on axioms: [propext, Quot.sound]
+'EP273.External42Budget.prime_schedule' does not depend on any axioms

@@ -1,0 +1,9 @@
+PrefixRecurrence.lean:106:52: warning: unused variable `hd`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'EP273.PrefixRecurrence.annulus3_total' depends on axioms: [propext]
+'EP273.PrefixRecurrence.moment3_le_euler' depends on axioms: [propext, Quot.sound]
+'EP273.PrefixRecurrence.lowerAnnulus_sound' depends on axioms: [propext]
+'EP273.PrefixRecurrence.fanout_sound' depends on axioms: [propext, Quot.sound]
+'EP273.PrefixRecurrence.retainedStep_sound' depends on axioms: [propext]
+'EP273.PrefixRecurrence.checkStep_sound' depends on axioms: [propext]
+'EP273.PrefixRecurrence.geom_upper' depends on axioms: [propext, Quot.sound]

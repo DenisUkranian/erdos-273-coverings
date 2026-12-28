@@ -1,0 +1,5 @@
+'EP273.External42SourceMap.insert_unique' depends on axioms: [propext, Quot.sound]
+'EP273.External42SourceMap.extStep_unique' depends on axioms: [propext, Quot.sound]
+'EP273.External42SourceMap.extStep_valid' depends on axioms: [propext, Quot.sound]
+'EP273.External42SourceMap.unique_round_lookup' depends on axioms: [propext, Quot.sound]
+'EP273.External42SourceMap.step_raw_atoms' depends on axioms: [propext, Quot.sound]

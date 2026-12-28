@@ -3,6 +3,8 @@
 [Problem statement](https://www.erdosproblems.com/273) · [Analytical Lean proof](ANALYTIC.md) · [Verification](VERIFICATION.md) · [Research certificates](research/) · [Status register](STATUS.md)
 
 [Lean formalization checkpoint (28 December 2026)](research/lean-progress-2026-12-28/README.md) — verified components and explicitly conditional source obligations.
+[Evening research checkpoint (28 December 2026)](research/lean-progress-2026-12-28-evening/README.md) — weighted finite-product lemmas, first-dummy bounds, source accounting, and conditional six-prime progress.
+
 
 **The unrestricted question remains open.** This repository proves necessary conditions for a finite covering system and gives obstructions for restricted families.
 
