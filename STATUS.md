@@ -2,6 +2,12 @@
 
 The question remains open in this project.
 
+## Research checkpoint — 29 December 2026
+
+The 13,700 individual canonical inner-floor certificates have passed Lean 4.19.0, including the last actual floor theorems 5032 and 5026. The unified inner theorem and full initial reduction are still being assembled. An exact all-history and infinite exterior cost of 0.084531066088698 under the hybrid source law yields 24 mask exclusions without exterior size, rank, power or multiplicity restrictions. These are computer-assisted consequences of the stated source reduction, not a complete formal proof of the general problem or an ordinary-density envelope theorem. The historical 54/64 combination status is a separate register.
+
+[Detailed checkpoint, sources, exact logs and SHA-256 manifest](research/lean-progress-2026-12-29/README.md).
+
 ## Consolidated late-night checkpoint — 28 December 2026
 
 See [the global research checkpoint](research/lean-progress-2026-12-28-night/README.md) for 13,566 individually verified inner density floors out of 13,700, 144 actual compact transitions out of 162, a source-replayed 46-module outer Lean chain, and positive conditional rank-7/8 numerical reserves. These do **not** establish a complete aggregate theorem or the unrestricted mixed-family obstruction. The 54/64 historical conditional combination register remains separate.

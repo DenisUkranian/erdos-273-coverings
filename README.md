@@ -6,6 +6,7 @@
 [Evening research checkpoint (28 December 2026)](research/lean-progress-2026-12-28-evening/README.md) — weighted finite-product lemmas, first-dummy bounds, source accounting, and conditional six-prime progress.
 [Consolidated late-night checkpoint (28 December 2026)](research/lean-progress-2026-12-28-night/README.md) — 13,566 verified inner floors, 144 compact transitions, 46-module Lean chain, rank-window necessary conditions and remaining open obligations.
 
+[Research checkpoint (29 December 2026)](research/lean-progress-2026-12-29/README.md) — 13,700/13,700 individually kernel-checked inner floors, 24 unrestricted-exterior masks under the source reduction, new exact structural lemmas, and open universal obligations.
 
 **The unrestricted question remains open.** This repository proves necessary conditions for a finite covering system and gives obstructions for restricted families.
 

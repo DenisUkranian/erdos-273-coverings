@@ -1,0 +1,74 @@
+[
+  {
+    "name": "inner-delta-01.zip",
+    "bytes": 916530,
+    "sha256": "58953502cc70950bafabae399e037f7ceb8d68987157048cb7c67d0a453addf3",
+    "files": 411
+  },
+  {
+    "name": "inner-delta-02.zip",
+    "bytes": 740795,
+    "sha256": "a38b8a2ed8b416062dc2ff5a5465d47ac9c342a7cd7e9349c352045d3172fd4b",
+    "files": 250
+  },
+  {
+    "name": "inner-delta-03.zip",
+    "bytes": 815452,
+    "sha256": "11d71fe99277e47046f8d245543c66689274e57e175cae07104e03b0842bf444",
+    "files": 200
+  },
+  {
+    "name": "inner-delta-04.zip",
+    "bytes": 2136786,
+    "sha256": "d9401d45593e1aca3adfced53b82aeebe29cafb8a29e6f46c29f9a97bfbec990",
+    "files": 2803
+  },
+  {
+    "name": "inner-delta-05.zip",
+    "bytes": 2074800,
+    "sha256": "04c52a94fee0be13532f47c71b627e3db11c7ee3311c6b17d73ad32fc348ff7f",
+    "files": 2522
+  },
+  {
+    "name": "inner-delta-06.zip",
+    "bytes": 1405702,
+    "sha256": "cb226c51a9fe54ba6e8114db23a4bb4a2f1c89427b6816aea948646c2b0d98f4",
+    "files": 1391
+  },
+  {
+    "name": "inner-delta-07.zip",
+    "bytes": 2007853,
+    "sha256": "9afad347edebefa310804d46e123dd345abe46924ed1dbfa454f9555195587eb",
+    "files": 2536
+  },
+  {
+    "name": "inner-delta-08.zip",
+    "bytes": 1988370,
+    "sha256": "012614c01a9143b94b68e0a28216a130498d4a1e002a036b352fd25047424c8b",
+    "files": 2334
+  },
+  {
+    "name": "inner-delta-09.zip",
+    "bytes": 1506518,
+    "sha256": "e6123da310b4f153eccedb898853b4d96b137b931ea2815da0899b08aeb98a7a",
+    "files": 1294
+  },
+  {
+    "name": "inner-delta-10.zip",
+    "bytes": 1639977,
+    "sha256": "8866cc74f33912f0b060840d393b262cdd7eda8732e97cb98558a0aa6791f21b",
+    "files": 1510
+  },
+  {
+    "name": "inner-delta-11.zip",
+    "bytes": 1772205,
+    "sha256": "c21b9a85e98341c38b540b6007dbfa0b2ee6ca5ea085f880f39880f4fd46ab2e",
+    "files": 1818
+  },
+  {
+    "name": "inner-delta-12.zip",
+    "bytes": 101954,
+    "sha256": "43f84b64701464e40d9d0b2aa2aa5e83f08d6a1953180dda0ebcec936e91aebd",
+    "files": 106
+  }
+]
