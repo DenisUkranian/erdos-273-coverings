@@ -1,5 +1,14 @@
 # Erdős Problem 273
 
+## Latest verified advance — 30 December 2026
+
+**Uniform inner theorem proved in Lean: the actual 7-smooth residual is at least 9.6% of the common period for every one of the 13,700 reduction masks, under the explicit hypotheses of the theorem.** The complete source coverage and the actual-period theorem have been kernel-checked (Lean 4.19.0; stock axioms only).
+
+**Second-stage source target: 0.012533733135746008.** The original 13,700 numerical decision trees were independently replayed, and both formerly difficult masks (4826 and 4961) pass the target directly without the supplemental reserve gain. The literal 13,700 source roots and normalized-family binding are now kernel-checked. The full source-density theorem and unrestricted mixed-prime exterior remain open.
+
+[Read the new proof checkpoint and download the certificates](research/lean-progress-2026-12-30/README.md).
+
+
 [Problem statement](https://www.erdosproblems.com/273) · [Analytical Lean proof](ANALYTIC.md) · [Verification](VERIFICATION.md) · [Research certificates](research/) · [Status register](STATUS.md)
 
 [Lean formalization checkpoint (28 December 2026)](research/lean-progress-2026-12-28/README.md) — verified components and explicitly conditional source obligations.
