@@ -1,0 +1,24 @@
+verified edges 7038 split targets 402 branches 33535
+new direct checked receipts 21 distinct 21
+rounds 2
+15 12535 12535 0 1165
+23 12968 12997 29 703
+27 13578 13578 0 122
+39 13546 13549 3 151
+31 7326 7326 0 6374
+47 9348 9348 0 4352
+55 10499 10499 0 3201
+59 12096 12096 0 1604
+61 13672 13672 0 28
+63 2624 2624 0 11076
+reps open 15 840
+reps open 23 526
+reps open 27 114
+reps open 39 138
+reps open 31 3749
+reps open 47 2520
+reps open 55 1982
+reps open 59 1114
+reps open 61 28
+reps open 63 5986
+All remaining representatives suffice for every key.
