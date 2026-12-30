@@ -1,5 +1,11 @@
 # Erdős Problem 273
 
+## Computational checkpoint — 31 December 2026
+
+**11,303 additional conditional key/mask exclusions across four- and five-anchor keys relative to the historical 54/64 checkpoint.** Key 61 has 28 masks remaining; keys 27 and 39 have 122 and 154. The incomplete 4826 search for key 61 has 1,315 exact outstanding continuation prefixes. A separate six-anchor study records 2,717 conditional continuation families, not whole masks. None of these computational results closes the unrestricted problem or a new entire key.
+
+[Verified computational checkpoint, archives, generic Lean lemmas, and replay instructions](research/checkpoint-2026-12-31/README.md).
+
 ## Latest verified advance — 30 December 2026
 
 **Uniform inner theorem proved in Lean: the actual 7-smooth residual is at least 9.6% of the common period for every one of the 13,700 reduction masks, under the explicit hypotheses of the theorem.** The complete source coverage and the actual-period theorem have been kernel-checked (Lean 4.19.0; stock axioms only).
