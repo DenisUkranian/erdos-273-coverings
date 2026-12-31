@@ -1,5 +1,11 @@
 # Erdős Problem 273
 
+## New local joint certificate — 31 December 2026 (after noon)
+
+**All 13,700 masks now pass through greatest prime factor 61, without rank or exponent caps and without inherited global per-mask smooth floors.** A new branch-local joint smooth/exterior estimate was replayed twice, with 46,697 total nodes and no unresolved mask. The mathematical source assumptions are unchanged; this is a finite-prime-support obstruction, not the unrestricted Key 63 theorem.
+
+[Exact local joint proof and verification package](research/checkpoint-2026-12-31-localjoint/README.md).
+
 ## Noon research and Lean checkpoint — 31 December 2026
 
 **All 13,700 normalized masks excluded for greatest prime divisor at most 59, without rank or exponent caps, under the inherited mask/source reduction.** At cutoff 61, 13,695 pass and five remain. The unrestricted exterior classification is 3,727/13,700 conditional full-mask exclusions; no complete Key 63 theorem is claimed.
