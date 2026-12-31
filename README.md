@@ -1,5 +1,13 @@
 # Erdős Problem 273
 
+## Noon research and Lean checkpoint — 31 December 2026
+
+**All 13,700 normalized masks excluded for greatest prime divisor at most 59, without rank or exponent caps, under the inherited mask/source reduction.** At cutoff 61, 13,695 pass and five remain. The unrestricted exterior classification is 3,727/13,700 conditional full-mask exclusions; no complete Key 63 theorem is claimed.
+
+**Lean milestone:** the actual physical p31 fullcap numerator theorem, all 419 bins and 37,730 rows, has been kernel-checked (Lean 4.19.0, standard axioms only). The residual raw source and unrestricted problem remain open.
+
+[Noon checkpoint: scope, exact archives, verification and remaining obligations](research/checkpoint-2026-12-31-noon/README.md).
+
 ## Computational checkpoint — 31 December 2026
 
 **11,303 additional conditional key/mask exclusions across four- and five-anchor keys relative to the historical 54/64 checkpoint.** Key 61 has 28 masks remaining; keys 27 and 39 have 122 and 154. The incomplete 4826 search for key 61 has 1,315 exact outstanding continuation prefixes. A separate six-anchor study records 2,717 conditional continuation families, not whole masks. None of these computational results closes the unrestricted problem or a new entire key.
