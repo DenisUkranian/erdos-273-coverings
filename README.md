@@ -1,5 +1,13 @@
 # Erdős Problem 273
 
+## New local joint and ordinary-tail checkpoint — 31 December 2026 (afternoon)
+
+**All 13,700 masks now pass through greatest prime factor 73**, with arbitrary ranks and powers, under the inherited analytical reduction. The stronger ordinary uncovered-density target > 2^-27 is also verified for all masks through 61. These are bounded-prime-support results, not a solution of Key 63.
+
+**New Lean package:** 11 cleanly compiled modules prove the abstract joint weighted co-centering, outer stop-loss and compressed branch threshold. **Sharper ordinary-tail reduction:** conditional finite-core targets (r,b)=(26,286) or (25,300), replacing (28,359); the required full finite-core density bound remains open.
+
+[Full checkpoint, proofs, exact replay and hashes](research/checkpoint-2026-12-31-through73/README.md).
+
 ## New local joint certificate — 31 December 2026 (after noon)
 
 **All 13,700 masks now pass through greatest prime factor 61, without rank or exponent caps and without inherited global per-mask smooth floors.** A new branch-local joint smooth/exterior estimate was replayed twice, with 46,697 total nodes and no unresolved mask. The mathematical source assumptions are unchanged; this is a finite-prime-support obstruction, not the unrestricted Key 63 theorem.
