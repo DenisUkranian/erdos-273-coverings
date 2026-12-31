@@ -1,0 +1,7 @@
+'EP273.StrongSourceBridge.label_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.StrongSourceBridge.physical_hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.StrongSourceBridge.source_leaf_hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.StrongSourceBridge.physical_hinge_haar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.StrongSourceBridge.source_leaf_haar_hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.StrongSourceBridge.source_leaf_complete_hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP273.StrongSourceBridge.hinge_parity_exact' depends on axioms: [propext, Quot.sound]
